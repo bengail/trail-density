@@ -1,5 +1,6 @@
 name: "Ultra-Trail Harricana"
 country: CA
+region: QC
 races:
   uthc-125k:
     name: "UTHC 125K"

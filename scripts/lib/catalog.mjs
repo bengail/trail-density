@@ -2,6 +2,7 @@
 //
 //   name: UTMB Mont-Blanc        # event
 //   country: FR                  # ISO alpha-2
+//   region: QC                   # optional subdivision (ISO 3166-2 suffix), for regional pages
 //   races:
 //     ccc:                       # race id, stable across sponsor renames
 //       name: CCC
@@ -25,7 +26,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 export const CATALOG_DIR = path.join(ROOT, "catalog/events");
 
 const ID = /^[a-z0-9-]+$/;
-const EVENT_KEYS = new Set(["name", "country", "website", "races"]);
+const EVENT_KEYS = new Set(["name", "country", "region", "website", "races"]);
 const RACE_KEYS = new Set(["name", "discipline", "distance_km", "elevation_gain", "series", "editions"]);
 const EDITION_KEYS = new Set(["itra", "utmb", "legacy", "distance_km", "elevation_gain", "series", "date"]);
 
@@ -53,8 +54,9 @@ export async function loadCatalog() {
     for (const k of Object.keys(doc || {})) if (!EVENT_KEYS.has(k)) err(`unknown key "${k}"`);
     if (!doc?.name) err(`missing name`);
     if (doc?.country && !/^[A-Z]{2}$/.test(doc.country)) err(`country must be ISO alpha-2, got "${doc.country}"`);
+    if (doc?.region && !/^[A-Z0-9]{1,3}$/.test(doc.region)) err(`region must be an ISO 3166-2 suffix like QC, got "${doc.region}"`);
 
-    const event = { id: eventId, name: doc?.name, country: doc?.country || null, website: doc?.website || null, races: [] };
+    const event = { id: eventId, name: doc?.name, country: doc?.country || null, region: doc?.region || null, website: doc?.website || null, races: [] };
     for (const [raceId, r] of Object.entries(doc?.races || {})) {
       const rerr = msg => err(`${raceId}: ${msg}`);
       if (!ID.test(raceId)) rerr(`race id must match ${ID}`);

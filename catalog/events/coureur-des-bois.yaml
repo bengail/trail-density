@@ -1,5 +1,6 @@
 name: "Trail du Coureur des Bois (Duchesnay)"
 country: CA
+region: QC
 races:
   coureur-des-bois-48k:
     name: "TCB 48K"

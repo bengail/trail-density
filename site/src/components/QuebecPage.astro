@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import { loadIndex } from "../lib/data";
+import { quebecView } from "../lib/quebec";
+import { t, quebecPath, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+---
+<Base lang={lang} title={`${s.quebec_title} — Trail Density`} description={s.quebec_sub} alternate={{ fr: quebecPath("fr"), en: quebecPath("en") }}>
+  <div class="wrap quebec" data-lang={lang}>
+    <section>
+      <h1>{s.quebec_title}</h1>
+      <p class="muted lede">{s.quebec_sub}</p>
+    </section>
+    <div class="filter">
+      <span class="eyebrow">{s.scale}</span>
+      <div class="toggle" role="group" aria-label={s.scale}>
+        <button type="button" data-scale="itra" aria-pressed="true">ITRA</button>
+        <button type="button" data-scale="utmb" aria-pressed="false">UTMB</button>
+      </div>
+    </div>
+    <div class="view" data-view><Fragment set:html={quebecView(lang, loadIndex().races)} /></div>
+  </div>
+</Base>
+
+<script>
+  import { quebecView } from "../lib/quebec";
+  import type { Index, Scale } from "../lib/types";
+  import type { Lang } from "../lib/i18n";
+
+  // The scale toggle re-renders the whole page in the browser from index.json; the state lives in the URL (?scale=utmb).
+  const root = document.querySelector<HTMLElement>(".quebec")!;
+  const lang = root.dataset.lang as Lang;
+  const buttons = root.querySelectorAll<HTMLButtonElement>("[data-scale]");
+  let scale = (new URLSearchParams(location.search).get("scale") === "utmb" ? "utmb" : "itra") as Scale;
+  let index: Index | null = null;
+
+  async function render() {
+    index ??= await fetch("/data/index.json").then(r => r.json());
+    root.querySelector("[data-view]")!.innerHTML = quebecView(lang, index!.races, scale);
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.scale === scale)));
+    history.replaceState(null, "", scale === "itra" ? location.pathname : `?scale=${scale}`);
+  }
+  buttons.forEach(b => b.addEventListener("click", () => { scale = b.dataset.scale as Scale; render(); }));
+  if (scale !== "itra") render();
+</script>
+
+<style>
+  .quebec { display: grid; gap: 22px; padding-top: 36px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; letter-spacing: -0.02em; }
+  .lede { margin: 8px 0 0; max-width: 680px; }
+  .filter { display: grid; gap: 6px; justify-self: start; }
+  .toggle { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-s); overflow: hidden; }
+  .toggle button { font: 600 13px var(--font); padding: 7px 13px; border: 0; background: var(--surface); color: var(--text-2); cursor: pointer; }
+  .toggle button + button { border-left: 1px solid var(--border); }
+  .toggle button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .view { display: grid; gap: 40px; margin-top: 6px; }
+
+  /* The view is injected as HTML, so its rules need :global. */
+  .view :global(.kpis) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .view :global(.kpi) { border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--border); background: var(--surface); }
+  .view :global(.kpi.f) { border-top: 4px solid var(--women); }
+  .view :global(.kpi.m) { border-top: 4px solid var(--men); }
+  .view :global(.kpi p) { margin: 0; }
+  .view :global(.kpi-label) { font-size: 13px; font-weight: 700; }
+  .view :global(.kpi.f .kpi-label) { color: var(--women); }
+  .view :global(.kpi.m .kpi-label) { color: var(--men); }
+  .view :global(.kpi-value) { font-size: clamp(32px, 8vw, 56px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin: 6px 0 4px !important; }
+  .view :global(.kpi-race) { font-weight: 700; font-size: 15px; }
+  .view :global(.kpi-ctx) { font-size: 13px; margin-top: 2px !important; }
+  .view :global(.kpi-prev) { font-size: 12.5px; margin-top: 8px !important; }
+  @media (max-width: 480px) {
+    .view :global(.kpis) { gap: 8px; }
+    .view :global(.kpi) { padding: 12px; }
+  }
+  .view :global(.takeaway) { font-size: 16px; font-weight: 600; margin: 0 0 14px; max-width: 680px; }
+  .view :global(.legend) { display: flex; gap: 16px; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .view :global(.key)::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: currentColor; }
+  .view :global(.key.f) { color: var(--women); }
+  .view :global(.key.m) { color: var(--men); }
+  .view :global(.small) { font-size: 13px; margin: 10px 0 0; max-width: 680px; }
+  .view :global(.eyebrow.mv) { margin: 12px 0 4px; }
+  .view :global(.notes h2) { font-size: 17px; }
+  .view :global(.notes ul) { margin: 8px 0 0; padding-left: 18px; max-width: 680px; display: grid; gap: 6px; font-size: 14px; color: var(--text-2); }
+</style>

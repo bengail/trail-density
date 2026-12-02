@@ -1,5 +1,6 @@
 name: "Bromont Ultra"
 country: CA
+region: QC
 races:
   bromont-ultra-55k:
     name: "Bromont 55K"
@@ -37,8 +38,10 @@ races:
         itra: https://itra.run/Races/RaceResults/Bromont.Ultra.80.km/2023/87327
       2022:
         utmb: 5318.bromontultra80km.2022
+        itra: https://itra.run/Races/RaceResults/Bromont.Ultra.Bromont.Ultra.80.km/2022/81339
       2021:
         utmb: 5318.bromontultra80km.2021
+        itra: https://itra.run/Races/RaceResults/Bromont.Ultra.Bromont.ultra.80.km/2021/72433
       2019:
         itra: https://itra.run/Races/RaceResults/Bromont.Ultra.80km/2019/46619
       2018:

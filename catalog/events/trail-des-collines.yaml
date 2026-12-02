@@ -1,5 +1,6 @@
 name: "Trail des Collines"
 country: CA
+region: QC
 races:
   trail-des-collines-16k:
     name: "Trail des Collines 16 km"

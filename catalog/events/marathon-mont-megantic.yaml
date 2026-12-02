@@ -1,5 +1,6 @@
 name: "Marathon du Mont-Mégantic"
 country: CA
+region: QC
 races:
   marathon-mont-megantic-43k:
     name: "Marathon du Mont-Mégantic"

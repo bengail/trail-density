@@ -112,6 +112,9 @@ const STRINGS = {
     me_title: "Où te situes-tu ?",
     me_sub: "Entre ton index : voici la place qu'il t'aurait donnée à la dernière édition de chaque course.",
     me_cta: "Et toi, où serais-tu arrivé ?",
+    quebec_title: "Le trail au Québec",
+    quebec_sub: "Les courses québécoises du carnet : leur niveau cette saison, comment il a évolué depuis 2021, et ce qui monte ou descend.",
+    quebec_cta: "Le trail au Québec : le niveau monte-t-il ?",
     me_index: "Ton index",
     me_scale: "Barème",
     me_gender: "Classement",
@@ -234,6 +237,9 @@ const STRINGS = {
     me_title: "Where do you stand?",
     me_sub: "Enter your index: here is the place it would have earned you at the latest edition of each race.",
     me_cta: "And you, where would you have finished?",
+    quebec_title: "Trail running in Québec",
+    quebec_sub: "The Québec races in the notebook: how strong they were this season, how the level moved since 2021, and what is rising or falling.",
+    quebec_cta: "Trail running in Québec: is the level rising?",
     me_index: "Your index",
     me_scale: "Scale",
     me_gender: "Ranking",
@@ -287,6 +293,10 @@ export function methodPath(lang: Lang) {
 
 export function recordsPath(lang: Lang) {
   return `/${lang}/records/`;
+}
+
+export function quebecPath(lang: Lang) {
+  return `/${lang}/quebec/`;
 }
 
 export function mePath(lang: Lang) {
