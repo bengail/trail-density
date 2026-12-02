@@ -55,6 +55,9 @@ export async function fetchItraResultsHtml(context, url) {
 // that captcha came with many Chrome launches and logins in a row, which batch / refresh now avoid.
 export const ITRA_DELAY_MS = 1500;
 
+// ITRA's auth cookie: ".AspNetCore.Identity.Application", renamed "….v2" in late 2026 (and chunked "…C1" when large).
+export const isItraAuthCookie = c => c.name.startsWith(".AspNetCore.Identity.Application");
+
 async function fetchItraResultsHtmlOnce(context, url) {
   // Fast path: a plain request through the logged-in browser context (same cookies, no rendering).
   // Falls back to a real tab when the anti-bot check answers instead of the page.
@@ -137,7 +140,7 @@ export async function loginItra(context) {
       page.waitForURL(u => !/\/Account\/Login/i.test(u.pathname), { timeout: 60000 }),
       form.locator('button[type="submit"]').click(),
     ]);
-    const ok = (await context.cookies("https://itra.run")).some(c => c.name === ".AspNetCore.Identity.Application");
+    const ok = (await context.cookies("https://itra.run")).some(isItraAuthCookie);
     if (ok) await saveSessionCookies(context);
     console.log(ok ? "  ↻ session ITRA renouvelée automatiquement" : "  ✗ login ITRA automatique échoué");
     return ok;

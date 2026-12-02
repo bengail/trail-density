@@ -1,0 +1,31 @@
+name: "Boréalys Mont-Tremblant by UTMB"
+country: CA
+region: QC
+races:
+  borealys-odyssee-81k:
+    name: "Boréalys Odyssée 81K"
+    distance_km: 81
+    elevation_gain: 4020
+    editions:
+      2026:
+        series: [utmb-world-series]
+        utmb: 55546.borealysmont-tremblantbyutmbodyssee.2026
+        itra: https://itra.run/Races/RaceResults/Boréalys.Mont.Tremblant.by.UTMB.Odyssée.100K/2026/122838
+  borealys-tremblante-46k:
+    name: "Boréalys Tremblante 46K"
+    distance_km: 46.4
+    elevation_gain: 2400
+    editions:
+      2026:
+        series: [utmb-world-series]
+        utmb: 55548.borealysmont-tremblantbyutmbtremblante.2026
+        itra: https://itra.run/Races/RaceResults/Boréalys.Mont.Tremblant.by.UTMB.Tremblante.50K/2026/122839
+  borealys-diable-27k:
+    name: "Boréalys Diable 27K"
+    distance_km: 26.6
+    elevation_gain: 1645
+    editions:
+      2026:
+        series: [utmb-world-series]
+        utmb: 55552.borealysmont-tremblantbyutmbdiable.2026
+        itra: https://itra.run/Races/RaceResults/Boréalys.Mont.Tremblant.by.UTMB.Diable.20K/2026/122840

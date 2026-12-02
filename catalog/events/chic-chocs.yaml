@@ -1,5 +1,6 @@
 name: "Ultra Trail Chic-Chocs"
 country: CA
+region: QC
 races:
   chic-chocs-45k:
     name: "Chic-Chocs 45K"
@@ -14,10 +15,13 @@ races:
         utmb: 17141.ultratrailchic-chocslemarathondumont-albert.2024
       2023:
         utmb: 17141.ultratrailchic-chocslemarathondumont-albert.2023
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.marathon.du.Mont.Albert/2023/83538
       2022:
         utmb: 17141.ultratrailchic-chocslemarathondumont-albert.2022
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.marathon.du.Mont.Albert/2022/76176
       2021:
         utmb: 17141.ultratrailchic-chocslemarathondumont-albert.2021
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.marathon.du.Mont.Albert/2021/69254
       2019:
         itra: https://itra.run/Races/RaceResults/Ultra.Trail.chic.chocs.Le.marathon.du.Mont.Albert/2019/41153
   chic-chocs-26k:
@@ -36,8 +40,10 @@ races:
         itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.26.km.Mont.Xalibu/2024/89762
       2023:
         utmb: 35030.ultratrailchic-chocsmontxalibu26k.2023
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.26.km.Mont.Xalibu/2023/83540
       2022:
         utmb: 35030.ultratrailchic-chocsmontxalibu26k.2022
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.26.km.Mont.Xalibu/2022/76178
   chic-chocs-23k:
     name: "Chic-Chocs 23K"
     distance_km: 23
@@ -51,9 +57,12 @@ races:
         utmb: 17139.ultratrailchic-chocsledemimarathondesaltitudes.2024
       2023:
         utmb: 17139.ultratrailchic-chocsledemimarathondesaltitudes.2023
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.demi.marathon.des.altitudes/2023/83537
       2022:
         utmb: 17139.ultratrailchic-chocsledemimarathondesaltitudes.2022
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.demi.marathon.des.altitudes/2022/76175
       2021:
         utmb: 17139.ultratrailchic-chocsledemimarathondesaltitudes.2021
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.demi.marathon.des.altitudes/2021/69253
       2019:
         itra: https://itra.run/Races/RaceResults/Ultra.Trail.chic.chocs.Le.demi.marathon.des.altitudes/2019/41151

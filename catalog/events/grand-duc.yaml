@@ -1,5 +1,6 @@
 name: "Trail du Grand-Duc"
 country: CA
+region: QC
 races:
   grand-duc-42k:
     name: "Grand-Duc 42K"

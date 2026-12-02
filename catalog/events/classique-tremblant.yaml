@@ -1,5 +1,6 @@
 name: "La Classique Tremblant"
 country: CA
+region: QC
 races:
   classique-tremblant-30k:
     name: "La Classique Tremblant 30K"

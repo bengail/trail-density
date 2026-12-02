@@ -52,6 +52,7 @@ interface RaceBase {
   name: string;
   event: { id: string; name: string };
   country: string | null;
+  region: string | null;                            // e.g. QC, from the catalog
   discipline: string;
   format: Format;
   distance_km: number | null;

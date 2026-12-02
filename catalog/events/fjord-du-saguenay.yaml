@@ -1,5 +1,6 @@
 name: "Ultra-Trail du Fjord du Saguenay"
 country: CA
+region: QC
 races:
   fjord-du-saguenay-55k:
     name: "UTFS 55K"

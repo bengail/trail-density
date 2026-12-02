@@ -14,6 +14,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { connect } from "./lib/db.mjs";
 import { normalize } from "./lib/stats.mjs";
+import { loadCatalog } from "./lib/catalog.mjs";
 
 const OUT = path.resolve("site/public/data");
 const SOURCE_PRIORITY = ["itra", "utmb", "legacy"];
@@ -21,6 +22,9 @@ const HIST = { start: 300, step: 20, bins: 33 };          // 300–960; lower sc
 const DEPTH_THRESHOLDS = [800, 750, 700, 650];
 const MIN_FOR_RCI10 = 10;
 const PLACEMENT_SCALES = ["itra", "utmb"];                // legacy lists are cut at 249 rows, so places would be wrong
+
+// Regions (e.g. QC) live in the catalog only, not in the database.
+const regionByEvent = new Map((await loadCatalog()).events.map(ev => [ev.id, ev.region]));
 
 const sql = connect();
 try {
@@ -49,6 +53,7 @@ try {
     if (!main) continue;
     const race = races.get(e.race_id) ?? races.set(e.race_id, {
       id: e.race_id, name: e.race_name, event: { id: e.event_id, name: e.event_name }, country: e.country?.trim() ?? null,
+      region: regionByEvent.get(e.event_id) ?? null,
       discipline: e.discipline, format: e.format, distance_km: num(e.distance_km), elevation_gain: e.elevation_gain,
       series: [], sources: [], editions: [],
     }).get(e.race_id);

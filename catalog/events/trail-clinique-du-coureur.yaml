@@ -1,5 +1,6 @@
 name: "Trail de la Clinique du Coureur"
 country: CA
+region: QC
 races:
   tdlc-50k:
     name: "Trail de la Clinique du Coureur 50K"
@@ -22,3 +23,32 @@ races:
         utmb: 13305.traillacliniqueducoureur50kmtraillcdc.2019
       2018:
         utmb: 13305.traillacliniqueducoureur50kmtraillcdc.2018
+  tdlc-30k:
+    name: "Trail de la Clinique du Coureur 30K"
+    distance_km: 31
+    editions:
+      2026:
+        utmb: 39496.traillacliniqueducoureur30kmtraillcdc.2026
+        itra: https://itra.run/Races/RaceResults/Trail.La.Clinique.Du.Coureur.30.km.Trail.La.Clinique.Du.Coureur/2026/106300
+      2025:
+        utmb: 39496.traillacliniqueducoureur30kmtraillcdc.2025
+        itra: https://itra.run/Races/RaceResults/Trail.La.Clinique.Du.Coureur.30.km.Trail.La.Clinique.Du.Coureur/2025/105446
+      2024:
+        utmb: 39496.traillacliniqueducoureur30kmtraillcdc.2024
+        itra: https://itra.run/Races/RaceResults/Trail.La.Clinique.Du.Coureur.Trail.LCDC.30.km/2024/100321
+      2023:
+        utmb: 39496.traillacliniqueducoureur30kmtraillcdc.2023
+  tdlc-20k:
+    name: "Trail de la Clinique du Coureur 20K"
+    distance_km: 19
+    editions:
+      2026:
+        utmb: 21623.traillacliniqueducoureur20kmtraillcdc.2026
+        itra: https://itra.run/Races/RaceResults/Trail.La.Clinique.Du.Coureur.20.km.Trail.La.Clinique.Du.Coureur/2026/106301
+      2025:
+        utmb: 21623.traillacliniqueducoureur20kmtraillcdc.2025
+        itra: https://itra.run/Races/RaceResults/Trail.La.Clinique.Du.Coureur.20.km.Trail.La.Clinique.Du.Coureur/2025/105447
+      2024:
+        utmb: 21623.traillacliniqueducoureur20kmtraillcdc.2024
+      2023:
+        utmb: 21623.traillacliniqueducoureur20kmtraillcdc.2023

@@ -1,5 +1,6 @@
 name: "Québec Mega Trail"
 country: CA
+region: QC
 races:
   qmt-110k:
     name: "QMT 110K"
@@ -135,3 +136,12 @@ races:
         legacy: [data/courses/QMT_2025_32.json]
         itra: https://itra.run/Races/RaceResults/Quebec.Mega.Trail.32.km/2025/98377
         utmb: 51162.qmt-quebecmegatrailqmt32.2025
+  qmt-30k-gtws:
+    name: QMT 30K GTWS
+    distance_km: 29
+    elevation_gain: 1369
+    series:
+      - gtws
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Quebec.Mega.Trail.30.km.GTWS/2026/117506

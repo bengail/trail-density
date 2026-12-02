@@ -1,5 +1,6 @@
 name: "Défi des Couleurs"
 country: CA
+region: QC
 races:
   defi-des-couleurs-classic:
     name: "Défi des Couleurs Classic"
@@ -95,3 +96,18 @@ races:
       2024:
         itra: https://itra.run/Races/RaceResults/Défi.des.Couleurs.Simard.MSA.Classic.Up.Down/2024/95652
         utmb: 47516.defidescouleursdefidescouleurs-msaclassicup-down.2024
+  defi-des-couleurs-17k:
+    name: "Défi des Couleurs 17K"
+    distance_km: 17
+    editions:
+      2026:
+        utmb: 33236.defidescouleursdefidescouleurs-17kmtrail.2026
+        itra: https://itra.run/Races/RaceResults/Défi.des.Couleurs.Simard.17.km.TRAIL/2026/111401
+      2025:
+        utmb: 33236.defidescouleursdefidescouleurs-17kmtrail.2025
+        itra: https://itra.run/Races/RaceResults/Défi.des.Couleurs.Simard.17.km.TRAIL/2025/103703
+      2024:
+        utmb: 33236.defidescouleursdefidescouleurs-17kmtrail.2024
+        itra: https://itra.run/Races/RaceResults/Défi.des.Couleurs.Simard.17.km.TRAIL/2024/95606
+      2022:
+        itra: https://itra.run/Races/RaceResults/Défi.des.Couleurs.Simard.17.km/2022/76262

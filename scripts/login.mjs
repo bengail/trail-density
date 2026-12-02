@@ -6,7 +6,7 @@
 import { spawn } from "node:child_process";
 import readline from "node:readline/promises";
 import { chromium } from "playwright";
-import { openSession, saveSessionCookies, loginItra, PROFILE_DIR } from "./lib/session.mjs";
+import { openSession, saveSessionCookies, loginItra, isItraAuthCookie, PROFILE_DIR } from "./lib/session.mjs";
 
 if (process.argv.includes("--manual")) {
   await manualLogin();
@@ -45,7 +45,7 @@ async function manualLogin() {
     // Nothing is attached to Chrome until here, so the login itself runs in an ordinary browser.
     const browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`);
     const context = browser.contexts()[0];
-    const loggedIn = (await context.cookies("https://itra.run")).some(c => c.name === ".AspNetCore.Identity.Application");
+    const loggedIn = (await context.cookies("https://itra.run")).some(isItraAuthCookie);
     if (loggedIn) console.log(`Session enregistrée dans .auth/ (${await saveSessionCookies(context)} cookies de session)`);
     else {
       console.log("Pas de session ITRA trouvée : rien n'a été enregistré.");
