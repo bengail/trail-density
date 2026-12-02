@@ -176,8 +176,15 @@ function spread(ys: number[], gap: number) {
 }
 
 // x = a number (year or rank), y = a score; lines with dots when there are few points.
-export function seriesChart(series: Series[], { name, fmt, xStep = 1, yStep = 50, xTicks, height = 260, dots = true }: { name: string; fmt: (v: number) => string; xStep?: number; yStep?: number; xTicks?: number[]; height?: number; dots?: boolean }) {
-  const W = WIDE;
+export interface SeriesOptions { name: string; fmt: (v: number) => string; xStep?: number; yStep?: number; xTicks?: number[]; height?: number; dots?: boolean; narrow?: boolean }
+
+// `narrow` adds a phone-sized drawing (shown under 480 px by the .chart-wide / .chart-narrow rules).
+export function seriesChart(series: Series[], options: SeriesOptions) {
+  if (!options.narrow) return drawSeries(WIDE, options.height ?? 260, series, options);
+  return both((W, height) => drawSeries(W, height, series, options), options.height ?? 260);
+}
+
+function drawSeries(W: number, height: number, series: Series[], { name, fmt, xStep = 1, yStep = 50, xTicks, dots = true }: SeriesOptions) {
   const used = series.filter(s => s.pts.length);
   const all = used.flatMap(s => s.pts);
   if (all.length < 2) return "";
@@ -188,7 +195,7 @@ export function seriesChart(series: Series[], { name, fmt, xStep = 1, yStep = 50
   const y = (v: number) => PAD.top + (1 - (v - lo) / (hi - lo)) * (height - PAD.top - PAD.bottom);
 
   let svg = yAxis(lo, hi, yStep, y, W);
-  const span = x1 - x0, every = xStep * (span > 16 ? 5 : span > 8 ? 2 : 1);
+  const span = x1 - x0, every = xStep * (W === NARROW ? (span > 8 ? 4 : span > 4 ? 2 : 1) : span > 16 ? 5 : span > 8 ? 2 : 1);
   const ticks = xTicks ?? Array.from({ length: Math.floor(span / every) + 1 }, (_, k) => x0 + k * every).concat(span % every ? [x1] : []);
   for (const v of ticks) svg += `<text class="tick" x="${x(v)}" y="${height - 8}" text-anchor="middle">${v}</text>`;
   const ends = spread(used.map(s => y(s.pts[s.pts.length - 1][1])), 18);
