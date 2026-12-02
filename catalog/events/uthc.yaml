@@ -206,6 +206,7 @@ races:
     editions:
       2026:
         utmb: 7501.ultra-trailharricanaducanadatrail30km.2026
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Harricana.du.Canada...UTHC.Trail.30k.Coupe.Qc/2026/109486
       2025:
         legacy: [data/courses/UTHC_2025_28.json]
         itra: https://itra.run/Races/RaceResults/Ultra.Trail.Harricana.du.Canada...UTHC.Trail.28K/2025/104087

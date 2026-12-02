@@ -9,10 +9,13 @@ races:
     editions:
       2026:
         utmb: 17141.ultratrailchic-chocslemarathondumont-albert.2026
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.marathon.du.Mont.Albert/2026/110772
       2025:
         utmb: 17141.ultratrailchic-chocslemarathondumont-albert.2025
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.marathon.du.Mont.Albert/2025/99854
       2024:
         utmb: 17141.ultratrailchic-chocslemarathondumont-albert.2024
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.marathon.du.Mont.Albert/2024/89761
       2023:
         utmb: 17141.ultratrailchic-chocslemarathondumont-albert.2023
         itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.marathon.du.Mont.Albert/2023/83538
@@ -51,10 +54,13 @@ races:
     editions:
       2026:
         utmb: 17139.ultratrailchic-chocsledemimarathondesaltitudes.2026
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.23.km.du.Mont.Albert/2026/110771
       2025:
         utmb: 17139.ultratrailchic-chocsledemimarathondesaltitudes.2025
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.23.km.du.Mont.Albert/2025/99853
       2024:
         utmb: 17139.ultratrailchic-chocsledemimarathondesaltitudes.2024
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.23.km.du.Mont.Albert/2024/89760
       2023:
         utmb: 17139.ultratrailchic-chocsledemimarathondesaltitudes.2023
         itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.demi.marathon.des.altitudes/2023/83537
