@@ -28,6 +28,8 @@ const regionByEvent = new Map((await loadCatalog()).events.map(ev => [ev.id, ev.
 
 const sql = connect();
 try {
+  // Reading every result row outgrew Supabase's default statement timeout (Dec 2026); lift it for this session.
+  await sql`SET statement_timeout = 0`;
   const editions = await sql`SELECT * FROM v2.edition_overview ORDER BY race_id, year DESC`;
   const sets = await sql`SELECT id, edition_id, source, n_results, warnings FROM v2.result_sets`;
   const stats = await sql`SELECT * FROM v2.edition_stats`;
