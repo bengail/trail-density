@@ -1,7 +1,7 @@
 // The per-edition part of a race page, as an HTML string: rendered at build time for the latest edition
 // and re-rendered in the browser when another year is picked.
 import { densityChart, fieldChart } from "./charts";
-import { t, fmtNum, fmtTime, flag, SOURCES, type Lang } from "./i18n";
+import { t, fmtNum, fmtTime, flag, athletePath, SOURCES, type Lang } from "./i18n";
 import { displayName } from "./names";
 import type { Edition, GenderBlock, Gender, Source } from "./types";
 
@@ -69,7 +69,7 @@ function topTable(lang: Lang, g: Gender, b: GenderBlock | undefined) {
   const rows = b.top10.map((r, i) => `
     <tr>
       <td class="num">${r.rank}</td>
-      <td class="who"><span class="flag" title="${r.nat ?? ""}">${flag(r.nat)}</span>${esc(displayName(r.name))}</td>
+      <td class="who"><span class="flag" title="${r.nat ?? ""}">${flag(r.nat)}</span>${r.athlete ? `<a href="${athletePath(lang, r.athlete)}">${esc(displayName(r.name))}</a>` : esc(displayName(r.name))}</td>
       <td class="num">${fmtTime(r.time_s)}</td>
       ${showMapped ? `<td class="num raw">${r.index}</td><td class="num idx">${b.curve[i]}</td>` : `<td class="num idx">${r.index}</td>`}
     </tr>`).join("");

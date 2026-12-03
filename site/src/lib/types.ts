@@ -10,6 +10,7 @@ export interface Runner {
   nat: string | null;
   index: number;
   time_s: number | null;
+  athlete: string | null;                          // athletes/<id>.json
 }
 
 export interface GenderBlock {
@@ -96,3 +97,18 @@ export interface PlacementRace {
 }
 
 export type Scale = "itra" | "utmb";
+
+// athletes/<id>.json
+export interface AthleteResult {
+  race: string; year: number; name: string; country: string | null; format: Format;
+  rank: number | null; time_s: number | null; itra: number | null; utmb: number | null;
+  rci10: number | null; n: number | null;           // the field: RCI10 and finishers of the athlete's gender
+}
+export interface Rival { id: string; name: string; nat: string | null; n: number; ahead: number }
+export interface Athlete {
+  id: string; name: string; gender: Gender; nat: string | null; homonyms?: boolean;
+  results: AthleteResult[];                         // newest first
+  rivals: Rival[];
+}
+// athletes.json: one row per athlete, most top 10s first.
+export type AthleteEntry = [id: string, name: string, gender: Gender, nat: string | null, starts: number, top10: number, wins: number];

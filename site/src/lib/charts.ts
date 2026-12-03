@@ -196,7 +196,9 @@ function drawSeries(W: number, height: number, series: Series[], { name, fmt, xS
 
   let svg = yAxis(lo, hi, yStep, y, W);
   const span = x1 - x0, every = xStep * (W === NARROW ? (span > 8 ? 4 : span > 4 ? 2 : 1) : span > 16 ? 5 : span > 8 ? 2 : 1);
-  const ticks = xTicks ?? Array.from({ length: Math.floor(span / every) + 1 }, (_, k) => x0 + k * every).concat(span % every ? [x1] : []);
+  // The last value always shows; a regular tick too close to it gives way (2024 and 2026 would overlap).
+  const regular = Array.from({ length: Math.floor(span / every) + 1 }, (_, k) => x0 + k * every);
+  const ticks = xTicks ?? (span % every ? regular.filter(v => x1 - v >= every * 0.75).concat([x1]) : regular);
   for (const v of ticks) svg += `<text class="tick" x="${x(v)}" y="${height - 8}" text-anchor="middle">${v}</text>`;
   const ends = spread(used.map(s => y(s.pts[s.pts.length - 1][1])), 18);
   used.forEach((s, k) => {

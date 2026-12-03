@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/athletes.css";
+import { famousDuels } from "../lib/data";
+import { duelView, esc } from "../lib/athletes";
+import { t, athletePath, duelPath, flag, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+// Never opens empty: the first famous head-to-head, until the URL says otherwise (?a=…&b=…).
+const famous = famousDuels();
+const first = famous[0];
+---
+<Base lang={lang} title={`${s.duel_title} — Trail Density`} description={s.duel_sub} alternate={{ fr: duelPath("fr"), en: duelPath("en") }}>
+  <div class="wrap runners duel" data-lang={lang} data-a={first.a.id} data-b={first.b.id}>
+    <section>
+      <p class="eyebrow"><a href={athletePath(lang)}>{s.athletes_title}</a> · {s.duel_title}</p>
+      <h1>{s.duel_title}</h1>
+      <p class="muted lede">{s.duel_sub}</p>
+    </section>
+
+    <section class="pickers">
+      {(["a", "b"] as const).map(k => (
+        <div class="race-search" data-slot={k}>
+          <span class={`slot ${k}`}>{k.toUpperCase()}</span>
+          <input type="search" placeholder={s.duel_pick(k.toUpperCase())} aria-label={s.duel_pick(k.toUpperCase())} autocomplete="off" />
+          <ul class="matches search-matches" role="listbox" hidden></ul>
+        </div>
+      ))}
+    </section>
+    <p class="suggest"><span class="eyebrow">{s.duel_suggest}</span>
+      {famous.map(d => <a class="chip" href={duelPath(lang, d.a.id, d.b.id)}>{flag(d.a.nat)} {d.a.name.split(" ").slice(-1)[0]} – {flag(d.b.nat)} {d.b.name.split(" ").slice(-1)[0]}</a>)}
+    </p>
+
+    <div data-view>
+      <Fragment set:html={duelView(lang, first.a, first.b)} />
+    </div>
+  </div>
+</Base>
+
+<script is:inline>
+  if (new URLSearchParams(location.search).get("a")) document.querySelector(".duel [data-view]").classList.add("loading");
+</script>
+
+<script>
+  import { duelView, athleteView, attachAthleteSearch, esc } from "../lib/athletes";
+  import { t, duelPath, type Lang } from "../lib/i18n";
+  import type { Athlete, AthleteEntry } from "../lib/types";
+
+  const root = document.querySelector<HTMLElement>(".duel")!;
+  const lang = root.dataset.lang as Lang;
+  const s = t(lang);
+  const view = root.querySelector<HTMLElement>("[data-view]")!;
+  const params = new URLSearchParams(location.search);
+  let a = params.get("a") ?? root.dataset.a!;
+  let b = params.get("b");
+  if (!params.get("a")) b = root.dataset.b!;
+
+  let entries: AthleteEntry[] | null = null;
+  let loading: Promise<unknown> | null = null;
+  const loadEntries = () => (loading ??= fetch("/data/athletes.json").then(r => r.json()).then(e => (entries = e)));
+  const cache = new Map<string, Promise<Athlete | null>>();
+  const fetchAthlete = (id: string) => {
+    if (!cache.has(id)) cache.set(id, fetch(`/data/athletes/${encodeURIComponent(id)}.json`).then(r => (r.ok ? r.json() : null)));
+    return cache.get(id)!;
+  };
+
+  async function render() {
+    view.classList.add("loading");
+    const [x, y] = await Promise.all([fetchAthlete(a), b ? fetchAthlete(b) : null]);
+    if (!x) view.innerHTML = `<p class="card muted">${esc(s.athlete_missing)}</p>`;
+    else if (!y) view.innerHTML = athleteView(lang, x);          // one runner picked: their page, while choosing the other
+    else {
+      view.innerHTML = duelView(lang, x, y);
+      document.title = `${x.name} – ${y.name} — Trail Density`;
+    }
+    view.classList.remove("loading");
+  }
+
+  for (const box of root.querySelectorAll<HTMLElement>("[data-slot]")) {
+    const k = box.dataset.slot as "a" | "b";
+    const input = box.querySelector("input")!;
+    input.addEventListener("focus", () => loadEntries(), { once: true });
+    input.addEventListener("input", async () => { if (!entries) { await loadEntries(); input.dispatchEvent(new Event("input")); } });
+    attachAthleteSearch({
+      lang, input, list: box.querySelector("ul")!, entries: () => entries,
+      exclude: () => [a, b].filter((v): v is string => !!v),
+      onPick: id => {
+        if (k === "a") a = id; else b = id;
+        history.replaceState(null, "", duelPath(lang, a, b ?? undefined));
+        render();
+      },
+    });
+  }
+
+  if (params.get("a")) render();
+</script>

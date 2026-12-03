@@ -2,7 +2,7 @@
 // The same files are served to the browser under /data/.
 import fs from "node:fs";
 import path from "node:path";
-import type { Index, PlacementRace, Race, RaceSummary } from "./types";
+import type { Athlete, AthleteEntry, Gender, Index, PlacementRace, Race, RaceSummary } from "./types";
 
 const DATA_DIR = path.resolve("public/data");
 
@@ -42,4 +42,38 @@ export function formatRank(race: RaceSummary, g: "M" | "F") {
 
 export function catalogRank(race: RaceSummary, g: "M" | "F") {
   return rankAmong(race, g, () => true);
+}
+
+// athletes.json and athletes/<id>.json (runner pages, head-to-heads).
+let athletes: AthleteEntry[] | null = null;
+export function loadAthletes(): AthleteEntry[] {
+  return (athletes ??= JSON.parse(fs.readFileSync(path.join(DATA_DIR, "athletes.json"), "utf8")));
+}
+
+export function loadAthlete(id: string): Athlete {
+  return JSON.parse(fs.readFileSync(path.join(DATA_DIR, "athletes", `${id}.json`), "utf8"));
+}
+
+// Suggested head-to-heads: winners (several victories each) who met often, the closest and longest records first.
+export function famousDuels(perGender = 3) {
+  const entries = loadAthletes().filter(e => e[5] >= 8 && e[6] >= 4);
+  const known = new Set(entries.map(e => e[0]));
+  const pairs: { a: string; b: string; g: Gender; score: number }[] = [];
+  for (const e of entries) {
+    for (const r of loadAthlete(e[0]).rivals) {
+      if (!known.has(r.id) || r.id < e[0] || r.n < 4) continue;
+      pairs.push({ a: e[0], b: r.id, g: e[2], score: r.n + 2 * Math.min(r.ahead, r.n - r.ahead) });
+    }
+  }
+  pairs.sort((x, y) => y.score - x.score);
+  const pick = (g: Gender) => {
+    const used = new Set<string>(), out: typeof pairs = [];
+    for (const p of pairs.filter(p => p.g === g)) {
+      if (used.has(p.a) || used.has(p.b)) continue;
+      used.add(p.a); used.add(p.b); out.push(p);
+      if (out.length === perGender) break;
+    }
+    return out;
+  };
+  return [...pick("F"), ...pick("M")].map(p => ({ a: loadAthlete(p.a), b: loadAthlete(p.b) }));
 }

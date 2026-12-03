@@ -1,0 +1,97 @@
+/* Runner page and head-to-head (lib/athletes.ts). Markup is injected in the browser, hence plain global rules
+   scoped under .runners. */
+.runners { display: grid; gap: 22px; padding-top: 36px; }
+.runners h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; letter-spacing: -0.02em; }
+.runners .lede { margin: 8px 0 0; max-width: 680px; }
+.runners [data-view] { display: grid; gap: 24px; }
+/* Grid items default to min-width: auto, so a wide table would stretch the page instead of scrolling. */
+.runners > *, .runners [data-view] > * { min-width: 0; }
+.runners [data-view].loading { opacity: 0.4; }
+.runners h2 { font-size: 20px; font-weight: 800; }
+.runners .sub { margin: 2px 0 12px; font-size: 13px; }
+.runners .note { font-size: 13px; max-width: 760px; margin: 0; }
+.runners .warn { margin: 10px 0 0; padding-left: 10px; border-left: 3px solid var(--text-3); font-size: 14px; max-width: 680px; }
+.runners .who-head .eyebrow { margin: 0 0 6px; }
+
+/* Key figures */
+.runners .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0; margin: 0; }
+.runners .kpi { padding: 4px 14px 4px 0; border-left: 0; }
+.runners .kpi dt { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-2); }
+.runners .kpi dd { margin: 0; }
+.runners .kpi .num { font-size: clamp(28px, 6vw, 40px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+.runners .kpis.f .kpi .num { color: var(--women); }
+.runners .kpis.m .kpi .num { color: var(--men); }
+.runners .kpi .note { font-size: 12px; color: var(--text-3); }
+
+/* Tables */
+.runners .table-scroll { overflow-x: auto; }
+.runners table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.runners th, .runners td { text-align: left; padding: 8px 8px; border-top: 1px solid var(--divider); vertical-align: top; }
+.runners thead th { border-top: 0; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-2); white-space: nowrap; }
+.runners td.num, .runners th.num { text-align: right; white-space: nowrap; }
+.runners .results td:first-child, .runners .results th:first-child { text-align: left; }
+.runners .results td.race a { font-weight: 600; text-decoration: none; }
+.runners .results td.race a:hover { text-decoration: underline; }
+.runners .results .place small { color: var(--text-3); font-size: 11px; }
+
+/* Rivals and landing lists */
+.runners .rivals, .runners .most { list-style: none; margin: 0; padding: 0; }
+.runners .rivals li, .runners .most li { border-top: 1px solid var(--divider); }
+.runners .rivals a, .runners .most a {
+  display: flex; align-items: baseline; gap: 10px; padding: 9px 0; text-decoration: none;
+}
+.runners .rivals .who, .runners .most .who { font-weight: 600; flex: 1; min-width: 0; }
+.runners .rivals a:hover .who, .runners .most a:hover .who { text-decoration: underline; }
+.runners .rivals .meta { font: 500 12px var(--mono); color: var(--text-3); }
+.runners .rivals .go { color: var(--text-3); }
+.runners .most .value { font-weight: 600; }
+.runners .most .value small { font-size: 11px; color: var(--text-3); font-weight: 500; }
+.runners .f .most .value { color: var(--women); }
+.runners .m .most .value { color: var(--men); }
+
+/* Head-to-head */
+.runners .pickers { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .runners .pickers { grid-template-columns: 1fr 1fr; } }
+.runners .pickers .race-search { max-width: none; }
+.runners .pickers .slot { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+.runners .slot.a { color: var(--c2); }
+.runners .slot.b { color: var(--c3); }
+.runners .suggest { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.runners .suggest a { text-decoration: none; }
+.runners .suggest a:hover { color: var(--text); border-color: var(--text-3); }
+.runners .duel-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 12px; }
+.runners .duel-head .side.b { text-align: right; }
+.runners .duel-head h2 { font-size: clamp(18px, 3.4vw, 26px); }
+.runners .duel-head h2 a { text-decoration: none; }
+.runners .duel-head h2 a:hover { text-decoration: underline; }
+.runners .duel-head .eyebrow, .runners .duel-head p { margin: 0; }
+.runners .duel-head .tally { font-size: clamp(48px, 12vw, 88px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin-top: 8px; }
+.runners .side.a .tally { color: var(--c2); }
+.runners .side.b .tally { color: var(--c3); }
+.runners .vs { font-size: clamp(40px, 10vw, 72px); color: var(--text-3); align-self: end; margin: 0 0 20px !important; }
+.runners .count { font: 600 14px var(--mono); color: var(--text-3); margin-left: 6px; }
+.runners .duel-table th.a { color: var(--c2); text-align: right; }
+.runners .duel-table th.b { color: var(--c3); text-align: right; }
+.runners .duel-table td small { display: block; font-size: 11px; color: var(--text-3); }
+.runners .duel-table td.won { font-weight: 700; }
+.runners .duel-table td.race small.ahead { font: 500 11px var(--mono); margin-top: 2px; }
+.runners .duel-table small.ahead.a { color: var(--c2); }
+.runners .duel-table small.ahead.b { color: var(--c3); }
+.runners .side-name { font-size: 17px; margin-bottom: 10px; }
+.runners .side-name a { text-decoration: none; }
+.runners .side-name a:hover { text-decoration: underline; }
+.runners .side-name.a { color: var(--c2); }
+.runners .side-name.b { color: var(--c3); }
+.runners .legend { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+.runners [hidden] { display: none; }
+
+@media (max-width: 560px) {
+  .runners th, .runners td { padding: 8px 4px; }
+  .runners .results .place small { display: none; }
+  .runners .rivals a { flex-wrap: wrap; row-gap: 2px; }
+  .runners .rivals .who { flex-basis: 100%; }
+  .runners .rivals .go { display: none; }
+  .runners .rivals .meta { order: 3; flex-basis: 100%; }
+  .runners .results th:nth-child(6), .runners .results td:nth-child(6),
+  .runners .results th:nth-child(7), .runners .results td:nth-child(7) { display: none; }
+}
