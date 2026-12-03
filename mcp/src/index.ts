@@ -1,5 +1,6 @@
 // Trail Density MCP server: read-only questions about trail race field strength (RCI).
-// Stateless Worker; all data comes from the public JSON the site publishes (/data/index.json, /data/races/<id>.json).
+// Stateless Worker; all data comes from the public JSON the site publishes (/data/index.json, /data/races/<id>.json,
+// /data/athletes.json, /data/athletes/<id>.json).
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
@@ -27,6 +28,7 @@ Women's scores are converted to the men's scale (Enduraw formulas) so women's an
 Formats: vertical, short (<30 km), medium (30–60 km), long (60–120 km), ultra (>=120 km).
 The database covers a curated set of elite races (Golden Trail Series, UTMB World Series, WMRA, major US/European races), not every race.
 Use "rankings" for "which race is the most competitive" questions, "find_races" to resolve a race name to an id, "race" for one race's history or an edition's top 10, "compare" for 2–4 races.
+Runners: "runner" for one runner's results in the catalog races, "head_to_head" for two runners' shared races. Only runners with at least one top 10 in a catalog race are covered.
 Always cite the edition year and gender, and link to the race page (url field) when useful. A difference of a few points is not meaningful.`;
 
 const text = (data: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(data) }] });
@@ -94,8 +96,65 @@ function resolve(races: RaceSummary[], ref: string) {
   throw new Error(hits.length ? `"${ref}" is ambiguous: ${hits.map(r => r.id).join(", ")}` : `No race matches "${ref}". Use find_races.`);
 }
 
+// Runners: everyone with a top 10 in a catalog race. athletes.json rows are [id, name, gender, nat, starts, top10s, wins].
+type AthleteRow = [string, string, Gender, string | null, number, number, number];
+interface AthleteResult {
+  race: string; year: number; rank: number | null; time_s: number | null; itra: number | null; utmb: number | null;
+  name: string; country: string | null; format: Format | null; rci10: number | null; n: number | null;
+}
+interface Athlete {
+  id: string; name: string; gender: Gender; nat: string | null; homonyms?: boolean; results: AthleteResult[];
+  rivals: { id: string; name: string; nat: string | null; n: number; ahead: number }[];
+}
+const loadAthletes = (env: Env) => getJson<AthleteRow[]>(env, "athletes.json");
+const runnerUrl = (env: Env, id: string) => `${env.SITE_URL}/en/runner/?a=${id}`;
+const duelUrl = (env: Env, a: string, b: string) => `${env.SITE_URL}/en/head-to-head/?a=${a}&b=${b}`;
+
+// Every word of the query must start a word of the name (accents and case ignored): "walmsley", "jim walm", "kilian jornet".
+function findRunners(rows: AthleteRow[], ref: string) {
+  const exact = rows.find(r => r[0] === ref);
+  if (exact) return [exact];
+  const words = fold(ref).split(/[^a-z0-9]+/).filter(Boolean);
+  return rows.filter(r => {
+    const name = fold(r[1]).split(/[^a-z0-9]+/);
+    return words.every(w => name.some(n => n.startsWith(w)));
+  });   // athletes.json is already sorted by top 10s, so the best-known runner comes first
+}
+
+const rowBrief = (env: Env, r: AthleteRow) =>
+  ({ id: r[0], name: r[1], gender: r[2], nationality: r[3], starts: r[4], top10s: r[5], wins: r[6], url: runnerUrl(env, r[0]) });
+
+async function resolveRunner(env: Env, ref: string): Promise<Athlete> {
+  const hits = findRunners(await loadAthletes(env), ref);
+  if (hits.length !== 1) {
+    const list = hits.slice(0, 10).map(r => `${r[0]} (${r[1]}, ${r[2]}, ${r[3] ?? "?"}, top 10s: ${r[5]})`).join("; ");
+    throw new Error(hits.length
+      ? `"${ref}" matches ${hits.length} runners${hits.length > 10 ? " (first 10)" : ""}: ${list}. Call again with an id.`
+      : `No runner matches "${ref}". Only runners with a top 10 in a catalog race are covered.`);
+  }
+  return getJson<Athlete>(env, `athletes/${hits[0][0]}.json`);
+}
+
+function runnerStats(a: Athlete) {
+  const ranked = a.results.filter(r => r.rank != null);
+  const best = (scale: "itra" | "utmb") => {
+    const r = a.results.filter(r => r[scale] != null).sort((x, y) => y[scale]! - x[scale]! || y.year - x.year)[0];
+    return r ? { score: r[scale], race: r.name, year: r.year } : null;
+  };
+  return {
+    starts: a.results.length, wins: ranked.filter(r => r.rank === 1).length,
+    podiums: ranked.filter(r => r.rank! <= 3).length, top10s: ranked.filter(r => r.rank! <= 10).length,
+    best_itra: best("itra"), best_utmb: best("utmb"),
+  };
+}
+
+const resultRow = (env: Env, r: AthleteResult) => ({
+  year: r.year, race: r.name, race_id: r.race, country: r.country, format: r.format, place: r.rank, finishers: r.n,
+  time_s: r.time_s, itra_score: r.itra, utmb_score: r.utmb, field_rci10: r.rci10, race_url: raceUrl(env, r.race),
+});
+
 function createServer(env: Env) {
-  const server = new McpServer({ name: "trail-density", version: "1.0.0" }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "trail-density", version: "1.1.0" }, { instructions: INSTRUCTIONS });
   const gender = z.enum(["F", "M"]).describe("F = women, M = men");
   const format = z.enum(["vertical", "short", "medium", "long", "ultra"]);
 
@@ -167,6 +226,61 @@ function createServer(env: Env) {
       };
     }));
     return text(out);
+  });
+
+  server.registerTool("runner", {
+    description: "One runner's record in the catalog races: wins, podiums, top 10s, best ITRA/UTMB score, every result (place, time, score, strength of that field), and the runners met most often. Covers runners with at least one top 10 in a catalog race; results outside the catalog are not included. A name that matches several runners returns the candidates.",
+    inputSchema: z.object({
+      runner: z.string().describe("Runner id or name, accents ignored, e.g. 'walmsley', 'kilian jornet', 'courtney-dauwalter'"),
+      limit: z.number().int().min(1).max(200).default(40).describe("Most recent results to return"),
+    }),
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async ({ runner, limit }) => {
+    const a = await resolveRunner(env, runner);
+    return text({
+      id: a.id, name: a.name, gender: a.gender, nationality: a.nat, url: runnerUrl(env, a.id),
+      ...(a.homonyms ? { warning: "Several runners share this name in one race: this record may mix up more than one person." } : {}),
+      ...runnerStats(a),
+      results_total: a.results.length, results: a.results.slice(0, limit).map(r => resultRow(env, r)),
+      most_met: a.rivals.map(r => ({ id: r.id, name: r.name, nationality: r.nat, shared_races: r.n, ahead: r.ahead, head_to_head_url: duelUrl(env, a.id, r.id) })),
+      note: "Scores are the published ITRA/UTMB race scores (women's scores are not converted here, so compare a woman's score only with women's). field_rci10 is the RCI10 of that race's field, same gender.",
+    });
+  });
+
+  server.registerTool("head_to_head", {
+    description: "Two runners against each other: the catalog race editions both finished, who finished ahead in each (same gender: better place; otherwise faster time) and by how much, the tally, and each runner's summary.",
+    inputSchema: z.object({
+      a: z.string().describe("First runner: id or name"),
+      b: z.string().describe("Second runner: id or name"),
+    }),
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async ({ a: refA, b: refB }) => {
+    const [a, b] = await Promise.all([resolveRunner(env, refA), resolveRunner(env, refB)]);
+    if (a.id === b.id) throw new Error(`Both names resolve to ${a.id}.`);
+    const mine = new Map(a.results.map(r => [`${r.race}|${r.year}`, r]));
+    const sameGender = a.gender === b.gender;
+    const shared = b.results.flatMap(rb => {
+      const ra = mine.get(`${rb.race}|${rb.year}`);
+      if (!ra) return [];
+      let ahead: string | null = null;
+      if (sameGender && ra.rank != null && rb.rank != null && ra.rank !== rb.rank) ahead = ra.rank < rb.rank ? a.id : b.id;
+      else if (ra.time_s != null && rb.time_s != null && ra.time_s !== rb.time_s) ahead = ra.time_s < rb.time_s ? a.id : b.id;
+      return [{
+        year: rb.year, race: rb.name, race_id: rb.race, ahead,
+        time_gap_s: ra.time_s != null && rb.time_s != null ? Math.abs(ra.time_s - rb.time_s) : null,
+        [a.id]: { place: ra.rank, time_s: ra.time_s, itra_score: ra.itra, utmb_score: ra.utmb },
+        [b.id]: { place: rb.rank, time_s: rb.time_s, itra_score: rb.itra, utmb_score: rb.utmb },
+        race_url: raceUrl(env, rb.race),
+      }];
+    });
+    const who = (x: Athlete) => ({ id: x.id, name: x.name, gender: x.gender, nationality: x.nat, url: runnerUrl(env, x.id), ...runnerStats(x) });
+    return text({
+      a: who(a), b: who(b), url: duelUrl(env, a.id, b.id),
+      shared_races: shared.length,
+      tally: { [a.id]: shared.filter(x => x.ahead === a.id).length, [b.id]: shared.filter(x => x.ahead === b.id).length },
+      rule: sameGender ? "Same gender: the better place is ahead." : "Woman and man: the faster time is ahead. Their scores are on different scales and should not be compared.",
+      races: shared,
+    });
   });
 
   server.registerTool("methodology", {
