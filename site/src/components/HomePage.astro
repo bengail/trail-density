@@ -21,7 +21,7 @@ const risers = (["F", "M"] as Gender[])
   .sort((a, b) => b.delta! - a.delta!)
   .slice(0, 6);
 ---
-<Base lang={lang} title={`Trail Density — ${s.tagline}`} description={s.home_sub} alternate={{ fr: "/fr/", en: "/en/" }}>
+<Base lang={lang} title={`Trail Density — ${s.tagline}`} description={s.home_sub} alternate={{ fr: "/fr/", en: "/en/" }} jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: "Trail Density", url: new URL(`/${lang}/`, Astro.site).href, inLanguage: lang, description: s.home_sub }}>
   <div class="wrap home">
     <section class="intro">
       <p class="eyebrow">Trail Density · RCI</p>

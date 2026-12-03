@@ -68,6 +68,10 @@ function drawHistory(W: number, height: number, editions: Edition[], labels: { M
     const midY = (ends.M + ends.F) / 2, upper = ends.M <= ends.F ? "M" : "F";
     ends[upper] = midY - 13; ends[upper === "M" ? "F" : "M"] = midY + 13;
   }
+  // One hidden mark per edition year: the race page shows the one of the edition on screen.
+  for (const yr of new Set(years)) {
+    svg += `<line class="year-mark" data-mark="${yr}" x1="${x(yr)}" x2="${x(yr)}" y1="${PAD.top}" y2="${height - PAD.bottom}"/>`;
+  }
   for (const g of ["M", "F"] as const) {
     const p = altPts[g];
     if (!p.length) continue;

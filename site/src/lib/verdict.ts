@@ -51,3 +51,19 @@ export function raceVerdict(lang: Lang, kpis: { F: Kpi | null; M: Kpi | null }) 
   if (changes.length === genders.length && new Set(changes.map(c => c.text)).size === 1) return `${head}, ${changes[0].text}.`;
   return `${head}. ${changes.map(c => s.by(c.g, c.text)).join(" ")}`;
 }
+
+// The same sentence for any edition (race page, when a past year is picked), on the source shown,
+// compared with the previous edition that has an RCI10 on that source.
+export function editionVerdict(lang: Lang, editions: { year: number; sources: Record<string, any> }[], year: number, source: string) {
+  const i = editions.findIndex(e => e.year === year);
+  if (i < 0) return null;
+  const rci = (e: { sources: Record<string, any> }, g: Gender): number | null => e.sources[source]?.[g]?.rci10 ?? null;
+  const kpi = (g: Gender): Kpi | null => {
+    const v = rci(editions[i], g);
+    if (v == null) return null;
+    const prev = editions.slice(i + 1).find(e => rci(e, g) != null);
+    return { value: v, delta: prev ? { d: v - rci(prev, g)!, year: prev.year } : null };
+  };
+  const text = raceVerdict(lang, { F: kpi("F"), M: kpi("M") });
+  return text && (lang === "fr" ? `En ${year} : ${text[0].toLowerCase()}${text.slice(1)}` : `In ${year}: ${text[0].toLowerCase()}${text.slice(1)}`);
+}
