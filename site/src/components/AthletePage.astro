@@ -1,0 +1,88 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/athletes.css";
+import { loadAthletes } from "../lib/data";
+import { mostTop10 } from "../lib/athletes";
+import { t, athletePath, duelPath, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const entries = loadAthletes();
+---
+<Base lang={lang} title={`${s.athletes_title} — Trail Density`} description={s.athletes_sub} alternate={{ fr: athletePath("fr"), en: athletePath("en") }}>
+  <div class="wrap runners athlete" data-lang={lang}>
+    <section class="intro">
+      <p class="eyebrow"><a href={athletePath(lang)}>{s.athletes_title}</a> · <a href={duelPath(lang)}>{s.duel_title}</a></p>
+      <div class="race-search find">
+        <input type="search" placeholder={s.athlete_search} aria-label={s.athlete_search} autocomplete="off" />
+        <ul class="matches search-matches" role="listbox" hidden></ul>
+      </div>
+    </section>
+
+    <div data-view>
+      <section>
+        <h1>{s.athletes_title}</h1>
+        <p class="muted lede">{s.athletes_sub}</p>
+      </section>
+      <section class="pair">
+        <div class="card f">
+          <h2 class="g-title f">{s.women}</h2>
+          <p class="muted sub">{s.athletes_most}</p>
+          <Fragment set:html={mostTop10(lang, entries, "F")} />
+        </div>
+        <div class="card m">
+          <h2 class="g-title m">{s.men}</h2>
+          <p class="muted sub">{s.athletes_most}</p>
+          <Fragment set:html={mostTop10(lang, entries, "M")} />
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script is:inline>
+  // Avoid showing the landing list for a moment when the URL names a runner.
+  if (new URLSearchParams(location.search).get("a")) document.querySelector(".athlete [data-view]").classList.add("loading");
+</script>
+
+<script>
+  import { athleteView, attachAthleteSearch, esc } from "../lib/athletes";
+  import { t, athletePath, duelPath, type Lang } from "../lib/i18n";
+  import type { Athlete, AthleteEntry } from "../lib/types";
+
+  const root = document.querySelector<HTMLElement>(".athlete")!;
+  const lang = root.dataset.lang as Lang;
+  const s = t(lang);
+  const view = root.querySelector<HTMLElement>("[data-view]")!;
+  let entries: AthleteEntry[] | null = null;
+  const loadEntries = () => fetch("/data/athletes.json").then(r => r.json()).then(e => (entries = e));
+
+  async function show(id: string, push = false) {
+    view.classList.add("loading");
+    const res = await fetch(`/data/athletes/${encodeURIComponent(id)}.json`);
+    if (!res.ok) {
+      view.innerHTML = `<p class="card muted">${esc(s.athlete_missing)}</p>`;
+    } else {
+      const a: Athlete = await res.json();
+      view.innerHTML = athleteView(lang, a) + `
+        <p><a class="more" href="${duelPath(lang, a.id)}">${esc(s.duel_with)} →</a></p>`;
+      document.title = `${a.name} — Trail Density`;
+    }
+    view.classList.remove("loading");
+    if (push) { history.pushState(null, "", athletePath(lang, id)); window.scrollTo(0, 0); }
+  }
+
+  const input = root.querySelector<HTMLInputElement>(".find input")!;
+  const list = root.querySelector<HTMLUListElement>(".find .matches")!;
+  input.addEventListener("focus", () => { if (!entries) loadEntries(); }, { once: true });
+  attachAthleteSearch({ lang, input, list, entries: () => entries, onPick: id => show(id, true) });
+  input.addEventListener("input", async () => { if (!entries) { await loadEntries(); input.dispatchEvent(new Event("input")); } });
+
+  const id = new URLSearchParams(location.search).get("a");
+  if (id) show(id);
+  window.addEventListener("popstate", () => {
+    const id = new URLSearchParams(location.search).get("a");
+    if (id) show(id); else location.reload();
+  });
+</script>

@@ -6,6 +6,8 @@
 //   site/public/data/races/<race>.json   one race in full: per edition, source and gender, RCI levels,
 //                                 density curve, index histogram, depth counts and top 10
 //   site/public/data/placement.json      every finisher's score at each race's latest complete edition, for "Et moi ?"
+//   site/public/data/athletes.json       every runner with a top 10 in the catalog (search, duels)
+//   site/public/data/athletes/<id>.json  one runner's catalog results and most frequent rivals
 //
 // Each edition has a primary source (ITRA, else UTMB, else legacy) whose blocks are also copied to edition.M / .F;
 // every available source is under edition.sources. Charts and depth counts use the normalized index
@@ -15,6 +17,7 @@ import path from "node:path";
 import { connect } from "./lib/db.mjs";
 import { normalize } from "./lib/stats.mjs";
 import { loadCatalog } from "./lib/catalog.mjs";
+import { buildAthletes, rivalsOf } from "./lib/athletes.mjs";
 
 const OUT = path.resolve("site/public/data");
 const SOURCE_PRIORITY = ["itra", "utmb", "legacy"];
@@ -45,6 +48,15 @@ try {
     FROM v2.results ORDER BY result_set_id, gender, gender_rank`;
   for (const r of results) r.index = Number(r.index);         // numeric columns come back as strings
   const resultsBySet = groupBy(results, r => r.result_set_id);
+
+  // Athletes first: they tag result rows (r.athlete), which the top 10s below link to.
+  const setById = new Map(sets.map(s => [s.id, s]));
+  const editionById = new Map(editions.map(e => [e.edition_id, e]));
+  for (const r of results) {
+    const set = setById.get(r.result_set_id), ed = editionById.get(set.edition_id);
+    Object.assign(r, { edition_id: set.edition_id, source: set.source, race_id: ed.race_id, year: ed.year });
+  }
+  const { athletes, conflicts } = buildAthletes(results);
   const setsByEdition = groupBy(sets, s => s.edition_id);
   const statsByKey = new Map(stats.map(s => [`${s.edition_id}|${s.source}|${s.gender}`, s]));
 
@@ -109,9 +121,37 @@ try {
   bytes += await write("placement.json", [...races.values()].map(r => ({
     id: r.id, name: r.name, country: r.country, format: r.format, scales: placement.get(r.id),
   })));
-  console.log(`${races.size} races, ${editions.length} editions → site/public/data (${Math.round(bytes / 1024)} KB)`);
+  bytes += await writeAthletes(athletes, races);
+  console.log(`${races.size} races, ${editions.length} editions, ${athletes.length} athletes → site/public/data (${Math.round(bytes / 1024)} KB)`);
+  if (conflicts.length) console.log(`  ${conflicts.length} result rows share an athlete's name in the same race (homonyms, flagged on their page)`);
 } finally {
   await sql.end();
+}
+
+// athletes.json: [id, name, gender, nat, starts, top 10s, wins] per runner; athletes/<id>.json: the full record.
+async function writeAthletes(athletes, races) {
+  await fs.mkdir(path.join(OUT, "athletes"), { recursive: true });
+  const rivals = rivalsOf(athletes);
+  const byId = new Map(athletes.map(a => [a.id, a]));
+  let bytes = 0;
+  const list = [];
+  for (const a of athletes) {
+    const results = a.results.map(({ edition, ...r }) => {
+      const race = races.get(r.race), ed = race?.editions.find(e => e.year === r.year);
+      return { ...r, name: race?.name ?? r.race, country: race?.country ?? null, format: race?.format ?? null,
+        rci10: ed?.[a.gender]?.rci10 ?? null, n: ed?.[a.gender]?.n ?? null };
+    });
+    const top10 = results.filter(r => r.rank != null && r.rank <= 10).length;
+    const wins = results.filter(r => r.rank === 1).length;
+    list.push([a.id, a.name, a.gender, a.nat, results.length, top10, wins]);
+    bytes += await write(`athletes/${a.id}.json`, {
+      id: a.id, name: a.name, gender: a.gender, nat: a.nat, ...(a.homonyms ? { homonyms: true } : {}),
+      results,
+      rivals: (rivals.get(a.id) ?? []).map(r => ({ ...r, name: byId.get(r.id).name, nat: byId.get(r.id).nat })),
+    });
+  }
+  list.sort((a, b) => b[5] - a[5] || b[4] - a[4] || a[1].localeCompare(b[1]));
+  return bytes + await write("athletes.json", list);
 }
 
 function isPartial(set) {
@@ -143,7 +183,7 @@ function genderBlock(st, field) {
     hist: { ...HIST, counts: hist },
     depth: Object.fromEntries(DEPTH_THRESHOLDS.map(t => [t, scores.filter(v => v >= t).length])),
     gap_1_10: top.length === 10 ? scores[0] - scores[9] : null,
-    top10: top.map(r => ({ rank: r.gender_rank, overall: r.rank, name: r.runner, nat: r.nationality?.trim() ?? null, index: r.index, time_s: r.time_s })),
+    top10: top.map(r => ({ rank: r.gender_rank, overall: r.rank, name: r.runner, nat: r.nationality?.trim() ?? null, index: r.index, time_s: r.time_s, athlete: r.athlete ?? null })),
   };
 }
 

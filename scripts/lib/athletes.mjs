@@ -1,0 +1,144 @@
+// Athletes: every runner who finished in a top 10 (by gender) of a catalog race, with all their catalog results.
+//
+// Sources publish no shared runner id, only names, written differently ("KIRIAGO Philemon Ombogo" on ITRA,
+// "Philemon KIRIAGO" on UTMB). A runner is identified by gender + nationality + the set of name words. Spellings of
+// the same edition on two sources are joined when the finish time is identical and the names agree: same letters
+// ("GRENFELLSHAW Luke" / "Luke GRENFELL-SHAW"), or the shorter name's words all in the longer one ("Philemon KIRIAGO"),
+// the latter only when that holds in at least half the shorter name's races, or "JEAN Philippe" would absorb a
+// "Jean-Philippe PARRO" met once. Only top-10 runners get a page, so homonyms are rare; a name seen twice in one
+// result list marks the athlete as possibly several people.
+import { displayName } from "../../site/src/lib/names.ts";
+
+const SOURCE_PRIORITY = ["itra", "legacy", "utmb"];
+
+export const nameWords = s => (s ?? "").normalize("NFD").replace(/\p{M}/gu, "")
+  .replace(/\([^)]*\)|\*/g, " ").toLowerCase().replace(/[^a-z\s'-]/g, " ").split(/[\s'-]+/).filter(Boolean);
+
+const isAnonymous = runner => /anonym|unknown|^\s*$/i.test(runner ?? "");
+const letters = words => words.join("").split("").sort().join("");
+
+// "same" (same letters), "subset" (the shorter name's words all in the longer one) or null.
+function nameMatch(a, b) {
+  const wa = new Set(nameWords(a)), wb = new Set(nameWords(b));
+  if (letters([...wa]) === letters([...wb])) return "same";
+  const [small, big] = wa.size <= wb.size ? [wa, wb] : [wb, wa];
+  return small.size >= 2 && [...small].every(w => big.has(w)) ? "subset" : null;
+}
+
+export const slug = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const push = (map, k, v) => (map.get(k) ?? map.set(k, []).get(k)).push(v);
+
+// rows: { edition_id, race_id, year, source, gender, gender_rank, rank, index, runner, nationality, time_s }
+// Sets row.athlete on every row that belongs to an athlete.
+export function buildAthletes(rows) {
+  const parent = new Map();
+  const find = k => { let p = parent.get(k) ?? k; if (p !== k) { p = find(p); parent.set(k, p); } return p; };
+  const union = (a, b) => { a = find(a); b = find(b); if (a !== b) parent.set(a, b); };
+
+  const named = rows.filter(r => r.gender && !isAnonymous(r.runner));
+  const editionsOf = new Map();
+  for (const r of named) {
+    r.key = `${r.gender}|${r.nationality?.trim() ?? ""}|${[...new Set(nameWords(r.runner))].sort().join(" ")}`;
+    (editionsOf.get(r.key) ?? editionsOf.set(r.key, new Set()).get(r.key)).add(r.edition_id);
+  }
+
+  // Join the sources of one edition: same gender, same time, compatible names.
+  const sameFinish = new Map();
+  for (const r of named) if (r.time_s) push(sameFinish, `${r.edition_id}|${r.gender}|${r.time_s}`, r);
+  const subsetLinks = new Map();          // "short key\tlong key" → editions where both spellings finished together
+  for (const group of sameFinish.values()) {
+    for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) {
+      const a = group[i], b = group[j];
+      if (a.source === b.source || a.key === b.key) continue;
+      const m = nameMatch(a.runner, b.runner);
+      if (m === "same") union(a.key, b.key);
+      else if (m === "subset") {
+        const [short, long] = nameWords(a.runner).length <= nameWords(b.runner).length ? [a, b] : [b, a];
+        const k = `${short.key}\t${long.key}`;
+        (subsetLinks.get(k) ?? subsetLinks.set(k, new Set()).get(k)).add(a.edition_id);
+      }
+    }
+  }
+  for (const [k, eds] of subsetLinks) {
+    const [short, long] = k.split("\t");
+    if (eds.size * 2 >= editionsOf.get(short).size) union(short, long);
+  }
+
+  // Runners with at least one top 10, and all their rows.
+  const top = new Set(named.filter(r => r.gender_rank && r.gender_rank <= 10).map(r => find(r.key)));
+  const rowsOf = new Map();
+  for (const r of named) { const c = find(r.key); if (top.has(c)) push(rowsOf, c, r); }
+
+  const athletes = [];
+  const conflicts = [];
+  const usedIds = new Set();
+  // Most results first, so the best-known runner keeps the plain id when two share a name.
+  for (const rs of [...rowsOf.values()].sort((a, b) => b.length - a.length)) {
+    // One row per edition and source: a second one is a homonym in the same race.
+    const bySet = new Map();
+    for (const r of rs) {
+      const k = `${r.edition_id}|${r.source}`;
+      const cur = bySet.get(k);
+      if (!cur) bySet.set(k, r);
+      else {
+        conflicts.push(`${r.edition_id} [${r.source}] ${r.runner} / ${cur.runner}`);
+        if ((r.gender_rank ?? 1e9) < (cur.gender_rank ?? 1e9)) bySet.set(k, r);
+      }
+    }
+    const byEdition = new Map();
+    for (const r of bySet.values()) push(byEdition, r.edition_id, r);
+
+    const results = [...byEdition.values()].map(set => {
+      set.sort((a, b) => SOURCE_PRIORITY.indexOf(a.source) - SOURCE_PRIORITY.indexOf(b.source));
+      const main = set[0];
+      const scale = s => set.find(r => (s === "itra" ? r.source !== "utmb" : r.source === "utmb"))?.index ?? null;
+      return {
+        race: main.race_id, year: main.year, edition: main.edition_id,
+        rank: main.gender_rank ?? null, time_s: main.time_s ?? null,
+        itra: scale("itra"), utmb: scale("utmb"),
+      };
+    }).sort((a, b) => b.year - a.year || a.race.localeCompare(b.race));
+
+    // Name: the most frequent spelling, ITRA's preferred on ties.
+    const counts = new Map();
+    for (const r of rs) counts.set(r.runner, (counts.get(r.runner) ?? 0) + (r.source === "itra" ? 1.1 : 1));
+    const name = displayName([...counts].sort((a, b) => b[1] - a[1])[0][0]);
+    const nats = new Map();
+    for (const r of rs) if (r.nationality?.trim()) nats.set(r.nationality.trim(), (nats.get(r.nationality.trim()) ?? 0) + 1);
+    const nat = [...nats].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+
+    let id = slug(name) || "runner";
+    if (usedIds.has(id)) id = `${id}-${(nat ?? rs[0].gender).toLowerCase()}`;
+    for (let n = 2; usedIds.has(id); n++) id = `${id.replace(/-\d+$/, "")}-${n}`;
+    usedIds.add(id);
+
+    const athlete = { id, name, gender: rs[0].gender, nat, results };
+    if (bySet.size < rs.length) athlete.homonyms = true;
+    for (const r of rs) r.athlete = id;
+    athletes.push(athlete);
+  }
+  return { athletes, conflicts };
+}
+
+// The runners an athlete met most often (same edition, same gender), with how often each finished ahead.
+export function rivalsOf(athletes, max = 6) {
+  const byEdition = new Map();
+  for (const a of athletes) for (const r of a.results) if (r.rank != null) push(byEdition, r.edition, { a, r });
+  const meet = new Map();                 // athlete id → Map(rival id → { n, ahead })
+  for (const list of byEdition.values()) {
+    for (const x of list) for (const y of list) {
+      if (x === y || x.a.gender !== y.a.gender) continue;
+      const m = meet.get(x.a.id) ?? meet.set(x.a.id, new Map()).get(x.a.id);
+      const c = m.get(y.a.id) ?? m.set(y.a.id, { n: 0, ahead: 0 }).get(y.a.id);
+      c.n++;
+      if (x.r.rank < y.r.rank) c.ahead++;
+    }
+  }
+  const out = new Map();
+  for (const [id, m] of meet) {
+    out.set(id, [...m].filter(([, c]) => c.n >= 2).sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]))
+      .slice(0, max).map(([rid, c]) => ({ id: rid, n: c.n, ahead: c.ahead })));
+  }
+  return out;
+}
