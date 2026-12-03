@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { t, rankingsPath, comparePath, recordsPath, mePath, methodPath, type Lang } from "../lib/i18n";
+import { t, rankingsPath, comparePath, athletePath, recordsPath, quebecPath, mePath, methodPath, type Lang } from "../lib/i18n";
 
 interface Props {
   lang: Lang;
@@ -47,7 +47,9 @@ const other: Lang = lang === "fr" ? "en" : "fr";
           <div class="links">
             <a href={rankingsPath(lang)}>{s.nav_rankings}</a>
             <a href={comparePath(lang)}>{s.nav_compare}</a>
+            <a href={athletePath(lang)}>{s.nav_athletes}</a>
             <a href={recordsPath(lang)}>{s.nav_records}</a>
+            <a href={quebecPath(lang)}>Québec</a>
             <a href={mePath(lang)}>{s.nav_me}</a>
             <a href={methodPath(lang)}>{s.nav_method}</a>
           </div>
@@ -87,7 +89,7 @@ const other: Lang = lang === "fr" ? "en" : "fr";
   }
   /* Phones: the links take a row of their own and wrap, so none is ever out of sight. The header stops being
      sticky so it doesn't eat the screen. */
-  @media (max-width: 700px) {
+  @media (max-width: 860px) {
     .site-header { position: static; }
     .bar { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }
     nav { display: contents; }
