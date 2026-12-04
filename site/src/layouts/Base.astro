@@ -59,7 +59,13 @@ const other: Lang = lang === "fr" ? "en" : "fr";
             <a href={mePath(lang)}>{s.nav_me}</a>
             <a href={methodPath(lang)}>{s.nav_method}</a>
           </div>
-          <a class="lang" href={alternate[other]} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+          <div class="tools">
+            <button type="button" class="share" data-share data-copied={s.share_copied} aria-live="polite">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5v9M4.5 5 8 1.5 11.5 5M3 8.5v5h10v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>{s.share}</span>
+            </button>
+            <a class="lang" href={alternate[other]} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+          </div>
         </nav>
       </div>
     </header>
@@ -89,10 +95,17 @@ const other: Lang = lang === "fr" ? "en" : "fr";
   .links { display: flex; gap: 18px; }
   nav a { text-decoration: none; color: var(--text-2); }
   nav a:hover { color: var(--text); }
-  nav .lang {
+  nav .lang, .share {
     font: 600 12px var(--mono); padding: 4px 8px;
     border: 1px solid var(--border); border-radius: var(--radius-s);
   }
+  .tools { display: flex; align-items: center; gap: 8px; }
+  .share {
+    display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    background: none; color: var(--text-2); line-height: inherit;
+  }
+  .share:hover { color: var(--text); border-color: var(--text-2); }
+  .share.done { color: var(--men); border-color: var(--men); }
   /* Phones: the links take a row of their own and wrap, so none is ever out of sight. The header stops being
      sticky so it doesn't eat the screen. */
   @media (max-width: 860px) {
@@ -106,3 +119,29 @@ const other: Lang = lang === "fr" ? "en" : "fr";
   }
   .site-footer { padding: 40px 16px 48px; font-size: 13px; }
 </style>
+
+<script>
+  // Share the page as it is now, filters and runners included: the address bar, not the canonical URL that
+  // search engines get. Phones open their share sheet; elsewhere the link goes to the clipboard.
+  const button = document.querySelector<HTMLButtonElement>("[data-share]");
+  button?.addEventListener("click", async () => {
+    const url = location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: document.title, url }); return; }
+      catch (e) { if ((e as Error).name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(url); } catch { prompt("", url); return; }
+    const label = button.querySelector("span")!;
+    const text = label.textContent;
+    label.textContent = button.dataset.copied!;
+    button.classList.add("done");
+    setTimeout(() => { label.textContent = text; button.classList.remove("done"); }, 2000);
+  });
+
+  // The other language keeps the filters (?format=, ?season=, ?y=…): both languages read the same parameters.
+  // Runner, head-to-head and compare pages already set the full link themselves.
+  document.querySelector<HTMLAnchorElement>("a.lang")?.addEventListener("click", e => {
+    const a = e.currentTarget as HTMLAnchorElement;
+    if (location.search && !a.search) a.search = location.search;
+  });
+</script>
