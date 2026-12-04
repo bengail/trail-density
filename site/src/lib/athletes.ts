@@ -89,7 +89,7 @@ function rivalsList(lang: Lang, a: Athlete) {
   </section>`;
 }
 
-export function athleteView(lang: Lang, a: Athlete) {
+export function athleteView(lang: Lang, a: Athlete, head = "") {
   const s = t(lang);
   const scale = scaleOf(a);
   const pts = seasons(a, scale);
@@ -101,6 +101,7 @@ export function athleteView(lang: Lang, a: Athlete) {
       ${header(lang, a)}
       <h1>${esc(a.name)}</h1>
       ${a.homonyms ? `<p class="warn">${s.homonyms}</p>` : ""}
+      ${head}
     </section>
     ${kpis(lang, a, scale)}
     ${chart ? `<section class="card"><h2>${s.athlete_chart}</h2><p class="muted sub">${s.athlete_chart_sub(SOURCES[scale])}</p>${chart}</section>` : ""}

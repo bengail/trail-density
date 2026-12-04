@@ -24,7 +24,7 @@ const first = famous[0];
       {(["a", "b"] as const).map(k => (
         <div class="race-search" data-slot={k}>
           <span class={`slot ${k}`}>{k.toUpperCase()}</span>
-          <input type="search" placeholder={s.duel_pick(k.toUpperCase())} aria-label={s.duel_pick(k.toUpperCase())} autocomplete="off" />
+          <input type="search" placeholder={s.duel_pick(k.toUpperCase())} aria-label={s.duel_pick(k.toUpperCase())} autocomplete="off" value={first[k].name} />
           <ul class="matches search-matches" role="listbox" hidden></ul>
         </div>
       ))}
@@ -46,6 +46,7 @@ const first = famous[0];
 <script>
   import { duelView, athleteView, attachAthleteSearch, esc } from "../lib/athletes";
   import { t, duelPath, type Lang } from "../lib/i18n";
+  import { setUrl } from "../lib/url";
   import type { Athlete, AthleteEntry } from "../lib/types";
 
   const root = document.querySelector<HTMLElement>(".duel")!;
@@ -66,14 +67,29 @@ const first = famous[0];
     return cache.get(id)!;
   };
 
+  // Each box shows the runner it holds; typing replaces it, leaving the box empty puts it back.
+  const inputs = Object.fromEntries([...root.querySelectorAll<HTMLElement>("[data-slot]")]
+    .map(box => [box.dataset.slot, box.querySelector("input")!])) as Record<"a" | "b", HTMLInputElement>;
+  const shown: Record<"a" | "b", string> = { a: inputs.a.value, b: inputs.b.value };
+  for (const k of ["a", "b"] as const) {
+    inputs[k].addEventListener("focus", () => inputs[k].select());
+    inputs[k].addEventListener("blur", () => setTimeout(() => { if (!inputs[k].value.trim()) inputs[k].value = shown[k]; }, 200));
+  }
+  const hold = (k: "a" | "b", name: string) => { shown[k] = inputs[k].value = name; };
+
   async function render() {
     view.classList.add("loading");
     const [x, y] = await Promise.all([fetchAthlete(a), b ? fetchAthlete(b) : null]);
+    hold("a", x?.name ?? ""); hold("b", y?.name ?? "");
+    setUrl(lang, l => duelPath(l, a, b ?? undefined));
     if (!x) view.innerHTML = `<p class="card muted">${esc(s.athlete_missing)}</p>`;
-    else if (!y) view.innerHTML = athleteView(lang, x);          // one runner picked: their page, while choosing the other
-    else {
+    else if (!y) {
+      // One runner picked: their page, while choosing the other.
+      view.innerHTML = athleteView(lang, x, `<p class="need-b">${esc(s.duel_need_b(x.name))}</p>`);
+      document.title = `${x.name} — ${s.duel_title} · Trail Density`;
+    } else {
       view.innerHTML = duelView(lang, x, y);
-      document.title = `${x.name} – ${y.name} — Trail Density`;
+      document.title = `${x.name} vs ${y.name} — ${s.duel_title} · Trail Density`;
     }
     view.classList.remove("loading");
   }
@@ -88,7 +104,6 @@ const first = famous[0];
       exclude: () => [a, b].filter((v): v is string => !!v),
       onPick: id => {
         if (k === "a") a = id; else b = id;
-        history.replaceState(null, "", duelPath(lang, a, b ?? undefined));
         render();
       },
     });

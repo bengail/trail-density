@@ -38,6 +38,7 @@ const defaults = rank(races, "M", "latest", "medium").slice(0, 3).map(r => r.rac
   import { compareView, suggest, MAX_COMPARE } from "../lib/compare";
   import { attachRaceSearch } from "../lib/race-search";
   import { t, flag, comparePath, racePath, type Lang } from "../lib/i18n";
+  import { setUrl } from "../lib/url";
   import type { Index, Race } from "../lib/types";
 
   // Selection lives in the URL (?c=occ,sierre-zinal); race files are fetched once and kept.
@@ -72,7 +73,7 @@ const defaults = rank(races, "M", "latest", "medium").slice(0, 3).map(r => r.rac
       root.querySelector(".suggest .chips")!.innerHTML = sugg.map(r =>
         `<button type="button" class="chip add" data-add="${r.id}">+ ${flag(r.country)} ${esc(r.name)}</button>`).join("");
       if (!fromDefault) {
-        history.replaceState(null, "", comparePath(lang, selected));
+        setUrl(lang, l => comparePath(l, selected));
         const races = await Promise.all(selected.map(fetchRace));
         root.querySelector("[data-view]")!.innerHTML = compareView(lang, races);
       }

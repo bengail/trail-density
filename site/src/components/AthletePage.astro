@@ -13,7 +13,7 @@ const entries = loadAthletes();
 <Base lang={lang} title={`${s.athletes_title} — Trail Density`} description={s.athletes_sub} image={`/og/${lang}/runner.png`} alternate={{ fr: athletePath("fr"), en: athletePath("en") }}>
   <div class="wrap runners athlete" data-lang={lang}>
     <section class="intro">
-      <p class="eyebrow"><a href={athletePath(lang)}>{s.athletes_title}</a> · <a href={duelPath(lang)}>{s.duel_title}</a></p>
+      <p class="eyebrow"><a href={athletePath(lang)}>{s.athletes_title}</a> · <a data-duel href={duelPath(lang)}>{s.duel_title}</a></p>
       <div class="race-search find">
         <input type="search" placeholder={s.athlete_search} aria-label={s.athlete_search} autocomplete="off" />
         <ul class="matches search-matches" role="listbox" hidden></ul>
@@ -49,6 +49,7 @@ const entries = loadAthletes();
 <script>
   import { athleteView, attachAthleteSearch, esc } from "../lib/athletes";
   import { t, athletePath, duelPath, type Lang } from "../lib/i18n";
+  import { setUrl } from "../lib/url";
   import type { Athlete, AthleteEntry } from "../lib/types";
 
   const root = document.querySelector<HTMLElement>(".athlete")!;
@@ -65,12 +66,14 @@ const entries = loadAthletes();
       view.innerHTML = `<p class="card muted">${esc(s.athlete_missing)}</p>`;
     } else {
       const a: Athlete = await res.json();
-      view.innerHTML = athleteView(lang, a) + `
-        <p><a class="more" href="${duelPath(lang, a.id)}">${esc(s.duel_with)} →</a></p>`;
+      // The head-to-head starts from this runner, as A: from the button under the name and from the top link.
+      view.innerHTML = athleteView(lang, a, `<p class="duel-with"><a class="more" href="${duelPath(lang, a.id)}">${esc(s.duel_with)} →</a></p>`);
+      root.querySelector("[data-duel]")!.setAttribute("href", duelPath(lang, a.id));
       document.title = `${a.name} — Trail Density`;
     }
     view.classList.remove("loading");
-    if (push) { history.pushState(null, "", athletePath(lang, id)); window.scrollTo(0, 0); }
+    if (push) window.scrollTo(0, 0);
+    setUrl(lang, l => athletePath(l, id), push);
   }
 
   const input = root.querySelector<HTMLInputElement>(".find input")!;

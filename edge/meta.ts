@@ -76,6 +76,7 @@ interface Head { title: string; description: string; image: string; query: strin
 
 function rewrite(res: Response, lang: Lang, kind: Kind, head: Head) {
   const url = (l: Lang) => `${SITE}${PATHS[kind][l]}?${head.query}`;
+  const other: Lang = lang === "fr" ? "en" : "fr";
   const set = (attr: string, value: string) => ({ element: (e: Element) => { e.setAttribute(attr, value); } });
   let out = new HTMLRewriter()
     .on("head > title", { element: e => { e.setInnerContent(head.title); } })
@@ -87,7 +88,8 @@ function rewrite(res: Response, lang: Lang, kind: Kind, head: Head) {
     .on('link[rel="canonical"]', set("href", url(lang)))
     .on('link[hreflang="fr"]', set("href", url("fr")))
     .on('link[hreflang="en"]', set("href", url("en")))
-    .on('link[hreflang="x-default"]', set("href", url("en")));
+    .on('link[hreflang="x-default"]', set("href", url("en")))
+    .on(`a.lang[hreflang="${other}"]`, set("href", `${PATHS[kind][other]}?${head.query}`));
   if (head.jsonLd) {
     const json = JSON.stringify(head.jsonLd).replace(/</g, "\\u003c");
     out = out.on("head", { element: e => { e.append(`<script type="application/ld+json">${json}</script>`, { html: true }); } });

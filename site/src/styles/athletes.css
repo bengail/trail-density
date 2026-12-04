@@ -95,3 +95,5 @@
   .runners .results th:nth-child(6), .runners .results td:nth-child(6),
   .runners .results th:nth-child(7), .runners .results td:nth-child(7) { display: none; }
 }
+.runners .who-head .duel-with { margin: 10px 0 0; }
+.runners .who-head .need-b { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--men); background: var(--men-tint); border-radius: var(--radius-s); font-weight: 600; }
