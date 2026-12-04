@@ -151,3 +151,19 @@ export function pageImage(lang: Lang, kind: "compare" | "duel" | "runner") {
   });
   return render(frame(body));
 }
+
+// Season review: the title, then the strongest field of the season for each gender.
+export function seasonImage(lang: Lang, year: number, heading: string, best: Record<Gender, { name: string; rci10: number } | null>) {
+  const s = t(lang);
+  const tt = title(heading, 200, W - 2 * PAD);
+  let body = tt.svg;
+  (["F", "M"] as Gender[]).forEach((g, i) => {
+    const b = best[g];
+    if (!b) return;
+    const x = PAD + i * 540, y = 440;
+    body += `<text x="${x}" y="${y}" font-family="IBM Plex Mono SemiBold" font-size="22" letter-spacing="1" fill="${C[g]}">${esc(`${(g === "F" ? s.women : s.men).toUpperCase()} · N°1 ${year}`)}</text>`;
+    body += `<text x="${x}" y="${y + 56}" font-family="Archivo" font-weight="800" font-size="44" fill="${C.text}">${esc(b.name.length > 22 ? b.name.slice(0, 21) + "…" : b.name)}</text>`;
+    body += `<text x="${x}" y="${y + 100}" font-family="IBM Plex Mono SemiBold" font-size="30" fill="${C[g]}">RCI10 ${fmtNum(lang, b.rci10, 1)}</text>`;
+  });
+  return render(frame(body));
+}

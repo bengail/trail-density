@@ -1,0 +1,9 @@
+---
+import SeasonPage from "../../../components/SeasonPage.astro";
+import { reviewSeasons } from "../../../lib/season";
+
+export function getStaticPaths() {
+  return reviewSeasons().map(year => ({ params: { year: String(year) } }));
+}
+---
+<SeasonPage lang="en" year={Number(Astro.params.year)} />

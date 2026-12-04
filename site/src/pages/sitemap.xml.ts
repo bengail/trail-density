@@ -2,7 +2,8 @@
 // (client-rendered from ?a=; the Pages Function in functions/ gives each its own title and canonical URL).
 import type { APIRoute } from "astro";
 import { loadAthletes, loadIndex } from "../lib/data";
-import { athletePath, comparePath, duelPath, mePath, methodPath, quebecPath, racePath, rankingsPath, recordsPath, type Lang } from "../lib/i18n";
+import { athletePath, comparePath, duelPath, mePath, methodPath, quebecPath, racePath, rankingsPath, recordsPath, seasonPath, type Lang } from "../lib/i18n";
+import { reviewSeasons } from "../lib/season";
 
 type Pair = Record<Lang, string>;
 const both = (f: (lang: Lang) => string): Pair => ({ fr: f("fr"), en: f("en") });
@@ -12,7 +13,8 @@ export const GET: APIRoute = ({ site }) => {
   const index = loadIndex();
   const pages: Pair[] = [
     { fr: "/fr/", en: "/en/" }, both(rankingsPath), both(l => comparePath(l)), both(l => athletePath(l)), both(l => duelPath(l)),
-    both(recordsPath), both(quebecPath), both(mePath), both(methodPath),
+    both(recordsPath), both(quebecPath), both(mePath), both(methodPath), both(l => seasonPath(l)),
+    ...reviewSeasons(index.races).map(y => both(l => seasonPath(l, y))),
     ...index.races.map(r => both(l => racePath(l, r.id))),
     ...loadAthletes().map(a => both(l => athletePath(l, a[0]))),
   ];

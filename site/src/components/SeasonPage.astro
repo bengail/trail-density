@@ -1,0 +1,314 @@
+---
+// Season review: one page per season with enough races (ITRA), built from the figures only.
+import Base from "../layouts/Base.astro";
+import { season, reviewSeasons, GENDERS } from "../lib/season";
+import { rankingList } from "../lib/rankings";
+import { t, racePath, athletePath, duelPath, quebecPath, seasonPath, flag, fmtNum, fmtDelta, ordinal, type Lang } from "../lib/i18n";
+import { displayName } from "../lib/names";
+import type { Gender } from "../lib/types";
+
+interface Props { lang: Lang; year: number }
+const { lang, year } = Astro.props;
+const s = t(lang);
+const S = season(year);
+const years = reviewSeasons();
+
+const TEXT = {
+  fr: {
+    title: (y: number) => `La saison ${y}`,
+    lede: (n: number, y: number) => `${n} courses du carnet courues en ${y}. Les plateaux, les coureurs et les duels qui ont marqué l'année, sur l'index ITRA.`,
+    world: "Plateaux de niveau mondial",
+    world_sub: "RCI10 de 900 et plus",
+    world_prev: (n: number, y: number) => `contre ${n} en ${y}`,
+    top: "Les plateaux les plus relevés",
+    top_sub: "RCI10 de chaque course en saison, à droite l'écart avec l'édition précédente.",
+    moved: "Ce qui a bougé",
+    moved_sub: "Les plus fortes variations de RCI10 par rapport à l'édition précédente, pour les courses qui avaient un plateau fort (750 et plus) avant ou après.",
+    up: "En hausse", down: "En baisse",
+    champions: "Les victoires sur les grands plateaux",
+    champions_sub: "Victoires sur des plateaux d'élite (RCI10 de 850 et plus).",
+    wins: (n: number) => `${n} victoire${n > 1 ? "s" : ""}`,
+    perf: "Les meilleures performances",
+    perf_sub: "Meilleur score de course ITRA de chaque coureur cette saison. L'échelle des femmes n'est pas celle des hommes : chaque liste se lit seule.",
+    duels: "Les duels de la saison",
+    duels_sub: "Deux coureurs dans le même top 10 au moins deux fois cette saison.",
+    duel_line: (n: number, races: string) => `${n} courses en commun : ${races}`,
+    close: "Les victoires les plus serrées",
+    close_sub: "Écart entre la première et la deuxième place, sur des plateaux d'au moins 800 de RCI10.",
+    close_line: (gap: string) => `devant de ${gap}`,
+    quebec: "Au Québec",
+    quebec_line: (g: Gender, race: string, v: string) => `${g === "F" ? "Chez les femmes" : "Chez les hommes"}, le plateau le plus relevé : ${race}, ${v} de RCI10.`,
+    quebec_more: "Toute la saison québécoise",
+    seasons: "Autres saisons",
+    none: "Rien à signaler cette saison.",
+  },
+  en: {
+    title: (y: number) => `The ${y} season`,
+    lede: (n: number, y: number) => `${n} notebook races held in ${y}. The fields, runners and head-to-heads that made the year, on the ITRA scale.`,
+    world: "World-class fields",
+    world_sub: "RCI10 of 900 or more",
+    world_prev: (n: number, y: number) => `against ${n} in ${y}`,
+    top: "The strongest fields",
+    top_sub: "RCI10 of each race this season; on the right, the change from the previous edition.",
+    moved: "What moved",
+    moved_sub: "The largest RCI10 changes from the previous edition, for races with a strong field (750 or more) before or after.",
+    up: "Up", down: "Down",
+    champions: "Wins against the strongest fields",
+    champions_sub: "Wins in elite fields (RCI10 of 850 or more).",
+    wins: (n: number) => `${n} win${n > 1 ? "s" : ""}`,
+    perf: "The best performances",
+    perf_sub: "Each runner's best ITRA race score this season. Women's and men's scales differ: read each list on its own.",
+    duels: "Head-to-heads of the season",
+    duels_sub: "Two runners in the same top 10 at least twice this season.",
+    duel_line: (n: number, races: string) => `${n} shared races: ${races}`,
+    close: "The closest wins",
+    close_sub: "Gap between first and second, in fields with an RCI10 of 800 or more.",
+    close_line: (gap: string) => `ahead by ${gap}`,
+    quebec: "In Québec",
+    quebec_line: (g: Gender, race: string, v: string) => `${g === "F" ? "Women" : "Men"}: the strongest field was ${race}, at ${v} RCI10.`,
+    quebec_more: "The whole Québec season",
+    seasons: "Other seasons",
+    none: "Nothing to report this season.",
+  },
+}[lang];
+
+const gname = (g: Gender) => (g === "F" ? s.women : s.men);
+function gap(sec: number) {
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60;
+  const nb = "\u00a0";                                 // never split "6 s" across two lines
+  if (h) return `${h}${nb}h${nb}${String(m).padStart(2, "0")}`;
+  if (m) return `${m}${nb}min${nb}${String(x).padStart(2, "0")}`;
+  return lang === "fr" ? `${x}${nb}s` : `${x}s`;
+}
+const person = (p: { name: string; athlete: string | null; nat: string | null }) => ({ href: p.athlete ? athletePath(lang, p.athlete) : null, label: `${flag(p.nat)} ${displayName(p.name)}` });
+const title = TEXT.title(year);
+const desc = TEXT.lede(S.races, year);
+---
+<Base lang={lang} title={`${title} — Trail Density`} description={desc} image={`/og/${lang}/season-${year}.png`} alternate={{ fr: seasonPath("fr", year), en: seasonPath("en", year) }}
+  jsonLd={{ "@context": "https://schema.org", "@type": "Article", headline: title, description: desc, inLanguage: lang, url: new URL(seasonPath(lang, year), Astro.site).href }}>
+  <div class="wrap season">
+    <section class="intro">
+      <p class="eyebrow">Trail Density · {year}</p>
+      <h1>{title}</h1>
+      <p class="muted lede">{desc}</p>
+      <div class="kpis">
+        {GENDERS.map(g => (
+          <div class={`kpi ${g.toLowerCase()}`}>
+            <p class="kpi-label">{gname(g)} · {TEXT.world}</p>
+            <p class="kpi-value num">{S.world[g]}</p>
+            <p class="kpi-ctx muted">{TEXT.world_sub}{S.worldPrev && <>, {TEXT.world_prev(S.worldPrev[g], years.find(y => y < year)!)}</>}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2>{TEXT.top}</h2>
+      <p class="sub muted">{TEXT.top_sub}</p>
+      <div class="pair">
+        {GENDERS.map(g => (
+          <div class="card">
+            <h3 class={`g-title ${g.toLowerCase()}`}>{gname(g)}</h3>
+            <Fragment set:html={rankingList(lang, S.top[g], g, { limit: 10, showYear: false })} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {S.champions.F.length + S.champions.M.length > 0 && (
+      <section>
+        <h2>{TEXT.champions}</h2>
+        <p class="sub muted">{TEXT.champions_sub}</p>
+        <div class="pair">
+          {GENDERS.map(g => (
+            <div class="card">
+              <h3 class={`g-title ${g.toLowerCase()}`}>{gname(g)}</h3>
+              {S.champions[g].length ? (
+                <ol class="people">
+                  {S.champions[g].map(c => (
+                    <li>
+                      <a class="who" href={athletePath(lang, c.a.id)}>{flag(c.a.nat)} {c.a.name}</a>
+                      <span class={`count num ${g.toLowerCase()}`}>{TEXT.wins(c.wins.length)}</span>
+                      <small class="muted">{c.wins.map((r, i) => <>{i > 0 && ", "}<a href={racePath(lang, r.race)}>{r.name}</a></>)}</small>
+                    </li>
+                  ))}
+                </ol>
+              ) : <p class="muted">{TEXT.none}</p>}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section>
+      <h2>{TEXT.perf}</h2>
+      <p class="sub muted">{TEXT.perf_sub}</p>
+      <div class="pair">
+        {GENDERS.map(g => (
+          <div class="card">
+            <h3 class={`g-title ${g.toLowerCase()}`}>{gname(g)}</h3>
+            <ol class="people">
+              {S.performances[g].map(p => (
+                <li>
+                  <a class="who" href={athletePath(lang, p.a.id)}>{flag(p.a.nat)} {p.a.name}</a>
+                  <span class={`count num ${g.toLowerCase()}`}>{Math.round(p.r.itra!)}</span>
+                  <small class="muted"><a href={racePath(lang, p.r.race)}>{p.r.name}</a>{p.r.rank != null && <>, {ordinal(lang, p.r.rank)}</>}</small>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {S.duels.length > 0 && (
+      <section>
+        <h2>{TEXT.duels}</h2>
+        <p class="sub muted">{TEXT.duels_sub}</p>
+        <ul class="duels">
+          {S.duels.map(d => (
+            <li class={d.a.gender.toLowerCase()}>
+              <a href={duelPath(lang, d.a.id, d.b.id)}>
+                <span class="side">{flag(d.a.nat)} {d.a.name}</span>
+                <span class="score num">{d.wa} – {d.wb}</span>
+                <span class="side right">{d.b.name} {flag(d.b.nat)}</span>
+              </a>
+              <small class="muted">{TEXT.duel_line(d.n, [...new Set(d.races)].join(", "))}</small>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {S.close.length > 0 && (
+      <section>
+        <h2>{TEXT.close}</h2>
+        <p class="sub muted">{TEXT.close_sub}</p>
+        <ul class="close card">
+          {S.close.map(c => {
+            const [a, b] = [person(c.first), person(c.second)];
+            return (
+              <li>
+                <span class={`gap num ${c.g.toLowerCase()}`}>{gap(c.gap)}</span>
+                <span>
+                  <a class="race" href={racePath(lang, c.race.id)}>{c.race.name}</a> <small class="muted">· {gname(c.g)}</small><br />
+                  {a.href ? <a href={a.href}>{a.label}</a> : a.label} <span class="muted">{TEXT.close_line(gap(c.gap))}</span> {b.href ? <a href={b.href}>{b.label}</a> : b.label}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    <section>
+      <h2>{TEXT.moved}</h2>
+      <p class="sub muted">{TEXT.moved_sub}</p>
+      <div class="pair">
+        {GENDERS.map(g => (
+          <div class="card">
+            <h3 class={`g-title ${g.toLowerCase()}`}>{gname(g)}</h3>
+            {(["up", "down"] as const).map(k => S[k][g].length > 0 && (
+              <>
+                <p class="eyebrow mv">{TEXT[k]}</p>
+                <ul class="movers">
+                  {S[k][g].map(r => (
+                    <li>
+                      <a href={racePath(lang, r.race.id)}>{flag(r.race.country)} {r.race.name}</a>
+                      <span class={`delta num ${k}`}>{fmtDelta(lang, r.delta!)}</span>
+                      <small class="muted num">{fmtNum(lang, r.prev!.rci10)} → {fmtNum(lang, r.rci10)}</small>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {(S.quebec.F || S.quebec.M) && (
+      <section class="card">
+        <h2>{TEXT.quebec}</h2>
+        {GENDERS.map(g => S.quebec[g] && <p>{TEXT.quebec_line(g, S.quebec[g]!.race.name, fmtNum(lang, S.quebec[g]!.rci10))}</p>)}
+        <p><a class="more" href={quebecPath(lang)}>{TEXT.quebec_more} →</a></p>
+      </section>
+    )}
+
+    {years.length > 1 && (
+      <nav class="seasons" aria-label={TEXT.seasons}>
+        <span class="eyebrow">{TEXT.seasons}</span>
+        <p>{years.map(y => <a class="chip num" href={seasonPath(lang, y)} aria-current={y === year ? "page" : undefined}>{y}</a>)}</p>
+      </nav>
+    )}
+  </div>
+</Base>
+
+<style>
+  .season { display: grid; gap: 40px; padding-top: 36px; }
+  .season > * { min-width: 0; }
+  h1 { font-size: clamp(32px, 6vw, 48px); font-weight: 800; letter-spacing: -0.02em; margin: 8px 0 0; }
+  h2 { font-size: 22px; font-weight: 800; }
+  .lede { margin: 8px 0 0; max-width: 680px; font-size: 16px; }
+  .sub { margin: 4px 0 14px; font-size: 13.5px; max-width: 720px; }
+  .pair { display: grid; gap: 16px; }
+  @media (min-width: 820px) { .pair { grid-template-columns: 1fr 1fr; } }
+  .pair > * { min-width: 0; }
+
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; max-width: 720px; }
+  .kpi { border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--border); background: var(--surface); }
+  .kpi.f { border-top: 4px solid var(--women); }
+  .kpi.m { border-top: 4px solid var(--men); }
+  .kpi p { margin: 0; }
+  .kpi-label { font-size: 13px; font-weight: 700; }
+  .kpi.f .kpi-label, .kpi.f .kpi-value { color: var(--women); }
+  .kpi.m .kpi-label, .kpi.m .kpi-value { color: var(--men); }
+  .kpi-value { font-size: clamp(40px, 8vw, 56px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin: 6px 0 6px !important; }
+  .kpi-ctx { font-size: 13px; }
+  @media (max-width: 480px) { .kpis { gap: 8px; } .kpi { padding: 12px; } }
+
+  .people { list-style: none; margin: 0; padding: 0; }
+  .people li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 9px 0; border-top: 1px solid var(--divider); }
+  .people .who { font-weight: 700; text-decoration: none; }
+  .people .who:hover { text-decoration: underline; }
+  .people small { grid-column: 1 / -1; font-size: 12.5px; }
+  .people small a { color: inherit; }
+  .count { font-weight: 600; font-size: 15px; }
+  .count.f { color: var(--women); }
+  .count.m { color: var(--men); }
+
+  .duels { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  @media (min-width: 820px) { .duels { grid-template-columns: 1fr 1fr; } }
+  .duels li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+  .duels li.f { border-left: 4px solid var(--women); }
+  .duels li.m { border-left: 4px solid var(--men); }
+  .duels a { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; }
+  .duels a:hover .side { text-decoration: underline; }
+  .duels .right { text-align: right; }
+  .duels .score { font-size: 20px; font-weight: 600; }
+  .duels small { display: block; margin-top: 6px; font-size: 12.5px; }
+
+  .close { list-style: none; margin: 0; padding: 4px 18px; }
+  .close li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--divider); font-size: 14px; }
+  .close li:first-child { border-top: 0; }
+  .close .gap { font-size: 18px; font-weight: 600; }
+  @media (max-width: 480px) { .close li { grid-template-columns: 4.2em minmax(0, 1fr); gap: 8px; } .close .gap { font-size: 16px; } }
+  .close .gap.f { color: var(--women); }
+  .close .gap.m { color: var(--men); }
+  .close a { font-weight: 600; text-decoration: none; }
+  .close a:hover { text-decoration: underline; }
+  .close .race { font-weight: 800; }
+
+  .movers { list-style: none; margin: 0 0 8px; padding: 0; }
+  .movers li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 7px 0; border-top: 1px solid var(--divider); font-size: 14px; }
+  .movers a { font-weight: 600; text-decoration: none; }
+  .movers a:hover { text-decoration: underline; }
+  .movers small { grid-column: 1 / -1; font-size: 12px; }
+  .delta { font-weight: 600; }
+  .delta.up { color: var(--text); }
+  .delta.down { color: var(--text-2); }
+  .eyebrow.mv { margin: 12px 0 4px; }
+
+  .seasons p { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+  .seasons .chip[aria-current] { background: var(--text); color: var(--bg); border-color: var(--text); }
+</style>

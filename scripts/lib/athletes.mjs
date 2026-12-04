@@ -4,9 +4,12 @@
 // "Philemon KIRIAGO" on UTMB). A runner is identified by gender + nationality + the set of name words. Spellings of
 // the same edition on two sources are joined when the finish time is identical and the names agree: same letters
 // ("GRENFELLSHAW Luke" / "Luke GRENFELL-SHAW"), or the shorter name's words all in the longer one ("Philemon KIRIAGO"),
-// the latter only when that holds in at least half the shorter name's races, or "JEAN Philippe" would absorb a
-// "Jean-Philippe PARRO" met once. Only top-10 runners get a page, so homonyms are rare; a name seen twice in one
+// the latter only when that holds in at least half the shorter name's races or in 3 of them, or "JEAN Philippe"
+// would absorb a "Jean-Philippe PARRO" met once. Only top-10 runners get a page, so homonyms are rare; a name seen twice in one
 // result list marks the athlete as possibly several people.
+// ITRA masks some family names ("Pent I88 Remi"): such a row joins the other source's row with the same time
+// and first name ("Remi BONNET"), takes that name, and never names the athlete; a masked runner found on no
+// other source gets no page.
 import { displayName } from "../../site/src/lib/names.ts";
 
 const SOURCE_PRIORITY = ["itra", "legacy", "utmb"];
@@ -15,6 +18,8 @@ export const nameWords = s => (s ?? "").normalize("NFD").replace(/\p{M}/gu, "")
   .replace(/\([^)]*\)|\*/g, " ").toLowerCase().replace(/[^a-z\s'-]/g, " ").split(/[\s'-]+/).filter(Boolean);
 
 const isAnonymous = runner => /anonym|unknown|^\s*$/i.test(runner ?? "");
+const MASKED = /^Pent I\d{2}\s+(.+)$/i;
+const maskedFirst = runner => runner?.match(MASKED)?.[1] ?? null;
 const letters = words => words.join("").split("").sort().join("");
 
 // "same" (same letters), "subset" (the shorter name's words all in the longer one) or null.
@@ -51,6 +56,13 @@ export function buildAthletes(rows) {
     for (let i = 0; i < group.length; i++) for (let j = i + 1; j < group.length; j++) {
       const a = group[i], b = group[j];
       if (a.source === b.source || a.key === b.key) continue;
+      const [ma, mb] = [maskedFirst(a.runner), maskedFirst(b.runner)];
+      if (ma || mb) {
+        const [masked, plain, first] = ma ? [a, b, ma] : [b, a, mb];
+        // Row by row: one masked spelling ("Pent I78 Fabrice", FR) stands for many people, so its key is never joined.
+        if (!(ma && mb) && nameWords(first).every(w => nameWords(plain.runner).includes(w))) masked.key = plain.key;
+        continue;
+      }
       const m = nameMatch(a.runner, b.runner);
       if (m === "same") union(a.key, b.key);
       else if (m === "subset") {
@@ -62,13 +74,14 @@ export function buildAthletes(rows) {
   }
   for (const [k, eds] of subsetLinks) {
     const [short, long] = k.split("\t");
-    if (eds.size * 2 >= editionsOf.get(short).size) union(short, long);
+    if (eds.size >= 3 || eds.size * 2 >= editionsOf.get(short).size) union(short, long);
   }
 
   // Runners with at least one top 10, and all their rows.
   const top = new Set(named.filter(r => r.gender_rank && r.gender_rank <= 10).map(r => find(r.key)));
   const rowsOf = new Map();
   for (const r of named) { const c = find(r.key); if (top.has(c)) push(rowsOf, c, r); }
+  for (const [c, rs] of rowsOf) if (rs.every(r => maskedFirst(r.runner))) rowsOf.delete(c);
 
   const athletes = [];
   const conflicts = [];
@@ -102,7 +115,7 @@ export function buildAthletes(rows) {
 
     // Name: the most frequent spelling, ITRA's preferred on ties.
     const counts = new Map();
-    for (const r of rs) counts.set(r.runner, (counts.get(r.runner) ?? 0) + (r.source === "itra" ? 1.1 : 1));
+    for (const r of rs) if (!maskedFirst(r.runner)) counts.set(r.runner, (counts.get(r.runner) ?? 0) + (r.source === "itra" ? 1.1 : 1));
     const name = displayName([...counts].sort((a, b) => b[1] - a[1])[0][0]);
     const nats = new Map();
     for (const r of rs) if (r.nationality?.trim()) nats.set(r.nationality.trim(), (nats.get(r.nationality.trim()) ?? 0) + 1);
@@ -115,7 +128,10 @@ export function buildAthletes(rows) {
 
     const athlete = { id, name, gender: rs[0].gender, nat, results };
     if (bySet.size < rs.length) athlete.homonyms = true;
-    for (const r of rs) r.athlete = id;
+    for (const r of rs) {
+      r.athlete = id;
+      if (maskedFirst(r.runner)) r.runner = name;      // the top 10 tables show the real name
+    }
     athletes.push(athlete);
   }
   return { athletes, conflicts };

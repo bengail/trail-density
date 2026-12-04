@@ -121,6 +121,7 @@ const STRINGS = {
     quebec_title: "Le trail au Québec",
     quebec_sub: "Les courses québécoises du carnet : leur niveau cette saison, comment il a évolué depuis 2021, et ce qui monte ou descend.",
     quebec_cta: "Le trail au Québec : le niveau monte-t-il ?",
+    season_cta: (y: number) => `Le bilan de la saison ${y}`,
     athletes_title: "Coureurs",
     athletes_sub: "Les 6 000 coureurs et coureuses passés au moins une fois par un top 10 du carnet, avec toutes leurs courses du carnet.",
     athlete_search: "Chercher un coureur…",
@@ -294,6 +295,7 @@ const STRINGS = {
     quebec_title: "Trail running in Québec",
     quebec_sub: "The Québec races in the notebook: how strong they were this season, how the level moved since 2021, and what is rising or falling.",
     quebec_cta: "Trail running in Québec: is the level rising?",
+    season_cta: (y: number) => `The ${y} season in review`,
     athletes_title: "Runners",
     athletes_sub: "The 6,000 women and men who made a top 10 in the notebook at least once, with all their notebook races.",
     athlete_search: "Find a runner…",
@@ -400,6 +402,11 @@ export function duelPath(lang: Lang, a?: string, b?: string) {
   const base = lang === "fr" ? "/fr/duel/" : "/en/head-to-head/";
   const q = [a && `a=${a}`, b && `b=${b}`].filter(Boolean).join("&");
   return q ? `${base}?${q}` : base;
+}
+
+export function seasonPath(lang: Lang, year?: number) {
+  const base = lang === "fr" ? "/fr/saison/" : "/en/season/";
+  return year ? `${base}${year}/` : base;
 }
 
 export function quebecPath(lang: Lang) {
