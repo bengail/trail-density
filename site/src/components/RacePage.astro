@@ -2,7 +2,8 @@
 import Base from "../layouts/Base.astro";
 import { loadIndex, loadRace, formatRank, catalogRank } from "../lib/data";
 import { suggest } from "../lib/compare";
-import { t, racePath, rankingsPath, comparePath, methodPath, countryName, flag, fmtNum, fmtDelta, SERIES, SOURCES, type Lang } from "../lib/i18n";
+import { t, racePath, rankingsPath, comparePath, methodPath, athletePath, countryName, flag, fmtNum, fmtDelta, fmtTime, SERIES, SOURCES, type Lang } from "../lib/i18n";
+import { displayName } from "../lib/names";
 import { historyChart } from "../lib/charts";
 import { editionView } from "../lib/edition-view";
 import { raceVerdict, trend } from "../lib/verdict";
@@ -47,8 +48,25 @@ const years = race.editions.map(e => e.year);
 // Secondary source shown alongside the primary one (UTMB Index next to ITRA when both exist).
 const altSource = race.sources.find(src => src !== "legacy" && race.editions.some(e => e.source !== src && e.sources[src]));
 const alt = altSource ? { source: altSource, label: SOURCES[altSource] } : undefined;
+
+// Winners of each edition (primary source), newest first; a winner without a runner page is plain text.
+const winners = race.editions
+  .map(e => ({ year: e.year, F: e.F?.top10?.[0] ?? null, M: e.M?.top10?.[0] ?? null }))
+  .filter(w => w.F || w.M);
+// Same format, closest field: also what makes a one-edition race page worth reading.
+const WINNERS_SHOWN = 10;
+// Structured data: the race as a recurring sports event, at its latest edition.
+const jsonLd = {
+  "@context": "https://schema.org", "@type": "SportsEvent", name: race.name, sport: "Trail running",
+  url: new URL(racePath(lang, id), Astro.site).href, description: desc,
+  ...(latest.date ? { startDate: latest.date } : {}),
+  ...(race.country ? { location: { "@type": "Place", name: race.name, address: { "@type": "PostalAddress", addressCountry: race.country } } } : {}),
+  ...(race.event.name !== race.name ? { superEvent: { "@type": "SportsEvent", name: race.event.name } } : {}),
+};
+const similar = suggest(loadIndex().races, [id], 4);
+const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.rci10 != null)?.[g]?.rci10 ?? null;
 ---
-<Base lang={lang} title={title} description={desc} image={`/og/${lang}/${id}.png`} alternate={{ fr: racePath("fr", id), en: racePath("en", id) }}>
+<Base lang={lang} title={title} description={desc} image={`/og/${lang}/${id}.png`} alternate={{ fr: racePath("fr", id), en: racePath("en", id) }} jsonLd={jsonLd}>
   <div class="wrap page">
     <section class="hero">
       <p class="eyebrow"><a class="back" href={rankingsPath(lang)}>← {s.all_races}</a>{race.event.name !== race.name && <span> · {race.event.name}</span>}</p>
@@ -109,6 +127,7 @@ const alt = altSource ? { source: altSource, label: SOURCES[altSource] } : undef
           </div>
         )}
       </div>
+      <p class="ed-verdict" data-ed-verdict hidden></p>
       <div class="years" role="group" aria-label={s.years_label}>
         {years.map((y, i) => <button type="button" class="year num" aria-pressed={i === 0 ? "true" : "false"} data-y={y}>{y}</button>)}
       </div>
@@ -118,12 +137,58 @@ const alt = altSource ? { source: altSource, label: SOURCES[altSource] } : undef
       </div>
     </section>
 
-    <p class="actions"><a class="btn" href={comparePath(lang, [id, ...suggest(loadIndex().races, [id], 2).map(r => r.id)])}>{s.compare_with}</a></p>
+    <div class="more-grid">
+      {winners.length > 1 && (
+        <section class="card">
+          <h2>{s.winners}</h2>
+          <p class="sub muted">{s.winners_sub}</p>
+          <div class="table-scroll">
+            <table class="winners">
+              <thead><tr><th>{s.year}</th><th class="f">{s.women}</th><th class="m">{s.men}</th></tr></thead>
+              <tbody>
+                {winners.map((w, i) => (
+                  <tr hidden={i >= WINNERS_SHOWN}>
+                    <td class="num">{w.year}</td>
+                    {(["F", "M"] as const).map(g => {
+                      const r = w[g];
+                      if (!r) return <td class="muted">–</td>;
+                      const name = `${flag(r.nat)} ${displayName(r.name)}`;
+                      return <td>{r.athlete ? <a href={athletePath(lang, r.athlete)}>{name}</a> : name} <small class="num muted">{fmtTime(r.time_s)}</small></td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {winners.length > WINNERS_SHOWN && <button type="button" class="link-btn" data-all-winners>{s.winners_all(winners.length)}</button>}
+        </section>
+      )}
+      {similar.length > 0 && (
+        <section class="card">
+          <h2>{s.similar}</h2>
+          <p class="sub muted">{s.similar_sub}</p>
+          <div class="legend"><span class="f">{s.women}</span><span class="m">{s.men}</span><small>RCI10</small></div>
+          <ul class="similar">
+            {similar.map(r => (
+              <li>
+                <a href={racePath(lang, r.id)}>{flag(r.country)} {r.name}</a>
+                <span class="num">
+                  <span class="f">{latestRci(r, "F") == null ? "–" : Math.round(latestRci(r, "F")!)}</span>
+                  <span class="m">{latestRci(r, "M") == null ? "–" : Math.round(latestRci(r, "M")!)}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p class="actions"><a class="btn" href={comparePath(lang, [id, ...similar.slice(0, 2).map(r => r.id)])}>{s.similar_compare}</a></p>
+        </section>
+      )}
+    </div>
   </div>
 </Base>
 
 <script>
   import { editionView } from "../lib/edition-view";
+  import { editionVerdict } from "../lib/verdict";
   import { t } from "../lib/i18n";
   import type { Race, Source } from "../lib/types";
   import type { Lang } from "../lib/i18n";
@@ -143,6 +208,10 @@ const alt = altSource ? { source: altSource, label: SOURCES[altSource] } : undef
     let source = root.querySelector<HTMLElement>("button.src[aria-pressed=true]")?.dataset.src as Source | undefined;
 
     const error = root.querySelector<HTMLElement>("[data-error]")!;
+    // The history chart marks the edition shown below it.
+    const markYear = (y: number) => document.querySelectorAll(".chart .year-mark")
+      .forEach(m => m.classList.toggle("on", Number((m as SVGElement).dataset.mark) === y));
+    markYear(latestYear);
     async function render() {
       try {
         if (!race) {
@@ -164,6 +233,12 @@ const alt = altSource ? { source: altSource, label: SOURCES[altSource] } : undef
       const more = root!.querySelector<HTMLDetailsElement>(".ed-more");
       if (more) more.open = moreOpen;
       root!.querySelector("[data-year]")!.textContent = String(year);
+      markYear(year);
+      // The hero already describes the latest edition on its main source.
+      const sentence = root!.querySelector<HTMLElement>("[data-ed-verdict]")!;
+      const text = year === latestYear && shown === race!.editions[0].source ? null : editionVerdict(lang, race!.editions, year, shown);
+      sentence.textContent = text ?? "";
+      sentence.hidden = !text;
       yearButtons.forEach(b => {
         const active = Number(b.dataset.y) === year;
         b.setAttribute("aria-pressed", String(active));
@@ -209,6 +284,13 @@ const alt = altSource ? { source: altSource, label: SOURCES[altSource] } : undef
   }
 </script>
 
+<script>
+  document.querySelector("[data-all-winners]")?.addEventListener("click", e => {
+    document.querySelectorAll<HTMLElement>(".winners tr[hidden]").forEach(r => (r.hidden = false));
+    (e.currentTarget as HTMLElement).remove();
+  });
+</script>
+
 <style is:global>
   .page { display: grid; gap: 20px; padding-top: 28px; }
   .page > *, .edition > *, [data-edition] > *, .ed-grid > * { min-width: 0; }   /* the year strip must scroll, not widen the grid */
@@ -247,6 +329,7 @@ const alt = altSource ? { source: altSource, label: SOURCES[altSource] } : undef
 
   .edition { display: grid; gap: 16px; scroll-margin-top: 68px; }
   .ed-summary { display: grid; gap: 4px; }
+  .ed-verdict { margin: -6px 0 0; font-size: 15.5px; font-weight: 600; line-height: 1.4; max-width: 680px; text-wrap: pretty; }
   .ed-partial { margin: 4px 0 0; max-width: 68ch; font-size: 13.5px; }
   .ed-more summary { width: fit-content; padding: 4px 0; font-size: 13px; color: var(--text-2); cursor: pointer; }
   .ed-more summary:hover { color: var(--text); }
@@ -315,6 +398,26 @@ const alt = altSource ? { source: altSource, label: SOURCES[altSource] } : undef
   .source { font-size: 12px; margin: 12px 0 0; }
 
   .actions { margin: 4px 0 0; }
+  .more-grid { display: grid; gap: 20px; }
+  .more-grid .table-scroll { overflow-x: auto; }
+  @media (min-width: 900px) { .more-grid { grid-template-columns: 3fr 2fr; align-items: start; } }
+  .winners { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .winners th { font: 500 12px var(--mono); text-align: left; color: var(--text-2); padding: 0 12px 6px 0; }
+  .winners th.f { color: var(--women); }
+  .winners th.m { color: var(--men); }
+  .winners td { padding: 6px 12px 6px 0; border-top: 1px solid var(--border); vertical-align: baseline; }
+  .winners td a { text-decoration: none; font-weight: 600; }
+  .winners td a:hover { text-decoration: underline; }
+  .winners small { display: block; font-size: 12px; }
+  .link-btn { margin-top: 10px; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--text-2); cursor: pointer; text-decoration: underline; }
+  .link-btn:hover { color: var(--text); }
+  .similar { list-style: none; margin: 8px 0 14px; padding: 0; }
+  .similar li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
+  .similar a { text-decoration: none; font-weight: 600; }
+  .similar a:hover { text-decoration: underline; }
+  .similar .num { display: flex; gap: 12px; font-weight: 600; }
+  .similar .f { color: var(--women); }
+  .similar .m { color: var(--men); }
   .btn {
     display: inline-block; padding: 9px 16px; border-radius: var(--radius-s); font-weight: 700; font-size: 14px;
     background: var(--text); color: var(--bg); text-decoration: none;

@@ -117,6 +117,8 @@ p { text-wrap: pretty; }
 .chart { width: 100%; height: auto; display: block; overflow: visible; }
 .chart .grid { stroke: var(--grid); stroke-width: 1; }
 .chart .marker { stroke: var(--text-3); stroke-width: 1; stroke-dasharray: 3 4; }
+.chart .year-mark { display: none; stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 2 4; }
+.chart .year-mark.on { display: inline; }
 .chart .tick { font: 11px var(--mono); fill: var(--text-3); }
 .chart .line.alt { stroke-width: 1.5; stroke-dasharray: 5 4; opacity: 0.8; }
 .chart .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
@@ -137,6 +139,11 @@ p { text-wrap: pretty; }
   .chart-narrow .chart .end-label { font-size: 14.5px; }
   .chart-wide { display: none; }
   .chart-narrow { display: block; }
+}
+/* On a 320 px screen the drawing shrinks to ~250 px: bigger units keep the text near 10.5 and 11.5 px. */
+@media (max-width: 360px) {
+  .chart-narrow .chart .tick { font-size: 15px; }
+  .chart-narrow .chart .end-label { font-size: 16.5px; }
 }
 .chart-readout { margin: 6px 0 0; font-size: 13px; color: var(--text-2); }
 .chart-readout:empty { display: none; }

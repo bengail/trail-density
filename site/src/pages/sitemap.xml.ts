@@ -1,0 +1,25 @@
+// Every page in both languages, each with its translation (hreflang): fixed pages, races, and runner pages
+// (client-rendered from ?a=; the Pages Function in functions/ gives each its own title and canonical URL).
+import type { APIRoute } from "astro";
+import { loadAthletes, loadIndex } from "../lib/data";
+import { athletePath, comparePath, duelPath, mePath, methodPath, quebecPath, racePath, rankingsPath, recordsPath, type Lang } from "../lib/i18n";
+
+type Pair = Record<Lang, string>;
+const both = (f: (lang: Lang) => string): Pair => ({ fr: f("fr"), en: f("en") });
+const xml = (x: string) => x.replace(/&/g, "&amp;");
+
+export const GET: APIRoute = ({ site }) => {
+  const index = loadIndex();
+  const pages: Pair[] = [
+    { fr: "/fr/", en: "/en/" }, both(rankingsPath), both(l => comparePath(l)), both(l => athletePath(l)), both(l => duelPath(l)),
+    both(recordsPath), both(quebecPath), both(mePath), both(methodPath),
+    ...index.races.map(r => both(l => racePath(l, r.id))),
+    ...loadAthletes().map(a => both(l => athletePath(l, a[0]))),
+  ];
+  const abs = (p: string) => xml(new URL(p, site).href);
+  const lastmod = index.generated_at ? `<lastmod>${index.generated_at.slice(0, 10)}</lastmod>` : "";
+  const urls = pages.flatMap(p => (["fr", "en"] as const).map(lang => `<url><loc>${abs(p[lang])}</loc>${lastmod}` +
+    `<xhtml:link rel="alternate" hreflang="fr" href="${abs(p.fr)}"/><xhtml:link rel="alternate" hreflang="en" href="${abs(p.en)}"/></url>`));
+  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
+  return new Response(body, { headers: { "Content-Type": "application/xml" } });
+};

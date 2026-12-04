@@ -12,7 +12,7 @@ const races = loadIndex().races;
 // Never opens empty: the three strongest mid-distance fields, until the URL says otherwise (?c=a,b,c).
 const defaults = rank(races, "M", "latest", "medium").slice(0, 3).map(r => r.race.id);
 ---
-<Base lang={lang} title={`${s.compare_title} — Trail Density`} description={s.compare_sub} alternate={{ fr: comparePath("fr"), en: comparePath("en") }}>
+<Base lang={lang} title={`${s.compare_title} — Trail Density`} description={s.compare_sub} image={`/og/${lang}/compare.png`} alternate={{ fr: comparePath("fr"), en: comparePath("en") }}>
   <div class="wrap compare" data-lang={lang} data-default={defaults.join(",")}>
     <section>
       <h1>{s.compare_title}</h1>

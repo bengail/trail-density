@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import { t, countryName, fmtNum, fmtDelta, type Lang } from "./i18n";
-import type { Gender, Race, RaceSummary } from "./types";
+import type { Athlete, Gender, Race, RaceSummary } from "./types";
 
 const W = 1200, H = 630, PAD = 64;
 const C = { bg: "#f8f5f0", text: "#2b231d", text2: "#7a6f66", grid: "#e4ddd3", F: "#2f6bb0", M: "#c4612c" };
@@ -38,10 +38,11 @@ function title(text: string, y: number, width: number) {
   return { svg: `<text x="${PAD}" y="${y}" font-family="Archivo" font-weight="800" font-size="46" fill="${C.text}">${esc(text.slice(0, 40))}…</text>`, bottom: y };
 }
 
-function frame(body: string) {
+function frame(body: string, bar?: string) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
     <rect width="${W}" height="${H}" fill="${C.bg}"/>
-    <rect x="0" y="${H - 10}" width="${W / 2}" height="10" fill="${C.F}"/><rect x="${W / 2}" y="${H - 10}" width="${W / 2}" height="10" fill="${C.M}"/>
+    ${bar ? `<rect x="0" y="${H - 10}" width="${W}" height="10" fill="${bar}"/>`
+      : `<rect x="0" y="${H - 10}" width="${W / 2}" height="10" fill="${C.F}"/><rect x="${W / 2}" y="${H - 10}" width="${W / 2}" height="10" fill="${C.M}"/>`}
     <text x="${PAD}" y="${PAD + 24}" font-family="IBM Plex Mono SemiBold" font-size="22" letter-spacing="2" fill="${C.text2}">TRAIL DENSITY · RCI</text>
     ${body}</svg>`;
 }
@@ -110,6 +111,43 @@ export function siteImage(lang: Lang, races: RaceSummary[]) {
     body += `<text x="${x}" y="${y}" font-family="IBM Plex Mono SemiBold" font-size="22" letter-spacing="1" fill="${C[g]}">${esc(`${(g === "F" ? s.women : s.men).toUpperCase()} · N°1`)}</text>`;
     body += `<text x="${x}" y="${y + 56}" font-family="Archivo" font-weight="800" font-size="44" fill="${C.text}">${esc(best.r.name)}</text>`;
     body += `<text x="${x}" y="${y + 100}" font-family="IBM Plex Mono SemiBold" font-size="30" fill="${C[g]}">RCI10 ${fmtNum(lang, best.e![g]!.rci10!, 1)} · ${best.e!.year}</text>`;
+  });
+  return render(frame(body));
+}
+
+// Runners with this many top 10s get their own image; the others share the generic runner image.
+export const RUNNER_IMAGE_MIN_TOP10 = 2;
+
+// One image per runner, without words that need translating (it serves the French and English pages):
+// name, nationality code, years, then N°1 / PODIUMS / TOP 10 / best score, in the gender's colour.
+export function runnerImage(a: Athlete) {
+  const ranked = a.results.filter(r => r.rank != null);
+  const count = (k: number) => ranked.filter(r => r.rank! <= k).length;
+  const scale = a.results.filter(r => r.utmb != null).length > a.results.filter(r => r.itra != null).length * 1.5 ? "utmb" : "itra";
+  const best = Math.max(0, ...a.results.map(r => r[scale] ?? 0));
+  const years = a.results.map(r => r.year);
+  const span = years.length ? (Math.min(...years) === Math.max(...years) ? `${years[0]}` : `${Math.min(...years)}–${Math.max(...years)}`) : "";
+  const color = C[a.gender];
+  const tt = title(a.name, 190, W - 2 * PAD);
+  let body = tt.svg + `<text x="${PAD}" y="${tt.bottom + 56}" font-family="IBM Plex Mono SemiBold" font-size="28" letter-spacing="1" fill="${C.text2}">${esc([a.nat, span].filter(Boolean).join("  ·  "))}</text>`;
+  const tiles: [string, string][] = [["N°1", String(count(1))], ["PODIUMS", String(count(3))], ["TOP 10", String(count(10))], [scale.toUpperCase(), best ? String(Math.round(best)) : "–"]];
+  const top = 430, w = (W - 2 * PAD) / tiles.length;
+  tiles.forEach(([label, value], i) => {
+    const x = PAD + i * w;
+    body += `<text x="${x}" y="${top}" font-family="IBM Plex Mono SemiBold" font-size="22" letter-spacing="1" fill="${i === 3 ? C.text2 : color}">${label}</text>`;
+    body += `<text x="${x}" y="${top + 86}" font-family="IBM Plex Mono SemiBold" font-size="84" letter-spacing="-2" fill="${color}">${value}</text>`;
+  });
+  return render(frame(body, color));
+}
+
+// Pages whose content depends on the URL (compare, head-to-head, runner without an image of their own).
+export function pageImage(lang: Lang, kind: "compare" | "duel" | "runner") {
+  const s = t(lang);
+  const [head, sub] = kind === "compare" ? [s.compare_title, s.compare_sub] : kind === "duel" ? [s.duel_title, s.duel_sub] : [s.athletes_title, s.athletes_sub];
+  const tt = title(head, 230, W - 2 * PAD);
+  let body = tt.svg;
+  (wrap(sub, 34, W - 2 * PAD, 4) ?? [sub]).forEach((line, i) => {
+    body += `<text x="${PAD}" y="${tt.bottom + 80 + i * 46}" font-family="Archivo" font-weight="600" font-size="34" fill="${C.text2}">${esc(line)}</text>`;
   });
   return render(frame(body));
 }

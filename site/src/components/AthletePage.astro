@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const s = t(lang);
 const entries = loadAthletes();
 ---
-<Base lang={lang} title={`${s.athletes_title} — Trail Density`} description={s.athletes_sub} alternate={{ fr: athletePath("fr"), en: athletePath("en") }}>
+<Base lang={lang} title={`${s.athletes_title} — Trail Density`} description={s.athletes_sub} image={`/og/${lang}/runner.png`} alternate={{ fr: athletePath("fr"), en: athletePath("en") }}>
   <div class="wrap runners athlete" data-lang={lang}>
     <section class="intro">
       <p class="eyebrow"><a href={athletePath(lang)}>{s.athletes_title}</a> · <a href={duelPath(lang)}>{s.duel_title}</a></p>

@@ -33,3 +33,4 @@ mcp/.wrangler/
 .impeccable/critique/
 claude_design/
 .mcp.json
+.wrangler/

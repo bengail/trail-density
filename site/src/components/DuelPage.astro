@@ -12,7 +12,7 @@ const s = t(lang);
 const famous = famousDuels();
 const first = famous[0];
 ---
-<Base lang={lang} title={`${s.duel_title} — Trail Density`} description={s.duel_sub} alternate={{ fr: duelPath("fr"), en: duelPath("en") }}>
+<Base lang={lang} title={`${s.duel_title} — Trail Density`} description={s.duel_sub} image={`/og/${lang}/duel.png`} alternate={{ fr: duelPath("fr"), en: duelPath("en") }}>
   <div class="wrap runners duel" data-lang={lang} data-a={first.a.id} data-b={first.b.id}>
     <section>
       <p class="eyebrow"><a href={athletePath(lang)}>{s.athletes_title}</a> · {s.duel_title}</p>
