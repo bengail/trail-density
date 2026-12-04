@@ -1,0 +1,6 @@
+---
+// The latest season with enough races; each season also has its own page.
+import SeasonPage from "../../../components/SeasonPage.astro";
+import { latestReviewSeason } from "../../../lib/season";
+---
+<SeasonPage lang="fr" year={latestReviewSeason()} />
