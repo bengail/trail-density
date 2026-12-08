@@ -1,5 +1,6 @@
 name: "Run Ridge Run"
 country: CA
+region: BC
 races:
   run-ridge-run-25k:
     name: "Run Ridge Run 25K"

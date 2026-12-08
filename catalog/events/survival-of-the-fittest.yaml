@@ -1,5 +1,6 @@
 name: "Survival of the Fittest"
 country: CA
+region: BC
 races:
   survival-of-the-fittest-35k:
     name: "Survival of the Fittest 35K"

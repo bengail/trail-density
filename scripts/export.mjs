@@ -189,7 +189,7 @@ function genderBlock(st, field) {
 
 // Per-gender figures kept in index.json (rankings, MCP server) — the rest is in races/<id>.json.
 function summary(b) {
-  return { n: b.n, rci3: b.rci3, rci10: b.rci10, rci20: b.rci20, mean10: b.top_stats[10]?.mean ?? null, median10: b.top_stats[10]?.median ?? null };
+  return { n: b.n, rci3: b.rci3, rci5: b.rci5, rci10: b.rci10, rci20: b.rci20, mean10: b.top_stats[10]?.mean ?? null, median10: b.top_stats[10]?.median ?? null };
 }
 
 // Mean, median and spread of the normalized top N, for N = 10 and 20 (only when the field is that large).

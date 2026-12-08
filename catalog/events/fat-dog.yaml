@@ -1,5 +1,6 @@
 name: "Fat Dog Trail Race"
 country: CA
+region: BC
 races:
   fat-dog-120m:
     name: "Fat Dog 120 Mile"

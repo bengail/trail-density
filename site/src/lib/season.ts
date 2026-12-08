@@ -39,7 +39,7 @@ export interface Season {
   champions: Record<Gender, Champion[]>;
   duels: Duel[];
   close: CloseFinish[];
-  quebec: Record<Gender, Row | null>;
+  canada: Record<Gender, Row | null>;
 }
 
 const byGender = <T>(f: (g: Gender) => T) => ({ F: f("F"), M: f("M") }) as Record<Gender, T>;
@@ -117,6 +117,6 @@ export function season(year: number): Season {
     down: byGender(g => moved(g).filter(r => r.delta! < 0).sort((a, b) => a.delta! - b.delta!).slice(0, MOVERS)),
     performances, champions, duels,
     close: close.slice(0, LISTED),
-    quebec: byGender(g => top[g].find(r => r.race.region === "QC") ?? null),
+    canada: byGender(g => top[g].find(r => r.race.country === "CA") ?? null),
   };
 }

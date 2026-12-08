@@ -1,5 +1,6 @@
 name: "Squamish 50"
 country: CA
+region: BC
 races:
   squamish-50k:
     name: "Squamish 50K"

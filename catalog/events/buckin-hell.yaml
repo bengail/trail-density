@@ -1,5 +1,6 @@
 name: "Buckin' Hell"
 country: CA
+region: BC
 races:
   buckin-hell-50k:
     name: "Buckin' Hell 50K"

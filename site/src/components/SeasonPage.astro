@@ -3,7 +3,7 @@
 import Base from "../layouts/Base.astro";
 import { season, reviewSeasons, GENDERS } from "../lib/season";
 import { rankingList } from "../lib/rankings";
-import { t, racePath, athletePath, duelPath, quebecPath, seasonPath, flag, fmtNum, fmtDelta, ordinal, type Lang } from "../lib/i18n";
+import { t, racePath, athletePath, duelPath, canadaPath, seasonPath, flag, fmtNum, fmtDelta, ordinal, type Lang } from "../lib/i18n";
 import { displayName } from "../lib/names";
 import type { Gender } from "../lib/types";
 
@@ -36,9 +36,9 @@ const TEXT = {
     close: "Les victoires les plus serrées",
     close_sub: "Écart entre la première et la deuxième place, sur des plateaux d'au moins 800 de RCI10.",
     close_line: (gap: string) => `devant de ${gap}`,
-    quebec: "Au Québec",
-    quebec_line: (g: Gender, race: string, v: string) => `${g === "F" ? "Chez les femmes" : "Chez les hommes"}, le plateau le plus relevé : ${race}, ${v} de RCI10.`,
-    quebec_more: "Toute la saison québécoise",
+    canada: "Au Canada",
+    canada_line: (g: Gender, race: string, v: string) => `${g === "F" ? "Chez les femmes" : "Chez les hommes"}, le plateau le plus relevé : ${race}, ${v} de RCI10.`,
+    canada_more: "Toute la saison canadienne",
     seasons: "Autres saisons",
     none: "Rien à signaler cette saison.",
   },
@@ -64,9 +64,9 @@ const TEXT = {
     close: "The closest wins",
     close_sub: "Gap between first and second, in fields with an RCI10 of 800 or more.",
     close_line: (gap: string) => `ahead by ${gap}`,
-    quebec: "In Québec",
-    quebec_line: (g: Gender, race: string, v: string) => `${g === "F" ? "Women" : "Men"}: the strongest field was ${race}, at ${v} RCI10.`,
-    quebec_more: "The whole Québec season",
+    canada: "In Canada",
+    canada_line: (g: Gender, race: string, v: string) => `${g === "F" ? "Women" : "Men"}: the strongest field was ${race}, at ${v} RCI10.`,
+    canada_more: "The whole Canadian season",
     seasons: "Other seasons",
     none: "Nothing to report this season.",
   },
@@ -227,11 +227,11 @@ const desc = TEXT.lede(S.races, year);
       </div>
     </section>
 
-    {(S.quebec.F || S.quebec.M) && (
+    {(S.canada.F || S.canada.M) && (
       <section class="card">
-        <h2>{TEXT.quebec}</h2>
-        {GENDERS.map(g => S.quebec[g] && <p>{TEXT.quebec_line(g, S.quebec[g]!.race.name, fmtNum(lang, S.quebec[g]!.rci10))}</p>)}
-        <p><a class="more" href={quebecPath(lang)}>{TEXT.quebec_more} →</a></p>
+        <h2>{TEXT.canada}</h2>
+        {GENDERS.map(g => S.canada[g] && <p>{TEXT.canada_line(g, S.canada[g]!.race.name, fmtNum(lang, S.canada[g]!.rci10))}</p>)}
+        <p><a class="more" href={canadaPath(lang)}>{TEXT.canada_more} →</a></p>
       </section>
     )}
 

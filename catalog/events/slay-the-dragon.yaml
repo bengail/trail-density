@@ -1,5 +1,6 @@
 name: "Slay the Dragon"
 country: CA
+region: BC
 races:
   slay-the-dragon-50k:
     name: "Slay the Dragon 50K"

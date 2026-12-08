@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { loadIndex } from "../lib/data";
 import { rank, rankingList, defaultSeason } from "../lib/rankings";
 import { latestReviewSeason } from "../lib/season";
-import { t, racePath, rankingsPath, recordsPath, mePath, methodPath, quebecPath, athletePath, seasonPath, FREETRAIL_RCI, flag, fmtDelta, fmtNum, type Lang } from "../lib/i18n";
+import { t, racePath, rankingsPath, recordsPath, mePath, methodPath, canadaPath, athletePath, seasonPath, FREETRAIL_RCI, flag, fmtDelta, fmtNum, type Lang } from "../lib/i18n";
 import type { Gender } from "../lib/types";
 
 interface Props { lang: Lang }
@@ -35,7 +35,7 @@ const risers = (["F", "M"] as Gender[])
       <p class="credit muted"><a href={FREETRAIL_RCI} rel="noopener">{s.credit} ↗</a></p>
       <p class="cta"><a class="more" href={seasonPath(lang)}>{s.season_cta(latestReviewSeason())} →</a></p>
       <p class="cta"><a class="more" href={mePath(lang)}>{s.me_cta} →</a></p>
-      <p class="cta"><a class="more" href={quebecPath(lang)}>{s.quebec_cta} →</a></p>
+      <p class="cta"><a class="more" href={canadaPath(lang)}>{s.canada_cta} →</a></p>
       <p class="cta"><a class="more" href={athletePath(lang)}>{s.athletes_cta} →</a></p>
     </section>
 
