@@ -120,9 +120,9 @@ const STRINGS = {
     me_title: "Où te situes-tu ?",
     me_sub: "Entre ton index : voici la place qu'il t'aurait donnée à la dernière édition de chaque course.",
     me_cta: "Et toi, où serais-tu arrivé ?",
-    quebec_title: "Le trail au Québec",
-    quebec_sub: "Les courses québécoises du carnet : leur niveau cette saison, comment il a évolué depuis 2021, et ce qui monte ou descend.",
-    quebec_cta: "Le trail au Québec : le niveau monte-t-il ?",
+    canada_title: "Le trail au Canada",
+    canada_sub: "Les courses canadiennes du carnet, femmes et hommes : leur niveau cette saison selon le RCI 5, 10 ou 20, l'index selon le rang, et comment le niveau a évolué depuis 2021.",
+    canada_cta: "Le trail au Canada : le niveau monte-t-il ?",
     season_cta: (y: number) => `Le bilan de la saison ${y}`,
     athletes_title: "Coureurs",
     athletes_sub: "Les 6 000 coureurs et coureuses passés au moins une fois par un top 10 du carnet, avec toutes leurs courses du carnet.",
@@ -297,9 +297,9 @@ const STRINGS = {
     me_title: "Where do you stand?",
     me_sub: "Enter your index: here is the place it would have earned you at the latest edition of each race.",
     me_cta: "And you, where would you have finished?",
-    quebec_title: "Trail running in Québec",
-    quebec_sub: "The Québec races in the notebook: how strong they were this season, how the level moved since 2021, and what is rising or falling.",
-    quebec_cta: "Trail running in Québec: is the level rising?",
+    canada_title: "Trail running in Canada",
+    canada_sub: "The Canadian races in the notebook, women and men: how strong they were this season by RCI 5, 10 or 20, the index by finishing place, and how the level moved since 2021.",
+    canada_cta: "Trail running in Canada: is the level rising?",
     season_cta: (y: number) => `The ${y} season in review`,
     athletes_title: "Runners",
     athletes_sub: "The 6,000 women and men who made a top 10 in the notebook at least once, with all their notebook races.",
@@ -415,8 +415,8 @@ export function seasonPath(lang: Lang, year?: number) {
   return year ? `${base}${year}/` : base;
 }
 
-export function quebecPath(lang: Lang) {
-  return `/${lang}/quebec/`;
+export function canadaPath(lang: Lang, prov?: string) {
+  return `/${lang}/canada/${prov ? `?prov=${prov}` : ""}`;
 }
 
 export function mePath(lang: Lang) {

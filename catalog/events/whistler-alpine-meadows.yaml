@@ -1,5 +1,6 @@
 name: "Whistler Alpine Meadows"
 country: CA
+region: BC
 races:
   whistler-alpine-meadows-100m:
     name: "WAM 100 Mile"

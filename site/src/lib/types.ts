@@ -76,6 +76,7 @@ export interface RaceSummary extends RaceBase {
 export interface EditionSummary {
   n: number;
   rci3: number | null;
+  rci5?: number | null;      // missing from index.json files exported before Dec 2026
   rci10: number | null;
   rci20: number | null;
   mean10: number | null;     // normalized top 10
@@ -97,6 +98,7 @@ export interface PlacementRace {
 }
 
 export type Scale = "itra" | "utmb";
+export type Metric = "rci5" | "rci10" | "rci20";
 
 // athletes/<id>.json
 export interface AthleteResult {

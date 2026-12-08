@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { t, rankingsPath, comparePath, athletePath, recordsPath, quebecPath, mePath, methodPath, type Lang } from "../lib/i18n";
+import { t, rankingsPath, comparePath, athletePath, recordsPath, canadaPath, mePath, methodPath, type Lang } from "../lib/i18n";
 
 interface Props {
   lang: Lang;
@@ -55,7 +55,7 @@ const other: Lang = lang === "fr" ? "en" : "fr";
             <a href={comparePath(lang)}>{s.nav_compare}</a>
             <a href={athletePath(lang)}>{s.nav_athletes}</a>
             <a href={recordsPath(lang)}>{s.nav_records}</a>
-            <a href={quebecPath(lang)}>Québec</a>
+            <a href={canadaPath(lang)}>Canada</a>
             <a href={mePath(lang)}>{s.nav_me}</a>
             <a href={methodPath(lang)}>{s.nav_method}</a>
           </div>

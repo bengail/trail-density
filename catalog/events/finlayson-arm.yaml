@@ -1,5 +1,6 @@
 name: "Finlayson Arm"
 country: CA
+region: BC
 races:
   finlayson-arm-28k:
     name: "Finlayson Arm 28K"

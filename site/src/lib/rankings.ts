@@ -1,6 +1,6 @@
 // Rankings from index.json, shared by the build (home, rankings page) and the browser (filters).
 import { t, racePath, flag, fmtNum, fmtDelta, type Lang } from "./i18n";
-import type { Format, Gender, RaceSummary, Scale } from "./types";
+import type { Format, Gender, Metric, RaceSummary, Scale } from "./types";
 
 export type Season = "latest" | number;
 export const STALE_AFTER = 2;               // "latest" ignores races whose last edition is older than this many seasons
@@ -9,7 +9,7 @@ const MAX_DELTA_GAP = 2;             // no change shown against an edition more 
 export interface Row {
   race: RaceSummary;
   year: number;
-  rci10: number;
+  rci10: number;                     // the ranked value: RCI10, or the metric passed to rank()
   n: number;
   delta: number | null;
   prev: { year: number; rci10: number } | null;
@@ -37,22 +37,22 @@ export function defaultSeason(races: RaceSummary[], scale: Scale = "itra"): numb
   return years.find(y => count.get(y)! >= MIN_SEASON_RACES) ?? years[0];
 }
 
-export function rank(races: RaceSummary[], g: Gender, season: Season = "latest", format: Format | "all" = "all", scale: Scale = "itra"): Row[] {
+export function rank(races: RaceSummary[], g: Gender, season: Season = "latest", format: Format | "all" = "all", scale: Scale = "itra", metric: Metric = "rci10"): Row[] {
   const newest = seasons(races)[0];
   const rows: Row[] = [];
   for (const race of races) {
     if (format !== "all" && race.format !== format) continue;
-    const eds = race.editions.map(e => ({ year: e.year, b: onScale(e, scale, g) }))
-      .filter((e): e is { year: number; b: NonNullable<ReturnType<typeof onScale>> } => e.b?.rci10 != null);   // newest first
+    const eds = race.editions.map(e => ({ year: e.year, v: onScale(e, scale, g)?.[metric], n: onScale(e, scale, g)?.n ?? 0 }))
+      .filter((e): e is { year: number; v: number; n: number } => e.v != null);   // newest first
     const i = season === "latest" ? 0 : eds.findIndex(e => e.year === season);
     const ed = eds[i];
     if (!ed || (season === "latest" && ed.year < newest - STALE_AFTER)) continue;
     const prev = eds[i + 1];
     rows.push({
-      race, year: ed.year, rci10: ed.b.rci10!, n: ed.b.n,
-      delta: prev && ed.year - prev.year <= MAX_DELTA_GAP ? ed.b.rci10! - prev.b.rci10! : null,
-      prev: prev ? { year: prev.year, rci10: prev.b.rci10! } : null,
-      history: eds.map(e => [e.year, e.b.rci10!] as [number, number]).reverse(),
+      race, year: ed.year, rci10: ed.v, n: ed.n,
+      delta: prev && ed.year - prev.year <= MAX_DELTA_GAP ? ed.v - prev.v : null,
+      prev: prev ? { year: prev.year, rci10: prev.v } : null,
+      history: eds.map(e => [e.year, e.v] as [number, number]).reverse(),
     });
   }
   return rows.sort((a, b) => b.rci10 - a.rci10);

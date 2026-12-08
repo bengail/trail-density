@@ -1,0 +1,201 @@
+---
+import Base from "../layouts/Base.astro";
+import { loadIndex, loadRace } from "../lib/data";
+import { canadaView, canadaSeasons, curveTargets, curvesOf, provinces, provName, METRICS, DEFAULT_STATE } from "../lib/canada";
+import { t, canadaPath, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const races = loadIndex().races;
+const curves = new Map(curveTargets(races, DEFAULT_STATE).flatMap(c => [...curvesOf(loadRace(c.id), c.year)]));
+const { years, def } = canadaSeasons(races, DEFAULT_STATE);
+const L = lang === "fr"
+  ? { prov: "Province", all: "Tout le Canada", metric: "Classer par", season: "Saison", pdf: "Télécharger en PDF", source: "Source : trail-density.pages.dev, d'après les index ITRA et UTMB. RCI : Travis Loncar (Freetrail)." }
+  : { prov: "Province", all: "All of Canada", metric: "Rank by", season: "Season", pdf: "Download as PDF", source: "Source: trail-density.pages.dev, from ITRA and UTMB indexes. RCI: Travis Loncar (Freetrail)." };
+---
+<Base lang={lang} title={`${s.canada_title} — Trail Density`} description={s.canada_sub} alternate={{ fr: canadaPath("fr"), en: canadaPath("en") }}>
+  <div class="wrap canada" data-lang={lang}>
+    <section>
+      <h1>{s.canada_title}</h1>
+      <p class="muted lede">{s.canada_sub}</p>
+    </section>
+    <div class="filters">
+      <div class="filter">
+        <span class="eyebrow">{L.prov}</span>
+        <div class="toggle" role="group" aria-label={L.prov}>
+          <button type="button" data-prov="all" aria-pressed="true">{L.all}</button>
+          {provinces(races).map(([p]) => <button type="button" data-prov={p} aria-pressed="false" >{provName(lang, p)}</button>)}
+        </div>
+      </div>
+      <div class="filter">
+        <span class="eyebrow">{L.metric}</span>
+        <div class="toggle" role="group" aria-label={L.metric}>
+          {METRICS.map(m => <button type="button" data-metric={m} aria-pressed={String(m === "rci10")}>{m.toUpperCase()}</button>)}
+        </div>
+      </div>
+      <div class="filter">
+        <span class="eyebrow">{s.scale}</span>
+        <div class="toggle" role="group" aria-label={s.scale}>
+          <button type="button" data-scale="itra" aria-pressed="true">ITRA</button>
+          <button type="button" data-scale="utmb" aria-pressed="false">UTMB</button>
+        </div>
+      </div>
+      <label class="filter">
+        <span class="eyebrow">{L.season}</span>
+        <select name="season">{years.map(y => <option value={y} selected={y === def}>{y}</option>)}</select>
+      </label>
+      <button type="button" class="pdf" data-pdf>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5v9M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>{L.pdf}</span>
+      </button>
+    </div>
+    <p class="print-only print-state" data-print-state></p>
+    <div class="view" data-view><Fragment set:html={canadaView(lang, races, DEFAULT_STATE, curves)} /></div>
+    <p class="print-only muted small">{L.source}</p>
+  </div>
+</Base>
+
+<script>
+  import { canadaView, canadaSeasons, curveTargets, curvesOf, provName, DEFAULT_STATE, type CanadaState } from "../lib/canada";
+  import type { Index, Metric, Race, Scale } from "../lib/types";
+  import type { Lang } from "../lib/i18n";
+
+  // Filters re-render the whole page in the browser from index.json, plus the race files of the races whose curves
+  // are drawn. The state lives in the URL (?prov=QC&rci=rci5&scale=utmb&season=2025), so a shared link opens as seen.
+  const root = document.querySelector<HTMLElement>(".canada")!;
+  const lang = root.dataset.lang as Lang;
+  const q = new URLSearchParams(location.search);
+  const st: CanadaState = {
+    scale: q.get("scale") === "utmb" ? "utmb" : "itra",
+    prov: q.get("prov")?.toUpperCase() || "all",
+    metric: (["rci5", "rci20"].includes(q.get("rci") ?? "") ? q.get("rci") : "rci10") as Metric,
+    season: Number(q.get("season")) || null,
+  };
+  const select = root.querySelector<HTMLSelectElement>("select[name=season]")!;
+  let index: Index | null = null;
+  const files = new Map<string, Promise<Race>>();
+  const curves = new Map<string, number[]>();
+
+  async function render() {
+    index ??= await fetch("/data/index.json").then(r => r.json());
+    const races = index!.races;
+    if (!root.querySelector(`[data-prov="${st.prov}"]`)) st.prov = "all";
+    const { years, def } = canadaSeasons(races, st);
+    if (st.season != null && !years.includes(st.season)) st.season = null;
+    const season = st.season ?? def;
+    select.innerHTML = years.map(y => `<option value="${y}"${y === season ? " selected" : ""}>${y}</option>`).join("");
+
+    await Promise.all(curveTargets(races, st).map(async c => {
+      if (!files.has(c.id)) files.set(c.id, fetch(`/data/races/${c.id}.json`).then(r => r.json()));
+      for (const [k, v] of curvesOf(await files.get(c.id)!, c.year)) curves.set(k, v);
+    }));
+    root.querySelector("[data-view]")!.innerHTML = canadaView(lang, races, st, curves);
+
+    const press = (attr: string, value: string) =>
+      root.querySelectorAll<HTMLButtonElement>(`[data-${attr}]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
+    press("prov", st.prov); press("metric", st.metric); press("scale", st.scale);
+    root.querySelector("[data-print-state]")!.textContent =
+      [st.prov === "all" ? (lang === "fr" ? "Tout le Canada" : "All of Canada") : provName(lang, st.prov), st.metric.toUpperCase(), st.scale.toUpperCase(), season].join(" · ");
+
+    const p = new URLSearchParams();
+    if (st.prov !== DEFAULT_STATE.prov) p.set("prov", st.prov);
+    if (st.metric !== DEFAULT_STATE.metric) p.set("rci", st.metric);
+    if (st.scale !== DEFAULT_STATE.scale) p.set("scale", st.scale);
+    if (st.season != null) p.set("season", String(st.season));
+    history.replaceState(null, "", p.size ? `?${p}` : location.pathname);
+  }
+
+  root.querySelectorAll<HTMLButtonElement>("[data-prov]").forEach(b => b.addEventListener("click", () => { st.prov = b.dataset.prov!; render(); }));
+  root.querySelectorAll<HTMLButtonElement>("[data-metric]").forEach(b => b.addEventListener("click", () => { st.metric = b.dataset.metric as Metric; render(); }));
+  root.querySelectorAll<HTMLButtonElement>("[data-scale]").forEach(b => b.addEventListener("click", () => { st.scale = b.dataset.scale as Scale; render(); }));
+  select.addEventListener("change", () => { st.season = Number(select.value); render(); });
+  // "PDF": the browser's print dialog, where "Save as PDF" is one click; the print styles below lay the page out for paper.
+  root.querySelector("[data-pdf]")!.addEventListener("click", () => print());
+  if (location.search) render();
+  else root.querySelector("[data-print-state]")!.textContent =
+    [lang === "fr" ? "Tout le Canada" : "All of Canada", "RCI10", "ITRA", select.value].join(" · ");
+</script>
+
+<style>
+  .canada { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 36px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; letter-spacing: -0.02em; }
+  .lede { margin: 8px 0 0; max-width: 680px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+  .filter { display: grid; gap: 6px; justify-self: start; }
+  .toggle { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: var(--radius-s); overflow: hidden; }
+  .toggle button { font: 600 13px var(--font); padding: 7px 13px; border: 0; background: var(--surface); color: var(--text-2); cursor: pointer; }
+  .toggle button + button { border-left: 1px solid var(--border); }
+  .toggle button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  select {
+    font: 600 14px var(--font); color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-s); padding: 7px 10px;
+  }
+  .pdf {
+    display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+    font: 600 13px var(--font); padding: 7px 12px; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius-s); cursor: pointer;
+  }
+  .pdf:hover { border-color: var(--text-2); }
+  .print-only { display: none; }
+  .view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 6px; }
+  .view :global(.table-section) { grid-template-columns: minmax(0, 1fr); }
+  .view :global(.card) { min-width: 0; }
+
+  /* The view is injected as HTML, so its rules need :global. */
+  .view :global(.kpis) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .view :global(.kpi) { border-radius: var(--radius); padding: 16px 18px; border: 1px solid var(--border); background: var(--surface); }
+  .view :global(.kpi.f) { border-top: 4px solid var(--women); }
+  .view :global(.kpi.m) { border-top: 4px solid var(--men); }
+  .view :global(.kpi p) { margin: 0; }
+  .view :global(.kpi-label) { font-size: 13px; font-weight: 700; }
+  .view :global(.kpi.f .kpi-label) { color: var(--women); }
+  .view :global(.kpi.m .kpi-label) { color: var(--men); }
+  .view :global(.kpi-value) { font-size: clamp(32px, 8vw, 56px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin: 6px 0 4px !important; }
+  .view :global(.kpi-race) { font-weight: 700; font-size: 15px; }
+  .view :global(.kpi-ctx) { font-size: 13px; margin-top: 2px !important; }
+  .view :global(.kpi-prev) { font-size: 12.5px; margin-top: 8px !important; }
+  @media (max-width: 480px) {
+    .view :global(.kpis) { gap: 8px; }
+    .view :global(.kpi) { padding: 12px; }
+  }
+  .view :global(.takeaway) { font-size: 16px; font-weight: 600; margin: 0 0 14px; max-width: 680px; }
+  .view :global(.legend) { display: flex; gap: 16px; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .view :global(.legend.curves) { flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; }
+  .view :global(.key)::before { content: ""; display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; background: currentColor; }
+  .view :global(.key.f) { color: var(--women); }
+  .view :global(.key.m) { color: var(--men); }
+  .view :global(.small), .small { font-size: 13px; margin: 10px 0 0; max-width: 680px; }
+  .view :global(.eyebrow.mv) { margin: 12px 0 4px; }
+  .view :global(.notes h2) { font-size: 17px; }
+  .view :global(.notes ul) { margin: 8px 0 0; padding-left: 18px; max-width: 680px; display: grid; gap: 6px; font-size: 14px; color: var(--text-2); }
+
+  .view :global(.table-section) { display: grid; gap: 12px; }
+  .view :global(.table-wrap) { overflow-x: auto; }
+  .view :global(table.figures) { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .view :global(.figures th) { text-align: left; font-size: 12px; font-weight: 700; color: var(--text-2); padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .view :global(.figures td) { padding: 6px 8px; border-top: 1px solid var(--divider); }
+  .view :global(.figures .num) { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .view :global(.figures .on) { font-weight: 600; color: var(--text); }
+  .view :global(.figures th.on) { color: var(--text); }
+  .view :global(.figures td:nth-child(2)) { min-width: 12em; }
+
+  @media print {
+    :global(.site-header), :global(.site-footer), .filters { display: none !important; }
+    :global(body) { background: #fff; }
+    .print-only { display: block; }
+    .print-state { font-weight: 700; font-size: 14px; margin: 0; }
+    .canada { padding-top: 0; gap: 12px; }
+    .view { gap: 24px; }
+    .view :global(.kpis), .view :global(.curves-section .card), .view :global(.trend) { break-inside: avoid; }
+    .view :global(.section-head), .view :global(.g-title) { break-after: avoid; }
+    .view :global(.ranking .label) { white-space: normal; overflow: visible; text-overflow: clip; }
+    .view :global(.figures tr) { break-inside: avoid; }
+    .view :global(.ranking li) { grid-template-columns: 2em minmax(0, 1fr) 4.2em 3.6em; }
+    /* Paper is wide enough for the desktop drawings. */
+    .view :global(.chart-wide) { display: block !important; }
+    .view :global(.chart-narrow) { display: none !important; }
+    .view :global(.pair) { grid-template-columns: 1fr 1fr; }
+    .view :global(.spark) { display: none; }
+  }
+</style>

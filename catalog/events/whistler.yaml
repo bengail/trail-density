@@ -1,5 +1,6 @@
 name: "Whistler by UTMB"
 country: CA
+region: BC
 races:
   whistler-25k:
     name: "Whistler 25K"

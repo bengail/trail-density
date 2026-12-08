@@ -1,5 +1,6 @@
 name: "Diez Vista"
 country: CA
+region: BC
 races:
   diez-vista-50k:
     name: "Diez Vista 50K"
