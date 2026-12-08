@@ -1,0 +1,21 @@
+name: "Sinister 7 Ultra"
+country: CA
+region: AB
+races:
+  sinister-7-50m:
+    name: "Sinister 7 50 Mile"
+    distance_km: 83
+    elevation_gain: 2985
+    editions:
+      2026:
+        utmb: 22865.sinister7ultrasinister7ultra50-miler.2026
+      2025:
+        utmb: 22865.sinister7ultrasinister7ultra50-miler.2025
+      2024:
+        utmb: 22865.sinister7ultrasinister7ultra50-miler.2024
+      2023:
+        utmb: 22865.sinister7ultrasinister7ultra50-miler.2023
+      2022:
+        utmb: 22865.sinister7ultrasinister7ultra50-miler.2022
+      2021:
+        utmb: 22865.sinister7ultrasinister7ultra50-miler.2021

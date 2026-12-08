@@ -1,0 +1,19 @@
+name: "Canadian Death Race"
+country: CA
+region: AB
+races:
+  canadian-death-race-marathon:
+    name: "Canadian Death Race Near Death Marathon"
+    distance_km: 41
+    elevation_gain: 1700
+    editions:
+      2025:
+        utmb: 11355.canadiandeathracecanadiandeathraceneardeathmarathon.2025
+      2024:
+        utmb: 11355.canadiandeathracecanadiandeathraceneardeathmarathon.2024
+      2023:
+        utmb: 11355.canadiandeathracecanadiandeathraceneardeathmarathon.2023
+      2022:
+        utmb: 11355.canadiandeathraceneardeathmarathon.2022
+      2021:
+        utmb: 11355.canadiandeathraceneardeathmarathon.2021

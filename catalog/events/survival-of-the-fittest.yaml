@@ -22,8 +22,11 @@ races:
     distance_km: 18
     elevation_gain: 1050
     editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Survival.of.the.Fittest.18K/2026/111223
       2025:
         utmb: 54030.survivalofthefittest18km.2025
+        itra: https://itra.run/Races/RaceResults/Survival.of.the.Fittest.18.km/2025/104235
       2024:
         utmb: 54030.survivalofthefittest18km.2024
       2023:

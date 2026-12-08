@@ -1,0 +1,38 @@
+name: "Sulphur Springs Trail Race"
+country: CA
+region: ON
+races:
+  sulphur-springs-100k:
+    name: "Sulphur Springs 100K"
+    distance_km: 100
+    elevation_gain: 2450
+    editions:
+      2026:
+        utmb: 30957.sulphurspringstrailracesulphurspringstrailrace100k.2026
+        itra: https://itra.run/Races/RaceResults/Sulphur.Springs.Trail.Races.Sulphur.Springs.100K/2026/106699
+      2025:
+        utmb: 30957.sulphurspringstrailracesulphurspringstrailrace100k.2025
+        itra: https://itra.run/Races/RaceResults/Sulphur.Springs.Trail.Races.Sulphur.Springs.100K/2025/103078
+      2024:
+        utmb: 30957.sulphurspringstrailracesulphurspringstrailrace100k.2024
+        itra: https://itra.run/Races/RaceResults/Sulphur.Springs.Trail.Races.Sulphur.Springs.100K/2024/87553
+      2023:
+        utmb: 30957.sulphurspringstrailracesulphurspringstrailrace100k.2023
+        itra: https://itra.run/Races/RaceResults/Sulphur.Springs.Trail.Races.100K/2023/87480
+      2022:
+        utmb: 30957.sulphurspringstrailracesulphurspringstrailrace100k.2022
+  sulphur-springs-20k:
+    name: "Sulphur Springs 20K"
+    distance_km: 20
+    elevation_gain: 490
+    editions:
+      2026:
+        utmb: 31386.sulphurspringstrailracesulphurspringstrailrace20k.2026
+      2025:
+        utmb: 31386.sulphurspringstrailracesulphurspringstrailrace20k.2025
+      2024:
+        utmb: 31386.sulphurspringstrailracesulphurspringstrailrace20k.2024
+      2023:
+        utmb: 31386.sulphurspringstrailracesulphurspringstrailrace20k.2023
+      2022:
+        utmb: 31386.sulphurspringstrailracesulphurspringstrailrace20k.2022

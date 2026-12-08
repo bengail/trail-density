@@ -49,9 +49,9 @@ const TEXT = {
     record: (prov: string) => prov === "all" ? "record canadien" : `record ${PROV[prov]?.of ?? prov}`,
     record_prev: (prov: string, v: string, name: string, y: number) => `Le précédent ${prov === "all" ? "record canadien" : `record ${PROV[prov]?.of ?? prov}`} : ${v} (${name}, ${y}).`,
     season_title: (prov: string, y: number) => `Les courses ${prov === "all" ? "du Canada" : PROV[prov]?.of ?? prov} en ${y}`,
-    season_sub: (n: number, m: Metric) => `Les ${LIST_LIMIT} plateaux les plus relevés en ${label(m)}, sur ${n} courses : toutes sont dans le tableau plus bas. À droite, l'écart avec l'édition précédente.`,
+    season_sub: (n: number, m: Metric) => `${n > LIST_LIMIT ? `Les ${LIST_LIMIT} plateaux les plus relevés en ${label(m)}, sur ${n} courses : toutes sont dans le tableau plus bas.` : `${n} course${n > 1 ? "s" : ""} classée${n > 1 ? "s" : ""} par ${label(m)}.`} À droite, l'écart avec l'édition précédente.`,
     curves_title: "L'index selon le rang",
-    curves_sub: (k: number, m: Metric) => `Index de la 1re à la ${CURVE_PLACES}e place, pour les ${k} plateaux les plus relevés de la saison en ${label(m)}. Une courbe haute et plate : un plateau dense ; une courbe qui plonge : une tête qui se détache.`,
+    curves_sub: (k: number, m: Metric) => `Index de la 1re à la ${CURVE_PLACES}e place, pour ${k > 1 ? `les ${k} plateaux les plus relevés` : "le plateau le plus relevé"} de la saison en ${label(m)}. Une courbe haute et plate : un plateau dense ; une courbe qui plonge : une tête qui se détache.`,
     curves_chart: (g: Gender) => `Index selon le rang, ${g === "F" ? "femmes" : "hommes"}`,
     table_title: "Tous les chiffres",
     table_sub: (y: number) => `Chaque course de la saison ${y}, avec ses trois RCI et le nombre de finishers avec un index.`,
@@ -85,9 +85,9 @@ const TEXT = {
     record: (prov: string) => prov === "all" ? "Canadian record" : `${PROV[prov]?.en ?? prov} record`,
     record_prev: (prov: string, v: string, name: string, y: number) => `The previous ${prov === "all" ? "Canadian" : PROV[prov]?.en ?? prov} record: ${v} (${name}, ${y}).`,
     season_title: (prov: string, y: number) => `Races in ${prov === "all" ? "Canada" : PROV[prov]?.en ?? prov} in ${y}`,
-    season_sub: (n: number, m: Metric) => `The ${LIST_LIMIT} strongest fields by ${label(m)}, out of ${n} races: the table below has them all. On the right, the change from the previous edition.`,
+    season_sub: (n: number, m: Metric) => `${n > LIST_LIMIT ? `The ${LIST_LIMIT} strongest fields by ${label(m)}, out of ${n} races: the table below has them all.` : `${n} race${n > 1 ? "s" : ""} ranked by ${label(m)}.`} On the right, the change from the previous edition.`,
     curves_title: "Index by finishing place",
-    curves_sub: (k: number, m: Metric) => `Index from 1st to ${CURVE_PLACES}th place, for the season's ${k} strongest fields by ${label(m)}. A high, flat curve: a deep field; a curve that drops: a few runners ahead of the rest.`,
+    curves_sub: (k: number, m: Metric) => `Index from 1st to ${CURVE_PLACES}th place, for the season's ${k > 1 ? `${k} strongest fields` : "strongest field"} by ${label(m)}. A high, flat curve: a deep field; a curve that drops: a few runners ahead of the rest.`,
     curves_chart: (g: Gender) => `Index by finishing place, ${g === "F" ? "women" : "men"}`,
     table_title: "All the figures",
     table_sub: (y: number) => `Every race of the ${y} season, with its three RCIs and the number of finishers with an index.`,
@@ -229,7 +229,7 @@ function curvesSection(lang: Lang, races: RaceSummary[], st: CanadaState, season
     </div>`;
   };
   return `<section class="curves-section">
-    <div class="section-head"><div><h2>${s.curves_title}</h2><p class="muted">${s.curves_sub(CURVE_RACES, st.metric)}</p></div></div>
+    <div class="section-head"><div><h2>${s.curves_title}</h2><p class="muted">${s.curves_sub(Math.min(CURVE_RACES, Math.max(...(["F", "M"] as const).map(g => seasonRows(races, st, season, g).length))), st.metric)}</p></div></div>
     <div class="pair">${card("F")}${card("M")}</div>
   </section>`;
 }

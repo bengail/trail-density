@@ -1,0 +1,24 @@
+name: "Freaky Creeky"
+country: CA
+region: BC
+races:
+  freaky-creeky-50k:
+    name: "Freaky Creeky 50K"
+    distance_km: 50
+    elevation_gain: 2120
+    editions:
+      2026:
+        utmb: 29775.freakycreekyfreakycreeky50.2026
+        itra: https://itra.run/Races/RaceResults/Freaky.Creeky..Freaky.Creeky.50/2026/113189
+      2025:
+        utmb: 29775.freakycreekyfreakycreeky50.2025
+        itra: https://itra.run/Races/RaceResults/Freaky.Creeky..Freaky.Creeky.50/2025/100804
+      2024:
+        utmb: 29775.freakycreekyfreakycreeky50.2024
+        itra: https://itra.run/Races/RaceResults/Freaky.Creeky..Freaky.Creeky.50/2024/89153
+      2023:
+        utmb: 29775.freakycreekyfreakycreeky50.2023
+        itra: https://itra.run/Races/RaceResults/Freaky.Creeky..Freaky.Creeky.50/2023/79200
+      2022:
+        utmb: 29775.freakycreekyfreakycreeky50.2022
+        itra: https://itra.run/Races/RaceResults/Freaky.Creeky..Freaky.Creeky.50/2022/73081

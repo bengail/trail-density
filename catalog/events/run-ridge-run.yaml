@@ -7,6 +7,10 @@ races:
     distance_km: 25
     elevation_gain: 1000
     editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Run.Ridge.Run.25K/2026/112516
+      2025:
+        itra: https://itra.run/Races/RaceResults/Run.Ridge.Run.25K/2025/112200
       2023:
         utmb: 31946.runridgerun25km.2023
       2022:
