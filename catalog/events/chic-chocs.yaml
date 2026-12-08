@@ -72,3 +72,17 @@ races:
         itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.Le.demi.marathon.des.altitudes/2021/69253
       2019:
         itra: https://itra.run/Races/RaceResults/Ultra.Trail.chic.chocs.Le.demi.marathon.des.altitudes/2019/41151
+  chic-chocs-88k:
+    name: "Chic-Chocs 88K"
+    distance_km: 81
+    elevation_gain: 3910
+    editions:
+      2026:
+        utmb: 48510.ultratrailchic-chocs88km.2026
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.La.traversée.du.Parc/2026/110775
+      2025:
+        utmb: 48510.ultratrailchic-chocs88km.2025
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.La.traversée.du.Parc/2025/99857
+      2024:
+        utmb: 48510.ultratrailchic-chocs88km.2024
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.La.traversée.du.Parc/2024/89764

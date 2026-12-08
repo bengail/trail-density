@@ -91,7 +91,7 @@ function parseSiblingButtons(html) {
     if (seen.has(m[4])) continue;
     seen.add(m[4]);
     out.push({
-      slug: m[2], year: +m[3], itraId: +m[4], name: decode(m[5].trim()),
+      slug: decode(m[2]), year: +m[3], itraId: +m[4], name: decode(m[5].trim()),
       isCurrent: m[1].includes("itra-green"), isCancelled: m[1].includes("line-through"),
     });
   }

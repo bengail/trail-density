@@ -145,3 +145,16 @@ races:
     editions:
       2026:
         itra: https://itra.run/Races/RaceResults/Quebec.Mega.Trail.30.km.GTWS/2026/117506
+  qmt-100m:
+    name: "QMT 100 Miles"
+    distance_km: 160
+    elevation_gain: 6500
+    editions:
+      2024:
+        utmb: 28728.qmt-quebecmegatrailqmt-100-miles.2024
+      2023:
+        utmb: 28728.qmt-quebecmegatrailqmt-100-miles.2023
+      2022:
+        utmb: 28728.quebecmegatrailqmt-100-miles.2022
+      2021:
+        utmb: 28728.quebecmegatrail-qmt-qmt-100-mile.2021

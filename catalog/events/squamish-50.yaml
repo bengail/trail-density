@@ -91,3 +91,13 @@ races:
       2012:
         itra: https://itra.run/Races/RaceResults/Nesters.Market.Squamish50.50M/2012/3307
         utmb: 1312.nestersmarketsquamish5050mile.2012
+  squamish-23k:
+    name: Squamish 50 23K
+    distance_km: 23
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Nesters.Market.Squamish50.23K/2026/111217
+      2025:
+        itra: https://itra.run/Races/RaceResults/Nesters.Market.Squamish50.23.km/2025/109770
+      2023:
+        itra: https://itra.run/Races/RaceResults/Nesters.Market.Squamish50.23.km/2023/96892

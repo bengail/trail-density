@@ -1,0 +1,12 @@
+name: Whistler Half Marathon
+country: CA
+region: BC
+races:
+  whistler-half-21k:
+    name: Whistler Half Marathon 21K
+    distance_km: 21
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Beem.Credit.Union.Whistler.Half.Marathon.21K/2026/111225
+      2025:
+        itra: https://itra.run/Races/RaceResults/BlueShore.Financial.Whistler.Half.Marathon.21K/2025/109771

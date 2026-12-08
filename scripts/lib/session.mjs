@@ -45,6 +45,7 @@ export async function fetchItraResultsHtml(context, url) {
   try {
     return await fetchItraResultsHtmlOnce(context, url);
   } catch (e) {
+    if (e.message === "ITRA_NO_RESULTS") throw new Error("no published results on ITRA");
     if (e.message !== "ITRA_LOGIN_REQUIRED") return fetchItraResultsHtmlOnce(context, url);  // big pages occasionally time out — retry once
     if (!(await loginItra(context))) throw e;
     return fetchItraResultsHtmlOnce(context, url);
@@ -65,8 +66,10 @@ async function fetchItraResultsHtmlOnce(context, url) {
     const resp = await context.request.get(url, { timeout: 30000 });
     const html = await resp.text();
     if (resp.ok() && (html.includes('id="RunnerRaceResults"') || /type="password"|Account\/Login/i.test(html))) return checkItraHtml(html);
+    // A race page without results has no table and no <footer>: say so instead of waiting 60 s for the tab below.
+    if (resp.ok() && /has no published results/i.test(html)) throw new Error("ITRA_NO_RESULTS");
   } catch (e) {
-    if (e.message === "ITRA_LOGIN_REQUIRED") throw e;
+    if (e.message === "ITRA_LOGIN_REQUIRED" || e.message === "ITRA_NO_RESULTS") throw e;
   }
   const page = await context.newPage();
   try {

@@ -111,3 +111,17 @@ races:
         itra: https://itra.run/Races/RaceResults/Défi.des.Couleurs.Simard.17.km.TRAIL/2024/95606
       2022:
         itra: https://itra.run/Races/RaceResults/Défi.des.Couleurs.Simard.17.km/2022/76262
+  defi-des-couleurs-21k:
+    name: "Défi des Couleurs 21K"
+    distance_km: 21
+    elevation_gain: 299
+    editions:
+      2026:
+        utmb: 47506.defidescouleursdefidescouleurs-21kmsentier.2026
+        itra: https://itra.run/Races/RaceResults/Défi.des.Couleurs.Simard.21.km.SENTIER/2026/111403
+      2025:
+        utmb: 47506.defidescouleursdefidescouleurs-21kmsentier.2025
+        itra: https://itra.run/Races/RaceResults/Défi.des.Couleurs.Simard.21.km.SENTIER/2025/103706
+      2024:
+        utmb: 47506.defidescouleursdefidescouleurs-21kmsentier.2024
+        itra: https://itra.run/Races/RaceResults/Défi.des.Couleurs.Simard.21.km.SENTIER/2024/95647

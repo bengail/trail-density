@@ -6,5 +6,20 @@ races:
     name: "La Classique Tremblant 30K"
     distance_km: 30
     editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/La.Classique.Tremblant.30km/2026/114522
       2025:
         legacy: [data/courses/CLASSIQUETREMBLANT_2025_30.json]
+        itra: https://itra.run/Races/RaceResults/La.Classique.Tremblant.30km/2025/103859
+      2024:
+        itra: https://itra.run/Races/RaceResults/La.Classique.Tremblant.30KM...Classique.Salomon/2024/97391
+  classique-tremblant-20k:
+    name: La Classique Tremblant 20K
+    distance_km: 20
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/La.Classique.Tremblant.20.km/2026/114523
+      2025:
+        itra: https://itra.run/Races/RaceResults/La.Classique.Tremblant.20.km/2025/103860
+      2024:
+        itra: https://itra.run/Races/RaceResults/La.Classique.Tremblant.20KM...Classique.Salomon/2024/97392
