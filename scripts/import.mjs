@@ -18,6 +18,7 @@ import { readLegacy, parseLegacy } from "./lib/legacy.mjs";
 import { validateResults } from "./lib/validate.mjs";
 import { assignGenderRanks, computeEditionStats } from "./lib/stats.mjs";
 import { relativeToRoot } from "./lib/cache.mjs";
+import { loadGenderFixes, applyGenderFixes } from "./lib/gender-fixes.mjs";
 import * as db from "./lib/db.mjs";
 
 const { values: opts, positionals: targets } = parseArgs({
@@ -28,6 +29,7 @@ const { values: opts, positionals: targets } = parseArgs({
   },
 });
 const dryRun = opts["dry-run"];
+const genderFixes = await loadGenderFixes();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const catalog = await loadCatalog();
@@ -90,7 +92,9 @@ try {
         context.multiFile = edition.legacy.length > 1;
       }
 
-      const sha = createHash("sha256").update(raw.body).digest("hex");
+      const regendered = applyGenderFixes(parsed, source, genderFixes);   // catalog/gender-fixes.yaml
+      // The hash covers the fixes too, so adding a fix re-publishes the affected result sets.
+      const sha = createHash("sha256").update(raw.body).update(regendered.join("|")).digest("hex");
       if (!opts.force && published.get(`${edition.id}|${source}`) === sha) {
         report.push({ label, status: "=", note: "unchanged" });
         console.log(`= ${label} unchanged`);
@@ -115,7 +119,7 @@ try {
         });
       }
       const f = stats.find(s => s.gender === "F"), m = stats.find(s => s.gender === "M");
-      const note = `${v.results.length} finishers · RCI10 M ${m?.rci10 ?? "–"} / F ${f?.rci10 ?? "–"}` +
+      const note = (regendered.length ? `gender fixed: ${regendered.join(", ")} · ` : "") + `${v.results.length} finishers · RCI10 M ${m?.rci10 ?? "–"} / F ${f?.rci10 ?? "–"}` +
         (v.warnings.length ? ` · ⚠ ${v.warnings.join("; ")}` : "");
       report.push({ label, status: v.warnings.length ? "⚠" : "✓", note });
       console.log(`${v.warnings.length ? "⚠" : "✓"} ${label} ${note}`);

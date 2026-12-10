@@ -1,0 +1,11 @@
+# Runners a source files under the wrong gender. Applied at import, right after parsing,
+# to every result of that source whose name has the same words (case and accents ignored).
+# Add a runner only when another source (UTMB, the race's own results) confirms the gender.
+- runner: ASSELIN-DEMERS Geneviève
+  source: itra
+  gender: F
+  note: ITRA lists her as a man; UTMB as a woman (QMT, UTHC, Chic-Chocs, Mont-Albert…)
+- runner: CAVALLO Giuliano
+  source: itra
+  gender: M
+  note: ITRA lists him as a woman (CCC 2015–2016, Transvulcania 2012); UTMB as a man
