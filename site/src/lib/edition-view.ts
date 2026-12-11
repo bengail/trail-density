@@ -69,15 +69,15 @@ function topTable(lang: Lang, g: Gender, b: GenderBlock | undefined) {
   const rows = b.top10.map((r, i) => `
     <tr>
       <td class="num">${r.rank}</td>
-      <td class="who"><span class="flag" title="${r.nat ?? ""}">${flag(r.nat)}</span>${r.athlete ? `<a href="${athletePath(lang, r.athlete)}">${esc(displayName(r.name))}</a>` : esc(displayName(r.name))}</td>
-      <td class="num">${fmtTime(r.time_s)}</td>
+      <td class="who" data-sort="${esc(displayName(r.name))}"><span class="flag" title="${r.nat ?? ""}">${flag(r.nat)}</span>${r.athlete ? `<a href="${athletePath(lang, r.athlete)}">${esc(displayName(r.name))}</a>` : esc(displayName(r.name))}</td>
+      <td class="num" data-sort="${r.time_s ?? ""}">${fmtTime(r.time_s)}</td>
       ${showMapped ? `<td class="num raw">${r.index}</td><td class="num idx">${b.curve[i]}</td>` : `<td class="num idx">${r.index}</td>`}
     </tr>`).join("");
   return `
     <div class="top ${g.toLowerCase()}">
       <h4>${g === "F" ? s.women : s.men}</h4>
-      <table>
-        <thead><tr><th>${s.rank}</th><th>${s.runner}</th><th>${s.time}</th>${showMapped ? `<th>${s.published}</th><th>${s.mapped}</th>` : `<th>${s.index}</th>`}</tr></thead>
+      <table class="sortable">
+        <thead><tr><th data-sort-first="asc">${s.rank}</th><th>${s.runner}</th><th data-sort-first="asc">${s.time}</th>${showMapped ? `<th>${s.published}</th><th>${s.mapped}</th>` : `<th>${s.index}</th>`}</tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>`;

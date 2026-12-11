@@ -238,3 +238,14 @@ p { text-wrap: pretty; }
 /* Pages built with both index scales show only the chosen one (lib/scale.ts). */
 html[data-scale="itra"] [data-only="utmb"],
 html[data-scale="utmb"] [data-only="itra"] { display: none !important; }
+
+/* Sortable tables (lib/sortable.ts): the header keeps its look, with an arrow on the sorted column. */
+table.sortable th > button.sort {
+  font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit;
+  background: none; border: 0; padding: 0; margin: 0; cursor: pointer; white-space: nowrap;
+}
+table.sortable th > button.sort:hover { color: var(--text); }
+table.sortable th > button.sort::after { content: "↕"; margin-left: 3px; opacity: 0.3; font-size: 0.9em; }
+table.sortable th[aria-sort] > button.sort { color: var(--text); }
+table.sortable th[aria-sort="ascending"] > button.sort::after { content: "↑"; opacity: 1; }
+table.sortable th[aria-sort="descending"] > button.sort::after { content: "↓"; opacity: 1; }
