@@ -34,9 +34,20 @@ export const slug = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
 
 const push = (map, k, v) => (map.get(k) ?? map.set(k, []).get(k)).push(v);
 
+// Spellings of one runner to join whatever the automatic matching says (catalog/athlete-aliases.yaml).
+export async function loadAthleteAliases() {
+  const { default: YAML } = await import("yaml");
+  const fs = await import("node:fs/promises");
+  const file = new URL("../../catalog/athlete-aliases.yaml", import.meta.url);
+  const list = YAML.parse(await fs.readFile(file, "utf8")) || [];
+  for (const a of list) if (!Array.isArray(a.names) || a.names.length < 2)
+    throw new Error(`catalog/athlete-aliases.yaml: bad entry ${JSON.stringify(a)}`);
+  return list.map(a => a.names.map(n => letters([...new Set(nameWords(n))])));   // "O'Dea" = "ODEA"
+}
+
 // rows: { edition_id, race_id, year, source, gender, gender_rank, rank, index, runner, nationality, time_s }
-// Sets row.athlete on every row that belongs to an athlete.
-export function buildAthletes(rows) {
+// aliases: from loadAthleteAliases(). Sets row.athlete on every row that belongs to an athlete.
+export function buildAthletes(rows, aliases = []) {
   const parent = new Map();
   const find = k => { let p = parent.get(k) ?? k; if (p !== k) { p = find(p); parent.set(k, p); } return p; };
   const union = (a, b) => { a = find(a); b = find(b); if (a !== b) parent.set(a, b); };
@@ -75,6 +86,15 @@ export function buildAthletes(rows) {
   for (const [k, eds] of subsetLinks) {
     const [short, long] = k.split("\t");
     if (eds.size >= 3 || eds.size * 2 >= editionsOf.get(short).size) union(short, long);
+  }
+  // Aliases: join the keys of every listed spelling, per gender and nationality.
+  const aliasOf = new Map(aliases.flatMap((names, i) => names.map(w => [w, i])));
+  const aliasFirst = new Map();
+  for (const r of named) {
+    const i = aliasOf.get(letters(r.key.split("|")[2].split(" ")));
+    if (i === undefined) continue;
+    const k = `${i}|${r.key.split("|").slice(0, 2).join("|")}`;
+    if (aliasFirst.has(k)) union(r.key, aliasFirst.get(k)); else aliasFirst.set(k, r.key);
   }
 
   // Runners with at least one top 10, and all their rows.

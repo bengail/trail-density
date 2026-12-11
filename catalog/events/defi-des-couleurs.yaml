@@ -84,6 +84,7 @@ races:
       2026:
         series: [wmra-world-cup]   # World Cup final; course changed (winner 71 min vs 50 in 2024–25), distance unconfirmed
         itra: https://itra.run/Races/RaceResults/Défi.des.Couleurs.Simard.MSA.Classic.Up.Down/2026/111406
+        utmb: 47516.defidescouleursdefidescouleurs-msaclassicup-down.2026
       2025:
         series: [wmra-world-cup]
         legacy: [data/courses/DDC_2025_UPDOWN.json]

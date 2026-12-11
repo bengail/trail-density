@@ -17,7 +17,7 @@ import path from "node:path";
 import { connect } from "./lib/db.mjs";
 import { normalize } from "./lib/stats.mjs";
 import { loadCatalog } from "./lib/catalog.mjs";
-import { buildAthletes, rivalsOf } from "./lib/athletes.mjs";
+import { buildAthletes, rivalsOf, loadAthleteAliases } from "./lib/athletes.mjs";
 
 const OUT = path.resolve("site/public/data");
 const SOURCE_PRIORITY = ["itra", "utmb", "legacy"];
@@ -56,7 +56,7 @@ try {
     const set = setById.get(r.result_set_id), ed = editionById.get(set.edition_id);
     Object.assign(r, { edition_id: set.edition_id, source: set.source, race_id: ed.race_id, year: ed.year });
   }
-  const { athletes, conflicts } = buildAthletes(results);
+  const { athletes, conflicts } = buildAthletes(results, await loadAthleteAliases());
   const setsByEdition = groupBy(sets, s => s.edition_id);
   const statsByKey = new Map(stats.map(s => [`${s.edition_id}|${s.source}|${s.gender}`, s]));
 
