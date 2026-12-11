@@ -118,6 +118,18 @@ try {
     })),
   };
   bytes += await write("index.json", index);
+  // Best three scores of each Canadian edition, by scale and gender, for the Canada page's table (kept out of
+  // index.json, which every page loads): { "race|year|scale|gender": podium }.
+  const podiums = {};
+  for (const race of races.values()) {
+    if (race.country !== "CA") continue;
+    for (const ed of race.editions) {
+      for (const [scale, b] of Object.entries({ itra: ed.sources.itra ?? ed.sources.legacy, utmb: ed.sources.utmb })) {
+        for (const g of ["M", "F"]) if (b?.[g]?.podium?.length) podiums[`${race.id}|${ed.year}|${scale}|${g}`] = b[g].podium;
+      }
+    }
+  }
+  bytes += await write("canada-podiums.json", podiums);
   bytes += await write("placement.json", [...races.values()].map(r => ({
     id: r.id, name: r.name, country: r.country, format: r.format, scales: placement.get(r.id),
   })));
@@ -183,8 +195,15 @@ function genderBlock(st, field) {
     hist: { ...HIST, counts: hist },
     depth: Object.fromEntries(DEPTH_THRESHOLDS.map(t => [t, scores.filter(v => v >= t).length])),
     gap_1_10: top.length === 10 ? scores[0] - scores[9] : null,
+    podium: podium(field),
     top10: top.map(r => ({ rank: r.gender_rank, overall: r.rank, name: r.runner, nat: r.nationality?.trim() ?? null, index: r.index, time_s: r.time_s, athlete: r.athlete ?? null })),
   };
+}
+
+// The three best published scores of the field, best first: [name, score, athlete id or null].
+function podium(field) {
+  return [...field].sort((a, b) => b.index - a.index || a.gender_rank - b.gender_rank).slice(0, 3)
+    .map(r => [r.runner, Math.round(r.index), r.athlete ?? null]);
 }
 
 // Per-gender figures kept in index.json (rankings, MCP server) — the rest is in races/<id>.json.

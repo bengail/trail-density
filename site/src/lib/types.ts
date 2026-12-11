@@ -25,6 +25,7 @@ export interface GenderBlock {
   hist: { start: number; step: number; bins: number; counts: number[] };
   depth: Record<string, number>;
   gap_1_10: number | null;
+  podium?: Podium;
   top10: Runner[];
 }
 
@@ -82,6 +83,11 @@ export interface EditionSummary {
   mean10: number | null;     // normalized top 10
   median10: number | null;
 }
+
+// The three best published scores of a field, best first: [name as published, score, athlete id or null].
+export type Podium = [string, number, string | null][];
+// canada-podiums.json: "race|year|scale|gender" → podium, Canadian editions only.
+export type Podiums = Record<string, Podium>;
 
 export interface Index {
   generated_at: string;

@@ -1,11 +1,12 @@
 // The Canada page: one season of Canadian races on one scale (ITRA or UTMB), one province or all, ranked by RCI 5, 10 or 20;
 // the index by finishing place for the strongest fields, how the level moved, and what rose or fell.
 // Shared by the build and the browser (filters). Sentences are built from the figures so they stay true whatever the filters.
-import { racePath, fmtNum, fmtDelta, type Lang } from "./i18n";
+import { racePath, athletePath, fmtNum, fmtDelta, type Lang } from "./i18n";
+import { displayName } from "./names";
 import { rank, onScale, esc, sparkline, type Row } from "./rankings";
 import { seriesChart } from "./charts";
 import { STABLE_RCI, trend } from "./verdict";
-import type { Gender, Metric, Race, RaceSummary, Scale } from "./types";
+import type { Gender, Metric, Podiums, Race, RaceSummary, Scale } from "./types";
 import { DEFAULT_SCALE } from "./scale";
 
 const FIRST_TREND_YEAR = 2018;       // too few Canadian races a year before that
@@ -66,6 +67,8 @@ const TEXT = {
     table_title: "Tous les chiffres",
     table_sub: (y: number) => `Chaque course de la saison ${y}, avec ses trois RCI et le nombre de finishers avec un index.`,
     col: { race: "Course", prov: "Prov.", n: "Finishers", year: "Année" },
+    top_help: "Les trois meilleurs scores publiés de la course sur l'échelle choisie (ITRA ou UTMB)",
+    top_note: (scale: Scale) => ` Top 1 à 3 : les trois meilleurs scores ${scale.toUpperCase()} de la course, tels que publiés ; cliquer sur « Top 1 » classe les courses par meilleur score.`,
     trend_title: "Le niveau monte-t-il ?",
     trend_sub: (n: number, m: Metric) => `${label(m)} médian des courses, année par année (au moins ${n} courses par point).`,
     trend_chart: (m: Metric) => `${label(m)} médian par année`,
@@ -108,6 +111,8 @@ const TEXT = {
     table_title: "All the figures",
     table_sub: (y: number) => `Every race of the ${y} season, with its three RCIs and the number of finishers with an index.`,
     col: { race: "Race", prov: "Prov.", n: "Finishers", year: "Year" },
+    top_help: "The race's three best published scores on the chosen scale (ITRA or UTMB)",
+    top_note: (scale: Scale) => ` Top 1 to 3: the race's three best ${scale.toUpperCase()} scores as published; click "Top 1" to rank the races by best score.`,
     trend_title: "Is the level rising?",
     trend_sub: (n: number, m: Metric) => `Median ${label(m)} of the races, year by year (at least ${n} races per point).`,
     trend_chart: (m: Metric) => `Median ${label(m)} per year`,
@@ -274,7 +279,7 @@ function curvesSection(lang: Lang, races: RaceSummary[], st: CanadaState, season
   </section>`;
 }
 
-function tableSection(lang: Lang, races: RaceSummary[], st: CanadaState, season: number) {
+function tableSection(lang: Lang, races: RaceSummary[], st: CanadaState, season: number, podiums: Podiums) {
   const s = TEXT[lang];
   const table = (g: Gender) => {
     const rows = seasonRows(races, st, season, g);
@@ -285,13 +290,20 @@ function tableSection(lang: Lang, races: RaceSummary[], st: CanadaState, season:
       const v = e ? onScale(e, st.scale, g)?.[m] : null;
       return `<td class="num${m === st.metric ? " on" : ""}">${v != null ? fmtNum(lang, v) : "–"}</td>`;
     };
+    // Top 1–3: the field's best published scores on the scale (not normalized), sortable by score.
+    const top = (r: Row, i: number) => {
+      const p = podiums[`${r.race.id}|${r.year}|${st.scale}|${g}`]?.[i];
+      if (!p) return `<td class="top-cell">–</td>`;
+      const name = esc(displayName(p[0]));
+      return `<td class="top-cell" data-sort="${p[1]}">${p[2] ? `<a href="${athletePath(lang, p[2])}">${name}</a>` : name} <span class="num score">${p[1]}</span></td>`;
+    };
     return `<div class="table-wrap"><table class="figures sortable">
-      <thead><tr><th class="num" data-sort-first="asc">#</th><th>${s.col.race}</th>${allTime ? `<th class="num">${s.col.year}</th>` : ""}<th>${s.col.prov}</th><th class="num">${s.col.n}</th>${METRICS.map(m => `<th class="num${m === st.metric ? " on" : ""}">${label(m)}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td data-sort="${esc(r.race.name)}"><a href="${racePath(lang, r.race.id)}">${esc(r.race.name)}</a></td>${allTime ? `<td class="num">${r.year}</td>` : ""}<td>${r.race.region ?? ""}</td><td class="num">${r.n}</td>${METRICS.map(m => cell(r, m)).join("")}</tr>`).join("")}</tbody>
+      <thead><tr><th class="num" data-sort-first="asc">#</th><th>${s.col.race}</th>${allTime ? `<th class="num">${s.col.year}</th>` : ""}<th>${s.col.prov}</th><th class="num">${s.col.n}</th>${METRICS.map(m => `<th class="num${m === st.metric ? " on" : ""}">${label(m)}</th>`).join("")}${[1, 2, 3].map(k => `<th title="${s.top_help}">Top ${k}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td data-sort="${esc(r.race.name)}"><a href="${racePath(lang, r.race.id)}">${esc(r.race.name)}</a></td>${allTime ? `<td class="num">${r.year}</td>` : ""}<td>${r.race.region ?? ""}</td><td class="num">${r.n}</td>${METRICS.map(m => cell(r, m)).join("")}${[0, 1, 2].map(k => top(r, k)).join("")}</tr>`).join("")}</tbody>
     </table></div>`;
   };
   return `<section class="table-section">
-    <div class="section-head"><div><h2>${s.table_title}</h2><p class="muted">${st.season === "all" ? s.all_table_sub(st.allTime) : s.table_sub(season)}</p></div></div>
+    <div class="section-head"><div><h2>${s.table_title}</h2><p class="muted">${st.season === "all" ? s.all_table_sub(st.allTime) : s.table_sub(season)}${s.top_note(st.scale)}</p></div></div>
     <div class="card"><h3 class="g-title f">${s.women}</h3>${table("F")}</div>
     <div class="card"><h3 class="g-title m">${s.men}</h3>${table("M")}</div>
   </section>`;
@@ -370,7 +382,7 @@ function movers(lang: Lang, sel: RaceSummary[], st: CanadaState, season: number,
   </section>`;
 }
 
-export function canadaView(lang: Lang, races: RaceSummary[], st: CanadaState = DEFAULT_STATE, curves = new Map<string, number[]>()) {
+export function canadaView(lang: Lang, races: RaceSummary[], st: CanadaState = DEFAULT_STATE, curves = new Map<string, number[]>(), podiums: Podiums = {}) {
   const s = TEXT[lang];
   const sel = selection(races, st.prov);
   const season = resolveSeason(races, st);
@@ -395,7 +407,7 @@ export function canadaView(lang: Lang, races: RaceSummary[], st: CanadaState = D
     </div>
   </section>
   ${curvesSection(lang, races, st, season, curves)}
-  ${tableSection(lang, races, st, season)}
+  ${tableSection(lang, races, st, season, podiums)}
   ${trendPart.html}
   ${movers(lang, sel, st, season, trendPart.base)}
   <section class="notes">
