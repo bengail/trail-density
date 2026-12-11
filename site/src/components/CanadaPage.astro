@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { loadIndex, loadRace } from "../lib/data";
+import { loadIndex, loadRace, loadPodiums } from "../lib/data";
 import { canadaView, canadaSeasons, curveTargets, curvesOf, provinces, provName, METRICS, DEFAULT_STATE } from "../lib/canada";
 import { t, canadaPath, type Lang } from "../lib/i18n";
 
@@ -51,14 +51,14 @@ const L = lang === "fr"
       </button>
     </div>
     <p class="print-only print-state" data-print-state></p>
-    <div class="view" data-view><Fragment set:html={canadaView(lang, races, DEFAULT_STATE, curves)} /></div>
+    <div class="view" data-view><Fragment set:html={canadaView(lang, races, DEFAULT_STATE, curves, loadPodiums())} /></div>
     <p class="print-only muted small">{L.source}</p>
   </div>
 </Base>
 
 <script>
   import { canadaView, canadaSeasons, curveTargets, curvesOf, provName, DEFAULT_STATE, type AllTime, type CanadaState } from "../lib/canada";
-  import type { Index, Metric, Race } from "../lib/types";
+  import type { Index, Metric, Podiums, Race } from "../lib/types";
   import { currentScale, onScaleChange, withScale, DEFAULT_SCALE } from "../lib/scale";
   import type { Lang } from "../lib/i18n";
 
@@ -77,10 +77,12 @@ const L = lang === "fr"
   };
   const select = root.querySelector<HTMLSelectElement>("select[name=season]")!;
   let index: Index | null = null;
+  let podiums: Promise<Podiums> | null = null;
   const files = new Map<string, Promise<Race>>();
   const curves = new Map<string, number[]>();
 
   async function render() {
+    podiums ??= fetch("/data/canada-podiums.json").then(r => r.json());
     index ??= await fetch("/data/index.json").then(r => r.json());
     const races = index!.races;
     if (!root.querySelector(`[data-prov="${st.prov}"]`)) st.prov = "all";
@@ -95,7 +97,7 @@ const L = lang === "fr"
       if (!files.has(c.id)) files.set(c.id, fetch(`/data/races/${c.id}.json`).then(r => r.json()));
       for (const [k, v] of curvesOf(await files.get(c.id)!, c.year)) curves.set(k, v);
     }));
-    root.querySelector("[data-view]")!.innerHTML = canadaView(lang, races, st, curves);
+    root.querySelector("[data-view]")!.innerHTML = canadaView(lang, races, st, curves, await podiums);
 
     const press = (attr: string, value: string) =>
       root.querySelectorAll<HTMLButtonElement>(`[data-${attr}]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
@@ -188,6 +190,8 @@ const L = lang === "fr"
   .view :global(.figures .on) { font-weight: 600; color: var(--text); }
   .view :global(.figures th.on) { color: var(--text); }
   .view :global(.figures td:nth-child(2)) { min-width: 12em; }
+  .view :global(.figures .top-cell) { white-space: nowrap; }
+  .view :global(.figures .score) { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--text-2); margin-left: 4px; }
 
   @media print {
     :global(.site-header), :global(.site-footer), .filters { display: none !important; }
