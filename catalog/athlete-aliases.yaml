@@ -1,0 +1,6 @@
+# Spellings of one runner that the automatic matching (scripts/lib/athletes.mjs) does not join on its own,
+# usually because the two sources share too few races yet. All names of an entry become one athlete
+# (same gender and nationality still required). Letters are compared, so case, accents, spaces and apostrophes are ignored.
+# Add an entry only when the rows clearly are the same person (same race, same time).
+- names: ["Eden Indigo Bliss O'Dea", "Eden O'Dea"]
+  note: ITRA gives her full name, UTMB "Eden O'DEA"; same finish at Défi des Couleurs Up & Down 2026
