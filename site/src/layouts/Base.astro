@@ -145,12 +145,15 @@ const other: Lang = lang === "fr" ? "en" : "fr";
 
 <script>
   import { currentScale, setScale } from "../lib/scale";
+  import { initSortable } from "../lib/sortable";
   import type { Scale } from "../lib/types";
 
   document.querySelectorAll<HTMLButtonElement>("[data-scale-set]").forEach(b => {
     b.setAttribute("aria-pressed", String(b.dataset.scaleSet === currentScale()));
     b.addEventListener("click", () => { if (b.dataset.scaleSet !== currentScale()) setScale(b.dataset.scaleSet as Scale); });
   });
+
+  initSortable();
 
   // Share the page as it is now, filters and runners included: the address bar, not the canonical URL that
   // search engines get. Phones open their share sheet; elsewhere the link goes to the clipboard.

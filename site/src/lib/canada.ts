@@ -285,9 +285,9 @@ function tableSection(lang: Lang, races: RaceSummary[], st: CanadaState, season:
       const v = e ? onScale(e, st.scale, g)?.[m] : null;
       return `<td class="num${m === st.metric ? " on" : ""}">${v != null ? fmtNum(lang, v) : "–"}</td>`;
     };
-    return `<div class="table-wrap"><table class="figures">
-      <thead><tr><th class="num">#</th><th>${s.col.race}</th>${allTime ? `<th class="num">${s.col.year}</th>` : ""}<th>${s.col.prov}</th><th class="num">${s.col.n}</th>${METRICS.map(m => `<th class="num${m === st.metric ? " on" : ""}">${label(m)}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td><a href="${racePath(lang, r.race.id)}">${esc(r.race.name)}</a></td>${allTime ? `<td class="num">${r.year}</td>` : ""}<td>${r.race.region ?? ""}</td><td class="num">${r.n}</td>${METRICS.map(m => cell(r, m)).join("")}</tr>`).join("")}</tbody>
+    return `<div class="table-wrap"><table class="figures sortable">
+      <thead><tr><th class="num" data-sort-first="asc">#</th><th>${s.col.race}</th>${allTime ? `<th class="num">${s.col.year}</th>` : ""}<th>${s.col.prov}</th><th class="num">${s.col.n}</th>${METRICS.map(m => `<th class="num${m === st.metric ? " on" : ""}">${label(m)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td data-sort="${esc(r.race.name)}"><a href="${racePath(lang, r.race.id)}">${esc(r.race.name)}</a></td>${allTime ? `<td class="num">${r.year}</td>` : ""}<td>${r.race.region ?? ""}</td><td class="num">${r.n}</td>${METRICS.map(m => cell(r, m)).join("")}</tr>`).join("")}</tbody>
     </table></div>`;
   };
   return `<section class="table-section">

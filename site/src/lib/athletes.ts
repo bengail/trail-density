@@ -64,15 +64,15 @@ function resultsTable(lang: Lang, a: Athlete) {
   const rows = a.results.map(r => `
     <tr>
       <td class="num">${r.year}</td>
-      <td class="race"><a href="${racePath(lang, r.race)}">${flag(r.country)} ${esc(r.name)}</a></td>
-      <td class="num place">${r.rank == null ? "–" : `<b>${place(lang, r.rank, a.gender)}</b>${r.n ? ` <small>${s.of_n(r.n)}</small>` : ""}`}</td>
-      <td class="num">${fmtTime(r.time_s)}</td>
+      <td class="race" data-sort="${esc(r.name)}"><a href="${racePath(lang, r.race)}">${flag(r.country)} ${esc(r.name)}</a></td>
+      <td class="num place" data-sort="${r.rank ?? ""}">${r.rank == null ? "–" : `<b>${place(lang, r.rank, a.gender)}</b>${r.n ? ` <small>${s.of_n(r.n)}</small>` : ""}`}</td>
+      <td class="num" data-sort="${r.time_s ?? ""}">${fmtTime(r.time_s)}</td>
       <td class="num">${r.itra == null ? "–" : Math.round(r.itra)}</td>
       <td class="num">${r.utmb == null ? "–" : Math.round(r.utmb)}</td>
       <td class="num muted">${r.rci10 == null ? "–" : fmtNum(lang, r.rci10)}</td>
     </tr>`).join("");
-  return `<div class="table-scroll"><table class="results">
-    <thead><tr><th>${s.year}</th><th>${s.race}</th><th>${s.place}</th><th>${s.time}</th><th>ITRA</th><th>UTMB</th><th>${s.field_rci}</th></tr></thead>
+  return `<div class="table-scroll"><table class="results sortable">
+    <thead><tr><th>${s.year}</th><th>${s.race}</th><th data-sort-first="asc">${s.place}</th><th data-sort-first="asc">${s.time}</th><th>ITRA</th><th>UTMB</th><th>${s.field_rci}</th></tr></thead>
     <tbody>${rows}</tbody></table></div>`;
 }
 
