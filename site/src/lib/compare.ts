@@ -2,7 +2,8 @@
 // Shared by the build (default selection) and the browser (selection from the URL).
 import { t, racePath, flag, fmtNum, fmtDelta, type Lang } from "./i18n";
 import { seriesChart } from "./charts";
-import type { Edition, Gender, GenderBlock, Race, RaceSummary } from "./types";
+import { DEFAULT_SCALE } from "./scale";
+import type { Edition, Gender, GenderBlock, Race, RaceSummary, Scale } from "./types";
 
 export const MAX_COMPARE = 4;
 const GENDERS: Gender[] = ["F", "M"];
@@ -132,8 +133,17 @@ function details(lang: Lang, races: Race[]) {
   return `<div class="table-scroll"><table class="details"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
 }
 
-export function compareView(lang: Lang, races: Race[]) {
+// The race with each edition's figures taken from one scale (ITRA, or its archive, or UTMB); editions without it drop out.
+function onScale(race: Race, scale: Scale): Race {
+  return { ...race, editions: race.editions.map(e => {
+    const src = scale === "itra" ? e.sources.itra ?? e.sources.legacy : e.sources.utmb;
+    return { ...e, M: src?.M, F: src?.F };
+  }) };
+}
+
+export function compareView(lang: Lang, all: Race[], scale: Scale = DEFAULT_SCALE) {
   const s = t(lang);
+  const races = all.map(r => onScale(r, scale));
   if (!races.length) return `<p class="empty muted">${s.compare_pick}</p>`;
   return `
     <section class="verdicts">${GENDERS.map(g => verdict(lang, races, g)).join("")}</section>

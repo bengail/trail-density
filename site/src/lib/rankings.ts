@@ -1,6 +1,7 @@
 // Rankings from index.json, shared by the build (home, rankings page) and the browser (filters).
 import { t, racePath, flag, fmtNum, fmtDelta, type Lang } from "./i18n";
 import type { Format, Gender, Metric, RaceSummary, Scale } from "./types";
+import { DEFAULT_SCALE } from "./scale";
 
 export type Season = "latest" | number;
 export const STALE_AFTER = 2;               // "latest" ignores races whose last edition is older than this many seasons
@@ -30,14 +31,14 @@ export function onScale(e: Ed, scale: Scale, g: Gender) {
 
 // Default season: the newest one with enough races on that scale, so a new season does not open on an almost empty list.
 export const MIN_SEASON_RACES = 15;
-export function defaultSeason(races: RaceSummary[], scale: Scale = "itra"): number {
+export function defaultSeason(races: RaceSummary[], scale: Scale = DEFAULT_SCALE): number {
   const count = new Map<number, number>();
   for (const r of races) for (const e of r.editions) if (onScale(e, scale, "M")?.rci10 != null || onScale(e, scale, "F")?.rci10 != null) count.set(e.year, (count.get(e.year) ?? 0) + 1);
   const years = [...count.keys()].sort((a, b) => b - a);
   return years.find(y => count.get(y)! >= MIN_SEASON_RACES) ?? years[0];
 }
 
-export function rank(races: RaceSummary[], g: Gender, season: Season = "latest", format: Format | "all" = "all", scale: Scale = "itra", metric: Metric = "rci10"): Row[] {
+export function rank(races: RaceSummary[], g: Gender, season: Season = "latest", format: Format | "all" = "all", scale: Scale = DEFAULT_SCALE, metric: Metric = "rci10"): Row[] {
   const newest = seasons(races)[0];
   const rows: Row[] = [];
   for (const race of races) {

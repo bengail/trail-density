@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import { loadPlacement } from "../lib/data";
 import { missingNote, placementList, SAMPLE_SCORE } from "../lib/placement";
 import { t, mePath, type Lang } from "../lib/i18n";
+import { DEFAULT_SCALE } from "../lib/scale";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,16 +21,9 @@ const alternate = { fr: mePath("fr"), en: mePath("en") };
 
     <section class="filters">
       <label class="field">
-        <span class="eyebrow">{s.me_index}</span>
+        <span class="eyebrow">{s.me_index} <span data-only="utmb">UTMB</span><span data-only="itra">ITRA</span></span>
         <input name="score" class="num" type="number" inputmode="numeric" min="1" max="1000" step="1" value={SAMPLE_SCORE} />
       </label>
-      <div class="field">
-        <span class="eyebrow">{s.me_scale}</span>
-        <div class="seg" role="group" aria-label={s.me_scale}>
-          <button type="button" data-scale="itra" aria-pressed="true">ITRA</button>
-          <button type="button" data-scale="utmb" aria-pressed="false">UTMB</button>
-        </div>
-      </div>
       <div class="field">
         <span class="eyebrow">{s.me_gender}</span>
         <div class="seg" role="group" aria-label={s.me_gender}>
@@ -48,28 +42,30 @@ const alternate = { fr: mePath("fr"), en: mePath("en") };
     <section class="pair" data-lists>
       <div class="card" data-card="F">
         <h2 class="g-title f">{s.women}</h2>
-        <div data-list="F"><Fragment set:html={placementList(lang, races, SAMPLE_SCORE, "itra", "F")} /></div>
+        <div data-list="F"><Fragment set:html={placementList(lang, races, SAMPLE_SCORE, DEFAULT_SCALE, "F")} /></div>
       </div>
       <div class="card" data-card="M">
         <h2 class="g-title m">{s.men}</h2>
-        <div data-list="M"><Fragment set:html={placementList(lang, races, SAMPLE_SCORE, "itra", "M")} /></div>
+        <div data-list="M"><Fragment set:html={placementList(lang, races, SAMPLE_SCORE, DEFAULT_SCALE, "M")} /></div>
       </div>
     </section>
 
     <section class="muted notes">
       <p>{s.me_note}</p>
-      <p data-missing>{missingNote(lang, races, SAMPLE_SCORE, "itra", "M")}</p>
+      <p data-missing>{missingNote(lang, races, SAMPLE_SCORE, DEFAULT_SCALE, "M")}</p>
     </section>
   </div>
 </Base>
 
 <script>
   import { missingNote, placementList, SAMPLE_SCORE } from "../lib/placement";
-  import type { Format, Gender, PlacementRace, Scale } from "../lib/types";
+  import type { Format, Gender, PlacementRace } from "../lib/types";
+  import { currentScale, onScaleChange, setScale, withScale, DEFAULT_SCALE } from "../lib/scale";
   import type { Lang } from "../lib/i18n";
 
   // Everything re-renders in the browser from placement.json; the state lives in the URL, so a result can be shared
-  // (?i=720&s=utmb&g=F&format=long). The file only loads once the visitor changes something.
+  // (?i=720&scale=itra&g=F&format=long). The score's scale is the header's index scale; links from before it
+  // carry ?s=itra|utmb, which sets it. The file only loads once the visitor changes something.
   const root = document.querySelector<HTMLElement>(".me")!;
   const lang = root.dataset.lang as Lang;
   const input = root.querySelector<HTMLInputElement>("input[name=score]")!;
@@ -78,13 +74,15 @@ const alternate = { fr: mePath("fr"), en: mePath("en") };
 
   const parsed = Number(params.get("i"));
   let score = Number.isInteger(parsed) && parsed >= 1 && parsed <= 1000 ? parsed : SAMPLE_SCORE;
-  let scale: Scale = params.get("s") === "utmb" ? "utmb" : "itra";
+  const legacyScale = params.get("s");
+  if ((legacyScale === "itra" || legacyScale === "utmb") && legacyScale !== currentScale()) setScale(legacyScale);
   let gender = ["F", "M"].includes(params.get("g") ?? "") ? params.get("g")! : "both";
   let format = params.get("format") ?? "all";
   let races: PlacementRace[] | null = null;
 
   async function render() {
     races ??= await fetch("/data/placement.json").then(r => r.json());
+    const scale = currentScale();
     const fmt = format as Format | "all";
     for (const g of ["F", "M"] as Gender[]) {
       root.querySelector(`[data-list=${g}]`)!.innerHTML = placementList(lang, races!, score, scale, g, fmt);
@@ -94,12 +92,12 @@ const alternate = { fr: mePath("fr"), en: mePath("en") };
     root.querySelector("[data-missing]")!.textContent = missingNote(lang, races!, score, scale, gender === "F" ? "F" : "M", fmt);
     const press = (attr: string, value: string) => root.querySelectorAll<HTMLButtonElement>(`[data-${attr}]`)
       .forEach(b => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
-    press("scale", scale); press("gender", gender); press("format", format);
+    press("gender", gender); press("format", format);
     const q = new URLSearchParams();
     if (score !== SAMPLE_SCORE) q.set("i", String(score));
-    if (scale !== "itra") q.set("s", scale);
     if (gender !== "both") q.set("g", gender);
     if (format !== "all") q.set("format", format);
+    withScale(q);
     history.replaceState(null, "", q.size ? `?${q}` : location.pathname);
   }
 
@@ -112,12 +110,12 @@ const alternate = { fr: mePath("fr"), en: mePath("en") };
   root.addEventListener("click", e => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
     if (!b) return;
-    scale = (b.dataset.scale as Scale) ?? scale;
     gender = b.dataset.gender ?? gender;
     format = b.dataset.format ?? format;
     render();
   });
-  if (location.search) render();
+  onScaleChange(() => render());
+  if (location.search || currentScale() !== DEFAULT_SCALE) render();
 </script>
 
 <style>

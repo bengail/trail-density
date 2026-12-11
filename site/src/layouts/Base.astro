@@ -15,9 +15,19 @@ const s = t(lang);
 const other: Lang = lang === "fr" ? "en" : "fr";
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-scale="utmb">
   <head>
     <meta charset="utf-8" />
+    <!-- The index scale before the page paints (lib/scale.ts): ?scale=, then the saved choice, else UTMB. -->
+    <script is:inline>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get("scale");
+          if (q === "itra" || q === "utmb") localStorage.setItem("td-scale", q);
+          if ((q || localStorage.getItem("td-scale")) === "itra") document.documentElement.dataset.scale = "itra";
+        } catch (e) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -60,6 +70,10 @@ const other: Lang = lang === "fr" ? "en" : "fr";
             <a href={methodPath(lang)}>{s.nav_method}</a>
           </div>
           <div class="tools">
+            <div class="scale-set" role="group" aria-label={s.scale} title={s.scale_note}>
+              <button type="button" data-scale-set="itra">ITRA</button>
+              <button type="button" data-scale-set="utmb">UTMB</button>
+            </div>
             <button type="button" class="share" data-share data-copied={s.share_copied} aria-live="polite">
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5v9M4.5 5 8 1.5 11.5 5M3 8.5v5h10v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span>{s.share}</span>
@@ -100,6 +114,15 @@ const other: Lang = lang === "fr" ? "en" : "fr";
     border: 1px solid var(--border); border-radius: var(--radius-s);
   }
   .tools { display: flex; align-items: center; gap: 8px; }
+  /* Index scale for the whole site; the pressed look follows <html data-scale> so it is right before any script runs. */
+  .scale-set { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-s); overflow: hidden; }
+  .scale-set button {
+    font: 600 12px var(--mono); padding: 4px 8px; border: 0; background: none; color: var(--text-2); cursor: pointer; line-height: inherit;
+  }
+  .scale-set button + button { border-left: 1px solid var(--border); }
+  .scale-set button:hover { color: var(--text); }
+  :global(html[data-scale="itra"]) .scale-set [data-scale-set="itra"],
+  :global(html[data-scale="utmb"]) .scale-set [data-scale-set="utmb"] { background: var(--text); color: var(--bg); }
   .share {
     display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
     background: none; color: var(--text-2); line-height: inherit;
@@ -121,6 +144,14 @@ const other: Lang = lang === "fr" ? "en" : "fr";
 </style>
 
 <script>
+  import { currentScale, setScale } from "../lib/scale";
+  import type { Scale } from "../lib/types";
+
+  document.querySelectorAll<HTMLButtonElement>("[data-scale-set]").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.scaleSet === currentScale()));
+    b.addEventListener("click", () => { if (b.dataset.scaleSet !== currentScale()) setScale(b.dataset.scaleSet as Scale); });
+  });
+
   // Share the page as it is now, filters and runners included: the address bar, not the canonical URL that
   // search engines get. Phones open their share sheet; elsewhere the link goes to the clipboard.
   const button = document.querySelector<HTMLButtonElement>("[data-share]");
