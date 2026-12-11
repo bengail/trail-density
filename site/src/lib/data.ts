@@ -2,7 +2,8 @@
 // The same files are served to the browser under /data/.
 import fs from "node:fs";
 import path from "node:path";
-import type { Athlete, AthleteEntry, Gender, Index, PlacementRace, Race, RaceSummary } from "./types";
+import type { Athlete, AthleteEntry, Gender, Index, PlacementRace, Race, RaceSummary, Scale } from "./types";
+import { onScale } from "./rankings";
 
 const DATA_DIR = path.resolve("public/data");
 
@@ -19,29 +20,26 @@ export function loadPlacement(): PlacementRace[] {
   return JSON.parse(fs.readFileSync(path.join(DATA_DIR, "placement.json"), "utf8"));
 }
 
-// Latest edition with an RCI10 for this gender.
-export function latestRci(race: RaceSummary, g: "M" | "F") {
-  return race.editions.find(e => e[g]?.rci10 != null) ?? null;
-}
-
-// Rank of a race among peers, each taken at its latest edition with an RCI10.
-function rankAmong(race: RaceSummary, g: "M" | "F", isPeer: (r: RaceSummary) => boolean) {
-  const own = latestRci(race, g);
-  if (!own) return null;
+// Rank of a race among peers, each taken at its latest edition with an RCI10 on this scale.
+const latestOn = (race: RaceSummary, g: "M" | "F", scale: Scale) =>
+  race.editions.map(e => onScale(e, scale, g)?.rci10).find((v): v is number => v != null) ?? null;
+function rankAmong(race: RaceSummary, g: "M" | "F", scale: Scale, isPeer: (r: RaceSummary) => boolean) {
+  const own = latestOn(race, g, scale);
+  if (own == null) return null;
   const peers = loadIndex().races
     .filter(isPeer)
-    .map(r => latestRci(r, g)?.[g]?.rci10)
+    .map(r => latestOn(r, g, scale))
     .filter((v): v is number => v != null)
     .sort((a, b) => b - a);
-  return { rank: peers.indexOf(own[g]!.rci10!) + 1, of: peers.length };
+  return { rank: peers.indexOf(own) + 1, of: peers.length };
 }
 
-export function formatRank(race: RaceSummary, g: "M" | "F") {
-  return race.format ? rankAmong(race, g, r => r.format === race.format) : null;
+export function formatRank(race: RaceSummary, g: "M" | "F", scale: Scale) {
+  return race.format ? rankAmong(race, g, scale, r => r.format === race.format) : null;
 }
 
-export function catalogRank(race: RaceSummary, g: "M" | "F") {
-  return rankAmong(race, g, () => true);
+export function catalogRank(race: RaceSummary, g: "M" | "F", scale: Scale) {
+  return rankAmong(race, g, scale, () => true);
 }
 
 // athletes.json and athletes/<id>.json (runner pages, head-to-heads).

@@ -34,13 +34,6 @@ const L = lang === "fr"
           {METRICS.map(m => <button type="button" data-metric={m} aria-pressed={String(m === "rci10")}>{m.toUpperCase()}</button>)}
         </div>
       </div>
-      <div class="filter">
-        <span class="eyebrow">{s.scale}</span>
-        <div class="toggle" role="group" aria-label={s.scale}>
-          <button type="button" data-scale="itra" aria-pressed="true">ITRA</button>
-          <button type="button" data-scale="utmb" aria-pressed="false">UTMB</button>
-        </div>
-      </div>
       <label class="filter">
         <span class="eyebrow">{L.season}</span>
         <select name="season" data-all-label={L.allSeasons}><option value="all">{L.allSeasons}</option>{years.map(y => <option value={y} selected={y === def}>{y}</option>)}</select>
@@ -65,17 +58,18 @@ const L = lang === "fr"
 
 <script>
   import { canadaView, canadaSeasons, curveTargets, curvesOf, provName, DEFAULT_STATE, type AllTime, type CanadaState } from "../lib/canada";
-  import type { Index, Metric, Race, Scale } from "../lib/types";
+  import type { Index, Metric, Race } from "../lib/types";
+  import { currentScale, onScaleChange, withScale, DEFAULT_SCALE } from "../lib/scale";
   import type { Lang } from "../lib/i18n";
 
   // Filters re-render the whole page in the browser from index.json, plus the race files of the races whose curves
-  // are drawn. The state lives in the URL (?prov=QC&rci=rci5&scale=utmb&season=2025, or season=all&show=best), so a
+  // are drawn; the index scale is the header's. The state lives in the URL (?prov=QC&rci=rci5&scale=utmb&season=2025, or season=all&show=best), so a
   // shared link opens as seen.
   const root = document.querySelector<HTMLElement>(".canada")!;
   const lang = root.dataset.lang as Lang;
   const q = new URLSearchParams(location.search);
   const st: CanadaState = {
-    scale: q.get("scale") === "utmb" ? "utmb" : "itra",
+    scale: currentScale(),
     prov: q.get("prov")?.toUpperCase() || "all",
     metric: (["rci5", "rci20"].includes(q.get("rci") ?? "") ? q.get("rci") : "rci10") as Metric,
     season: q.get("season") === "all" ? "all" : Number(q.get("season")) || null,
@@ -105,7 +99,7 @@ const L = lang === "fr"
 
     const press = (attr: string, value: string) =>
       root.querySelectorAll<HTMLButtonElement>(`[data-${attr}]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
-    press("prov", st.prov); press("metric", st.metric); press("scale", st.scale); press("alltime", st.allTime);
+    press("prov", st.prov); press("metric", st.metric); press("alltime", st.allTime);
     const seasonLabel = season === "all" ? `${select.dataset.allLabel} (${root.querySelector<HTMLElement>(`[data-alltime="${st.allTime}"]`)!.textContent})` : season;
     root.querySelector("[data-print-state]")!.textContent =
       [st.prov === "all" ? (lang === "fr" ? "Tout le Canada" : "All of Canada") : provName(lang, st.prov), st.metric.toUpperCase(), st.scale.toUpperCase(), seasonLabel].join(" · ");
@@ -113,22 +107,22 @@ const L = lang === "fr"
     const p = new URLSearchParams();
     if (st.prov !== DEFAULT_STATE.prov) p.set("prov", st.prov);
     if (st.metric !== DEFAULT_STATE.metric) p.set("rci", st.metric);
-    if (st.scale !== DEFAULT_STATE.scale) p.set("scale", st.scale);
     if (st.season != null) p.set("season", String(st.season));
     if (st.season === "all" && st.allTime !== DEFAULT_STATE.allTime) p.set("show", st.allTime);
+    withScale(p);
     history.replaceState(null, "", p.size ? `?${p}` : location.pathname);
   }
 
   root.querySelectorAll<HTMLButtonElement>("[data-prov]").forEach(b => b.addEventListener("click", () => { st.prov = b.dataset.prov!; render(); }));
   root.querySelectorAll<HTMLButtonElement>("[data-metric]").forEach(b => b.addEventListener("click", () => { st.metric = b.dataset.metric as Metric; render(); }));
-  root.querySelectorAll<HTMLButtonElement>("[data-scale]").forEach(b => b.addEventListener("click", () => { st.scale = b.dataset.scale as Scale; render(); }));
+  onScaleChange(scale => { st.scale = scale; render(); });
   root.querySelectorAll<HTMLButtonElement>("[data-alltime]").forEach(b => b.addEventListener("click", () => { st.allTime = b.dataset.alltime as AllTime; render(); }));
   select.addEventListener("change", () => { st.season = select.value === "all" ? "all" : Number(select.value); render(); });
   // "PDF": the browser's print dialog, where "Save as PDF" is one click; the print styles below lay the page out for paper.
   root.querySelector("[data-pdf]")!.addEventListener("click", () => print());
-  if (location.search) render();
+  if (location.search || st.scale !== DEFAULT_SCALE) render();
   else root.querySelector("[data-print-state]")!.textContent =
-    [lang === "fr" ? "Tout le Canada" : "All of Canada", "RCI10", "ITRA", select.value].join(" · ");
+    [lang === "fr" ? "Tout le Canada" : "All of Canada", "RCI10", DEFAULT_SCALE.toUpperCase(), select.value].join(" · ");
 </script>
 
 <style>

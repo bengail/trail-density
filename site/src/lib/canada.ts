@@ -6,6 +6,7 @@ import { rank, onScale, esc, sparkline, type Row } from "./rankings";
 import { seriesChart } from "./charts";
 import { STABLE_RCI, trend } from "./verdict";
 import type { Gender, Metric, Race, RaceSummary, Scale } from "./types";
+import { DEFAULT_SCALE } from "./scale";
 
 const FIRST_TREND_YEAR = 2018;       // too few Canadian races a year before that
 const MIN_YEAR_RACES = 5;            // a year needs this many races with a value to get a point on the chart
@@ -25,7 +26,7 @@ const label = (m: Metric) => `RCI${N[m]}`;
 // each edition is a row ("editions": a strong race may appear several times) or only each race's best one ("best").
 export type AllTime = "editions" | "best";
 export interface CanadaState { scale: Scale; prov: string; metric: Metric; season: number | "all" | null; allTime: AllTime }
-export const DEFAULT_STATE: CanadaState = { scale: "itra", prov: "all", metric: "rci10", season: null, allTime: "editions" };
+export const DEFAULT_STATE: CanadaState = { scale: DEFAULT_SCALE, prov: "all", metric: "rci10", season: null, allTime: "editions" };
 
 // Provinces and territories (ISO 3166-2:CA suffixes). `in` is the French "au / en …" form, `of` the French "du / de la …" form.
 const PROV: Record<string, { fr: string; en: string; in: string; of: string }> = {
@@ -84,7 +85,7 @@ const TEXT = {
       "RCI N = moyenne des N premiers index moins leur écart-type. Le RCI5 regarde la pointe du plateau, le RCI20 sa profondeur : une course peut avoir un très bon RCI5 et un RCI20 modeste.",
       "Boréalys Mont-Tremblant et le 30 km Golden Trail Series du QMT en sont à leur première édition : on ne peut pas encore dire s'ils resteront aussi relevés.",
       "L'index des femmes est ramené à l'échelle des hommes (formules Enduraw). Au Canada, le RCI des femmes dépasse souvent celui des hommes : la conversion y est pour quelque chose, alors l'écart entre les deux se lit avec prudence.",
-      "Les index ITRA et UTMB n'ont pas la même échelle : la page n'en utilise qu'un à la fois. Certaines éditions n'existent que sur l'un des deux.",
+      "Les index ITRA et UTMB n'ont pas la même échelle : la page n'en utilise qu'un à la fois, celui choisi en haut de la page. Certaines éditions n'existent que sur l'un des deux.",
     ],
     empty: "Pas assez de courses avec ces filtres.",
   },
@@ -126,7 +127,7 @@ const TEXT = {
       "RCI N = mean of the top N indexes minus their standard deviation. RCI5 looks at the front of the field, RCI20 at its depth: a race can have a very high RCI5 and a modest RCI20.",
       "Boréalys Mont-Tremblant and QMT's 30 km Golden Trail Series race are first editions: too early to tell whether they will stay this strong.",
       "Women's index is mapped onto the men's scale (Enduraw formulas). In Canada, the women's RCI is often higher than the men's: the mapping plays a part, so read the gap between the two with care.",
-      "ITRA and UTMB indexes are not on the same scale, so the page uses one at a time. Some editions exist on only one of them.",
+      "ITRA and UTMB indexes are not on the same scale, so the page uses one at a time, the one picked at the top of the page. Some editions exist on only one of them.",
     ],
     empty: "Not enough races with these filters.",
   },

@@ -234,3 +234,7 @@ p { text-wrap: pretty; }
 .search-matches li[aria-selected="true"], .search-matches li[data-pick]:hover { background: var(--surface-2); }
 .search-matches li.none { cursor: default; color: var(--text-3); }
 .search-matches .meta { color: var(--text-3); font: 500 11px var(--mono); margin-left: 6px; }
+
+/* Pages built with both index scales show only the chosen one (lib/scale.ts). */
+html[data-scale="itra"] [data-only="utmb"],
+html[data-scale="utmb"] [data-only="itra"] { display: none !important; }

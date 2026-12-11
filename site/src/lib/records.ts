@@ -1,7 +1,7 @@
-// Records from index.json, shared by the build and the browser (format filter).
+// Records from index.json on one scale (ITRA or UTMB), shared by the build and the browser (format and scale filters).
 import { t, racePath, flag, fmtNum, fmtDelta, type Lang } from "./i18n";
-import { esc } from "./rankings";
-import type { EditionSummary, Format, Gender, RaceSummary } from "./types";
+import { esc, onScale } from "./rankings";
+import type { EditionSummary, Format, Gender, RaceSummary, Scale } from "./types";
 
 const TOP = 10;                      // rows in the all-time and biggest-rise lists
 const MIN_HISTORY = 5;               // a record only counts as "broken" with at least this many editions behind it
@@ -15,32 +15,29 @@ interface Item {
   note?: string;
 }
 
-type Scored = { year: number; source: string; b: EditionSummary & { rci10: number } };
+type Scored = { year: number; b: EditionSummary & { rci10: number } };
 
-// A race's editions with an RCI10 for this gender, newest first.
-function scored(race: RaceSummary, g: Gender): Scored[] {
+// A race's editions with an RCI10 for this gender on this scale, newest first.
+function scored(race: RaceSummary, g: Gender, scale: Scale): Scored[] {
   return race.editions.flatMap(e => {
-    const b = e[g];
-    return b?.rci10 != null ? [{ year: e.year, source: e.source, b: b as Scored["b"] }] : [];
+    const b = onScale(e, scale, g);
+    return b?.rci10 != null ? [{ year: e.year, b: b as Scored["b"] }] : [];
   });
 }
 
-// ITRA and legacy archives share a scale, UTMB does not.
-const sameScale = (a: Scored, b: Scored) => (a.source === "utmb") === (b.source === "utmb");
-
-function allTime(lang: Lang, races: RaceSummary[], g: Gender): Item[] {
+function allTime(lang: Lang, races: RaceSummary[], g: Gender, scale: Scale): Item[] {
   return races
-    .flatMap(race => scored(race, g).map(ed => ({ race, ed })))
+    .flatMap(race => scored(race, g, scale).map(ed => ({ race, ed })))
     .sort((a, b) => b.ed.b.rci10 - a.ed.b.rci10)
     .slice(0, TOP)
     .map(({ race, ed }) => ({ race, value: fmtNum(lang, ed.b.rci10, 1), meta: metaOf(lang, race, ed.year) }));
 }
 
 // Races whose newest edition, in the newest season, beat every earlier one.
-function broken(lang: Lang, races: RaceSummary[], g: Gender, season: number): Item[] {
+function broken(lang: Lang, races: RaceSummary[], g: Gender, scale: Scale, season: number): Item[] {
   const s = t(lang);
   return races.flatMap(race => {
-    const [last, ...before] = scored(race, g);
+    const [last, ...before] = scored(race, g, scale);
     if (!last || last.year !== season || before.length + 1 < MIN_HISTORY) return [];
     const prev = before.reduce((a, b) => (b.b.rci10 > a.b.rci10 ? b : a));
     const margin = last.b.rci10 - prev.b.rci10;
@@ -52,12 +49,12 @@ function broken(lang: Lang, races: RaceSummary[], g: Gender, season: number): It
   }).sort((a, b) => b.margin - a.margin).map(x => x.item);
 }
 
-function rises(lang: Lang, races: RaceSummary[], g: Gender): Item[] {
+function rises(lang: Lang, races: RaceSummary[], g: Gender, scale: Scale): Item[] {
   return races.flatMap(race => {
-    const eds = scored(race, g);
+    const eds = scored(race, g, scale);
     return eds.slice(0, -1).flatMap((ed, i) => {
       const prev = eds[i + 1];
-      if (ed.year - prev.year > MAX_GAP || !sameScale(ed, prev) || ed.b.n < MIN_FIELD || prev.b.n < MIN_FIELD) return [];
+      if (ed.year - prev.year > MAX_GAP || ed.b.n < MIN_FIELD || prev.b.n < MIN_FIELD) return [];
       return [{ race, ed, prev, rise: ed.b.rci10 - prev.b.rci10 }];
     });
   }).sort((a, b) => b.rise - a.rise).slice(0, TOP).map(({ race, ed, prev, rise }) => ({
@@ -66,9 +63,9 @@ function rises(lang: Lang, races: RaceSummary[], g: Gender): Item[] {
   }));
 }
 
-function perRace(lang: Lang, races: RaceSummary[], g: Gender): Item[] {
+function perRace(lang: Lang, races: RaceSummary[], g: Gender, scale: Scale): Item[] {
   return races.flatMap(race => {
-    const eds = scored(race, g);
+    const eds = scored(race, g, scale);
     if (eds.length < 2) return [];
     const best = eds.reduce((a, b) => (b.b.rci10 > a.b.rci10 ? b : a));
     const gap = eds[0].b.rci10 - best.b.rci10;
@@ -113,14 +110,14 @@ function section(lang: Lang, title: string, sub: string, lists: Record<Gender, I
 
 const both = (fn: (g: Gender) => Item[]) => ({ F: fn("F"), M: fn("M") });
 
-export function recordsView(lang: Lang, all: RaceSummary[], format: Format | "all" = "all") {
+export function recordsView(lang: Lang, all: RaceSummary[], format: Format | "all" = "all", scale: Scale = "utmb") {
   const s = t(lang);
   const races = all.filter(r => format === "all" || r.format === format);
   const season = Math.max(...all.flatMap(r => r.editions.map(e => e.year)));
   return [
-    section(lang, s.records_alltime, s.records_alltime_sub, both(g => allTime(lang, races, g))),
-    section(lang, s.records_broken(season), s.records_broken_sub(MIN_HISTORY), both(g => broken(lang, races, g, season))),
-    section(lang, s.records_rises, s.records_rises_sub, both(g => rises(lang, races, g))),
-    section(lang, s.records_each, s.records_each_sub, both(g => perRace(lang, races, g))),
+    section(lang, s.records_alltime, s.records_alltime_sub, both(g => allTime(lang, races, g, scale))),
+    section(lang, s.records_broken(season), s.records_broken_sub(MIN_HISTORY), both(g => broken(lang, races, g, scale, season))),
+    section(lang, s.records_rises, s.records_rises_sub, both(g => rises(lang, races, g, scale))),
+    section(lang, s.records_each, s.records_each_sub, both(g => perRace(lang, races, g, scale))),
   ].join("");
 }

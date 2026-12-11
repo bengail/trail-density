@@ -39,6 +39,7 @@ const defaults = rank(races, "M", "latest", "medium").slice(0, 3).map(r => r.rac
   import { attachRaceSearch } from "../lib/race-search";
   import { t, flag, comparePath, racePath, type Lang } from "../lib/i18n";
   import { setUrl } from "../lib/url";
+  import { currentScale, onScaleChange, DEFAULT_SCALE } from "../lib/scale";
   import type { Index, Race } from "../lib/types";
 
   // Selection lives in the URL (?c=occ,sierre-zinal); race files are fetched once and kept.
@@ -75,7 +76,7 @@ const defaults = rank(races, "M", "latest", "medium").slice(0, 3).map(r => r.rac
       if (!fromDefault) {
         setUrl(lang, l => comparePath(l, selected));
         const races = await Promise.all(selected.map(fetchRace));
-        root.querySelector("[data-view]")!.innerHTML = compareView(lang, races);
+        root.querySelector("[data-view]")!.innerHTML = compareView(lang, races, currentScale());
       }
     }
 
@@ -93,7 +94,8 @@ const defaults = rank(races, "M", "latest", "medium").slice(0, 3).map(r => r.rac
       else { selected = selected.filter(id => id !== el.dataset.remove); render(); }
     });
 
-    render(fromUrl == null || selected.join(",") === root.dataset.default);
+    onScaleChange(() => render());
+    render((fromUrl == null || selected.join(",") === root.dataset.default) && currentScale() === DEFAULT_SCALE);
   })();
 </script>
 

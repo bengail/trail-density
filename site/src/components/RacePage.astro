@@ -7,7 +7,9 @@ import { displayName } from "../lib/names";
 import { historyChart } from "../lib/charts";
 import { editionView } from "../lib/edition-view";
 import { raceVerdict, trend } from "../lib/verdict";
-import type { Gender } from "../lib/types";
+import { DEFAULT_SCALE } from "../lib/scale";
+import { onScale } from "../lib/rankings";
+import type { Edition, Gender, Scale, Source } from "../lib/types";
 
 interface Props { lang: Lang; id: string }
 const { lang, id } = Astro.props;
@@ -16,21 +18,40 @@ const race = loadRace(id);
 const summary = loadIndex().races.find(r => r.id === id)!;
 const latest = race.editions[0];
 
+// The page is built for both index scales; the header's choice shows one (lib/scale.ts). On each, the editions carry
+// that scale's figures (ITRA falls back to its archive); a race with no result on the chosen scale shows the other one.
+const other = (sc: Scale): Scale => (sc === "itra" ? "utmb" : "itra");
+const blockOn = (e: Edition, sc: Scale) => (sc === "itra" ? e.sources.itra ?? e.sources.legacy : e.sources.utmb);
+const hasScale = (sc: Scale) => race.editions.some(e => blockOn(e, sc)?.M?.rci10 != null || blockOn(e, sc)?.F?.rci10 != null);
+const project = (sc: Scale): Edition[] => race.editions.map(e => {
+  const b = blockOn(e, sc);
+  const source: Source = sc === "itra" && !e.sources.itra && e.sources.legacy ? "legacy" : sc;
+  return { ...e, source, M: b?.M, F: b?.F };
+});
+
 // Headline numbers: latest RCI10 per gender, change since the previous edition, rank within the format.
-function kpi(g: Gender) {
-  const eds = race.editions.filter(e => e[g]?.rci10 != null);
+function kpi(eds0: Edition[], sc: Scale, g: Gender) {
+  const eds = eds0.filter(e => e[g]?.rci10 != null);
   if (!eds.length) return null;
   const [cur, prev] = eds;
   return {
     year: cur.year,
     value: cur[g]!.rci10!,
     delta: prev ? { d: cur[g]!.rci10! - prev[g]!.rci10!, year: prev.year } : null,
-    rank: formatRank(summary, g),
-    catalogRank: catalogRank(summary, g),
+    rank: formatRank(summary, g, sc),
+    catalogRank: catalogRank(summary, g, sc),
   };
 }
-const kpis = { F: kpi("F"), M: kpi("M") };
-const verdict = raceVerdict(lang, kpis);
+const views = (["utmb", "itra"] as Scale[]).map(scale => {
+  const shown = hasScale(scale) ? scale : other(scale);
+  const editions = project(shown);
+  const kpis = { F: kpi(editions, shown, "F"), M: kpi(editions, shown, "M") };
+  // The other scale, dashed on the history chart.
+  const alt = hasScale(other(shown)) ? { source: other(shown) as Source, label: SOURCES[other(shown)] } : undefined;
+  return { scale, shown, editions, kpis, verdict: raceVerdict(lang, kpis), alt };
+});
+// Search-engine text and link preview: the default scale's view.
+const { kpis } = views.find(v => v.scale === DEFAULT_SCALE)!;
 
 const km = race.distance_km ?? latest.distance_km;
 const dplus = race.elevation_gain ?? latest.elevation_gain;
@@ -45,9 +66,6 @@ const desc = lang === "fr"
   ? `Niveau du plateau de ${race.name} : RCI10 ${kpis.F ? `femmes ${Math.round(kpis.F.value)}` : ""}${kpis.F && kpis.M ? ", " : ""}${kpis.M ? `hommes ${Math.round(kpis.M.value)}` : ""} (${latest.year}), évolution depuis ${race.editions.at(-1)!.year}.`
   : `Field strength at ${race.name}: RCI10 ${kpis.F ? `women ${Math.round(kpis.F.value)}` : ""}${kpis.F && kpis.M ? ", " : ""}${kpis.M ? `men ${Math.round(kpis.M.value)}` : ""} (${latest.year}), history since ${race.editions.at(-1)!.year}.`;
 const years = race.editions.map(e => e.year);
-// Secondary source shown alongside the primary one (UTMB Index next to ITRA when both exist).
-const altSource = race.sources.find(src => src !== "legacy" && race.editions.some(e => e.source !== src && e.sources[src]));
-const alt = altSource ? { source: altSource, label: SOURCES[altSource] } : undefined;
 
 // Winners of each edition (primary source), newest first; a winner without a runner page is plain text.
 const winners = race.editions
@@ -64,7 +82,7 @@ const jsonLd = {
   ...(race.event.name !== race.name ? { superEvent: { "@type": "SportsEvent", name: race.event.name } } : {}),
 };
 const similar = suggest(loadIndex().races, [id], 4);
-const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.rci10 != null)?.[g]?.rci10 ?? null;
+const latestRci = (r: typeof summary, g: Gender, sc: Scale) => r.editions.map(e => onScale(e, sc, g)?.rci10).find((v): v is number => v != null) ?? null;
 ---
 <Base lang={lang} title={title} description={desc} image={`/og/${lang}/${id}.png`} alternate={{ fr: racePath("fr", id), en: racePath("en", id) }} jsonLd={jsonLd}>
   <div class="wrap page">
@@ -74,33 +92,38 @@ const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.r
       <p class="meta muted">{meta.join("  ·  ")}</p>
       {race.series.length > 0 && <p class="series">{race.series.map(x => <span class="chip">{SERIES[x] ?? x}</span>)}</p>}
 
-      <div class="kpis">
-        {(["F", "M"] as const).map(g => {
-          const k = kpis[g];
-          return (
-            <div class={`kpi ${g.toLowerCase()}`}>
-              <p class="kpi-label">{g === "F" ? s.women : s.men}{k && <span class="muted"> · RCI10 {k.year}</span>}</p>
-              {k ? (
-                <>
-                  <p class="kpi-value num">{fmtNum(lang, k.value, 1)}</p>
-                  <p class="kpi-ctx">
-                    {k.delta && <span class={`delta ${trend(k.delta.d)} num`}>{s.vs_last(fmtDelta(lang, k.delta.d), k.delta.year)}</span>}
-                    {k.rank && race.format
-                      ? <span class="muted">{s.rank_in_format(k.rank.rank, k.rank.of, s.formats[race.format])}</span>
-                      : k.catalogRank && <span class="muted">{s.rank_in_catalog(k.catalogRank.rank, k.catalogRank.of)}</span>}
-                  </p>
-                </>
-              ) : <p class="muted">{s.not_enough}</p>}
-            </div>
-          );
-        })}
-      </div>
-      {verdict && <p class="race-verdict">{verdict}</p>}
+      {views.map(({ scale, shown, kpis, verdict }) => (
+        <div class="by-scale" data-only={scale}>
+          {shown !== scale && <p class="scale-missing muted">{s.scale_missing(scale.toUpperCase(), shown.toUpperCase())}</p>}
+          <div class="kpis">
+            {(["F", "M"] as const).map(g => {
+              const k = kpis[g];
+              return (
+                <div class={`kpi ${g.toLowerCase()}`}>
+                  <p class="kpi-label">{g === "F" ? s.women : s.men}{k && <span class="muted"> · RCI10 {k.year}</span>}</p>
+                  {k ? (
+                    <>
+                      <p class="kpi-value num">{fmtNum(lang, k.value, 1)}</p>
+                      <p class="kpi-ctx">
+                        {k.delta && <span class={`delta ${trend(k.delta.d)} num`}>{s.vs_last(fmtDelta(lang, k.delta.d), k.delta.year)}</span>}
+                        {k.rank && race.format
+                          ? <span class="muted">{s.rank_in_format(k.rank.rank, k.rank.of, s.formats[race.format])}</span>
+                          : k.catalogRank && <span class="muted">{s.rank_in_catalog(k.catalogRank.rank, k.catalogRank.of)}</span>}
+                      </p>
+                    </>
+                  ) : <p class="muted">{s.not_enough}</p>}
+                </div>
+              );
+            })}
+          </div>
+          {verdict && <p class="race-verdict">{verdict}</p>}
+        </div>
+      ))}
       <p class="help muted">{s.rci_help} <a href={methodPath(lang)}>{s.learn_more}</a></p>
     </section>
 
-    {race.editions.length > 1 && (
-      <section class="card">
+    {race.editions.length > 1 && views.map(({ scale, editions, alt }) => (
+      <section class="card" data-only={scale}>
         <div class="card-head">
           <div>
             <h2>{s.history}</h2>
@@ -111,10 +134,10 @@ const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.r
             {alt && <span class="dashed">{s.alt_legend(alt.label)}</span>}
           </div>
         </div>
-        <Fragment set:html={historyChart(race.editions, { M: s.men, F: s.women }, { name: s.history, fmt: v => fmtNum(lang, v, 1), alt })} />
+        <Fragment set:html={historyChart(editions, { M: s.men, F: s.women }, { name: s.history, fmt: v => fmtNum(lang, v, 1), alt })} />
         {alt && <p class="note muted">{s.scales_differ}</p>}
       </section>
-    )}
+    ))}
 
     <section class="edition" data-race={id} data-lang={lang}>
       <div class="ed-head">
@@ -122,7 +145,7 @@ const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.r
         {race.sources.filter(x => x !== "legacy").length > 1 && (
           <div class="sources" role="group" aria-label={s.source_label}>
             {race.sources.filter(x => x !== "legacy").map(src => (
-              <button type="button" class="src" data-src={src} aria-pressed={src === latest.source ? "true" : "false"}>{SOURCES[src]}</button>
+              <button type="button" class="src" data-src={src} aria-pressed={src === (latest.sources[DEFAULT_SCALE] ? DEFAULT_SCALE : latest.source) ? "true" : "false"}>{SOURCES[src]}</button>
             ))}
           </div>
         )}
@@ -133,7 +156,7 @@ const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.r
       </div>
       <p class="load-error" data-error role="alert" hidden></p>
       <div data-edition>
-        <Fragment set:html={editionView(lang, latest)} />
+        <Fragment set:html={editionView(lang, latest, blockOn(latest, DEFAULT_SCALE) ? (DEFAULT_SCALE === "itra" && !latest.sources.itra ? "legacy" : DEFAULT_SCALE) : latest.source)} />
       </div>
     </section>
 
@@ -172,10 +195,12 @@ const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.r
             {similar.map(r => (
               <li>
                 <a href={racePath(lang, r.id)}>{flag(r.country)} {r.name}</a>
-                <span class="num">
-                  <span class="f">{latestRci(r, "F") == null ? "–" : Math.round(latestRci(r, "F")!)}</span>
-                  <span class="m">{latestRci(r, "M") == null ? "–" : Math.round(latestRci(r, "M")!)}</span>
-                </span>
+                {(["utmb", "itra"] as Scale[]).map(sc => (
+                  <span class="num" data-only={sc}>
+                    <span class="f">{latestRci(r, "F", sc) == null ? "–" : Math.round(latestRci(r, "F", sc)!)}</span>
+                    <span class="m">{latestRci(r, "M", sc) == null ? "–" : Math.round(latestRci(r, "M", sc)!)}</span>
+                  </span>
+                ))}
               </li>
             ))}
           </ul>
@@ -190,11 +215,13 @@ const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.r
   import { editionView } from "../lib/edition-view";
   import { editionVerdict } from "../lib/verdict";
   import { t } from "../lib/i18n";
-  import type { Race, Source } from "../lib/types";
+  import type { Edition, Race, Source } from "../lib/types";
   import type { Lang } from "../lib/i18n";
+  import { currentScale, onScaleChange, DEFAULT_SCALE } from "../lib/scale";
 
   // Switch edition / source without reloading: the race JSON is fetched once, on first use.
-  // The choice lives in the URL (?edition=2019&source=utmb), so a shared link opens the same view.
+  // An edition opens on the header's index scale when it has it (ITRA's archive standing in for ITRA); another
+  // source picked here lives in the URL (?edition=2019&source=itra), so a shared link opens the same view.
   const root = document.querySelector<HTMLElement>(".edition");
   if (root) {
     const lang = root.dataset.lang as Lang;
@@ -205,7 +232,12 @@ const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.r
     const params = new URLSearchParams(location.search);
     let race: Race | null = null;
     let year = latestYear;
-    let source = root.querySelector<HTMLElement>("button.src[aria-pressed=true]")?.dataset.src as Source | undefined;
+    let source: Source | undefined;                  // picked with the buttons or the chart; else the header's scale
+    const mainOf = (ed: Edition): Source => {
+      const sc = currentScale();
+      if (ed.sources[sc]) return sc;
+      return sc === "itra" && ed.sources.legacy ? "legacy" : ed.source;
+    };
 
     const error = root.querySelector<HTMLElement>("[data-error]")!;
     // The history chart marks the edition shown below it.
@@ -227,16 +259,16 @@ const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.r
       error.hidden = true;
       const ed = race!.editions.find(e => e.year === year);
       if (!ed) return;
-      const shown = source && ed.sources[source] ? source : ed.source;
+      const shown = source && ed.sources[source] ? source : mainOf(ed);
       const moreOpen = root!.querySelector<HTMLDetailsElement>(".ed-more")?.open ?? false;
       root!.querySelector("[data-edition]")!.innerHTML = editionView(lang, ed, shown);
       const more = root!.querySelector<HTMLDetailsElement>(".ed-more");
       if (more) more.open = moreOpen;
       root!.querySelector("[data-year]")!.textContent = String(year);
       markYear(year);
-      // The hero already describes the latest edition on its main source.
+      // The hero already describes the latest edition on the chosen scale.
       const sentence = root!.querySelector<HTMLElement>("[data-ed-verdict]")!;
-      const text = year === latestYear && shown === race!.editions[0].source ? null : editionVerdict(lang, race!.editions, year, shown);
+      const text = year === latestYear && shown === mainOf(ed) ? null : editionVerdict(lang, race!.editions, year, shown);
       sentence.textContent = text ?? "";
       sentence.hidden = !text;
       yearButtons.forEach(b => {
@@ -245,12 +277,12 @@ const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.r
         if (active) strip.scrollLeft = b.offsetLeft - strip.offsetLeft - (strip.clientWidth - b.offsetWidth) / 2;
       });
       sourceButtons.forEach(b => {
-        b.setAttribute("aria-pressed", String(b.dataset.src === shown));
+        b.setAttribute("aria-pressed", String(b.dataset.src === shown || (shown === "legacy" && b.dataset.src === "itra")));
         b.disabled = !ed.sources[b.dataset.src as Source];
       });
       const url = new URL(location.href);
       if (year === latestYear) url.searchParams.delete("edition"); else url.searchParams.set("edition", String(year));
-      if (shown === ed.source) url.searchParams.delete("source"); else url.searchParams.set("source", shown);
+      if (shown === mainOf(ed)) url.searchParams.delete("source"); else url.searchParams.set("source", shown);
       history.replaceState(null, "", url);
     }
     // Tooltips don't exist on touch screens: a tap anywhere on the curve writes the nearest value under it.
@@ -280,7 +312,9 @@ const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.r
     const askedSource = params.get("source") as Source | null;
     if (yearButtons.some(b => Number(b.dataset.y) === askedYear)) year = askedYear;
     if (askedSource && sourceButtons.some(b => b.dataset.src === askedSource)) source = askedSource;
+    onScaleChange(() => { source = undefined; render(); });
     if (year !== latestYear || askedSource) render().then(() => root!.scrollIntoView());
+    else if (currentScale() !== DEFAULT_SCALE) render();
   }
 </script>
 
@@ -412,6 +446,7 @@ const latestRci = (r: typeof summary, g: Gender) => r.editions.find(e => e[g]?.r
   .link-btn { margin-top: 10px; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--text-2); cursor: pointer; text-decoration: underline; }
   .link-btn:hover { color: var(--text); }
   .similar { list-style: none; margin: 8px 0 14px; padding: 0; }
+  .hero .scale-missing { margin: 14px 0 0; font-size: 13px; }
   .similar li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
   .similar a { text-decoration: none; font-weight: 600; }
   .similar a:hover { text-decoration: underline; }

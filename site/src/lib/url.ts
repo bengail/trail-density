@@ -1,9 +1,13 @@
 // Runner, head-to-head and compare pages change their URL in the browser without reloading. Keep in step what
 // a share button, a link preview or the language switch reads: phones share the canonical URL, not the address bar.
 import type { Lang } from "./i18n";
+import { withScale } from "./scale";
 
+// The address bar also keeps the index scale (?scale=itra) when it is not the default; the canonical link does not.
 export function setUrl(lang: Lang, path: (l: Lang) => string, push = false) {
-  if (push) history.pushState(null, "", path(lang)); else history.replaceState(null, "", path(lang));
+  const bar = new URL(path(lang), location.href);
+  withScale(bar.searchParams);
+  if (push) history.pushState(null, "", bar); else history.replaceState(null, "", bar);
   const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   const abs = (p: string) => new URL(p, canonical?.href ?? location.href).href;
   const other: Lang = lang === "fr" ? "en" : "fr";

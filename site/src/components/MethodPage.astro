@@ -138,12 +138,12 @@ const fr = lang === "fr";
       <dl class="sources">
         <dt>{SOURCES.itra}</dt>
         <dd>{fr
-          ? "Source principale. Pour chaque finisher, le score de performance (Race Score) qu'ITRA lui attribue sur cette course. C'est lui qui sert pour les classements."
-          : "Main source. For each finisher, the performance score (Race Score) ITRA gives them for that race. It is the one used in the rankings."}</dd>
+          ? "Pour chaque finisher, le score de performance (Race Score) qu'ITRA lui attribue sur cette course. C'est le barème qui couvre le plus de courses, surtout les plus anciennes."
+          : "For each finisher, the performance score (Race Score) ITRA gives them for that race. This scale covers the most races, older ones above all."}</dd>
         <dt>{SOURCES.utmb}</dt>
         <dd>{fr
-          ? "Quand la course est aussi chez UTMB, son RCI est affiché à côté, en pointillés sur la fiche course. C'est un autre barème : on ne compare pas un RCI ITRA à un RCI UTMB."
-          : "When the race is also on UTMB, its RCI is shown alongside, dashed on the race page. It is a different scale: an ITRA RCI and a UTMB RCI are not compared with each other."}</dd>
+          ? "Le barème affiché par défaut, comme le fait aussi Freetrail. Le sélecteur ITRA / UTMB en haut de chaque page change de barème partout ; l'autre reste en pointillés sur la fiche course. Les deux ne se comparent pas : un RCI UTMB est en général plus haut qu'un RCI ITRA, et toutes les courses ne sont pas sur les deux."
+          : "The scale shown by default, as Freetrail now does. The ITRA / UTMB switch at the top of every page changes the scale everywhere; the other one stays dashed on the race page. The two are not compared: a UTMB RCI usually runs higher than an ITRA one, and not every race is on both."}</dd>
         <dt>{SOURCES.legacy}</dt>
         <dd>{fr
           ? "Quelques éditions anciennes viennent d'imports plus anciens, limités aux 249 premiers finishers. Le RCI n'en souffre pas, la profondeur peut être sous-estimée."

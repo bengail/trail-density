@@ -25,10 +25,12 @@ const formats = ["vertical", "short", "medium", "long", "ultra"] as const;
 
 <script>
   import { recordsView } from "../lib/records";
+  import { currentScale, onScaleChange, withScale, DEFAULT_SCALE } from "../lib/scale";
   import type { Format, Index } from "../lib/types";
   import type { Lang } from "../lib/i18n";
 
-  // The filter re-renders in the browser from index.json; the state lives in the URL (?format=ultra).
+  // The filter and the header's index scale re-render in the browser from index.json; the state lives in the URL
+  // (?format=ultra&scale=itra).
   const root = document.querySelector<HTMLElement>(".records")!;
   const lang = root.dataset.lang as Lang;
   const buttons = root.querySelectorAll<HTMLButtonElement>("[data-format]");
@@ -37,12 +39,14 @@ const formats = ["vertical", "short", "medium", "long", "ultra"] as const;
 
   async function render() {
     index ??= await fetch("/data/index.json").then(r => r.json());
-    root.querySelector("[data-view]")!.innerHTML = recordsView(lang, index!.races, format as Format | "all");
+    root.querySelector("[data-view]")!.innerHTML = recordsView(lang, index!.races, format as Format | "all", currentScale());
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.format === format)));
-    history.replaceState(null, "", format === "all" ? location.pathname : `?format=${format}`);
+    const q = withScale(new URLSearchParams(format === "all" ? {} : { format }));
+    history.replaceState(null, "", q.size ? `?${q}` : location.pathname);
   }
   buttons.forEach(b => b.addEventListener("click", () => { format = b.dataset.format!; render(); }));
-  if (format !== "all") render();
+  onScaleChange(() => render());
+  if (format !== "all" || currentScale() !== DEFAULT_SCALE) render();
 </script>
 
 <style>
