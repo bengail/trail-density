@@ -11,8 +11,8 @@ const races = loadIndex().races;
 const curves = new Map(curveTargets(races, DEFAULT_STATE).flatMap(c => [...curvesOf(loadRace(c.id), c.year)]));
 const { years, def } = canadaSeasons(races, DEFAULT_STATE);
 const L = lang === "fr"
-  ? { prov: "Province", all: "Tout le Canada", metric: "Classer par", season: "Saison", pdf: "Télécharger en PDF", source: "Source : trail-density.pages.dev, d'après les index ITRA et UTMB. RCI : Travis Loncar (Freetrail)." }
-  : { prov: "Province", all: "All of Canada", metric: "Rank by", season: "Season", pdf: "Download as PDF", source: "Source: trail-density.pages.dev, from ITRA and UTMB indexes. RCI: Travis Loncar (Freetrail)." };
+  ? { prov: "Province", all: "Tout le Canada", metric: "Classer par", season: "Saison", allSeasons: "Toutes les années", show: "Afficher", editions: "Chaque édition", best: "Meilleure par course", pdf: "Télécharger en PDF", source: "Source : trail-density.pages.dev, d'après les index ITRA et UTMB. RCI : Travis Loncar (Freetrail)." }
+  : { prov: "Province", all: "All of Canada", metric: "Rank by", season: "Season", allSeasons: "All seasons", show: "Show", editions: "Every edition", best: "Best per race", pdf: "Download as PDF", source: "Source: trail-density.pages.dev, from ITRA and UTMB indexes. RCI: Travis Loncar (Freetrail)." };
 ---
 <Base lang={lang} title={`${s.canada_title} — Trail Density`} description={s.canada_sub} alternate={{ fr: canadaPath("fr"), en: canadaPath("en") }}>
   <div class="wrap canada" data-lang={lang}>
@@ -43,8 +43,15 @@ const L = lang === "fr"
       </div>
       <label class="filter">
         <span class="eyebrow">{L.season}</span>
-        <select name="season">{years.map(y => <option value={y} selected={y === def}>{y}</option>)}</select>
+        <select name="season" data-all-label={L.allSeasons}><option value="all">{L.allSeasons}</option>{years.map(y => <option value={y} selected={y === def}>{y}</option>)}</select>
       </label>
+      <div class="filter" data-alltime-filter hidden>
+        <span class="eyebrow">{L.show}</span>
+        <div class="toggle" role="group" aria-label={L.show}>
+          <button type="button" data-alltime="editions" aria-pressed="true">{L.editions}</button>
+          <button type="button" data-alltime="best" aria-pressed="false">{L.best}</button>
+        </div>
+      </div>
       <button type="button" class="pdf" data-pdf>
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.5v9M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>{L.pdf}</span>
@@ -57,12 +64,13 @@ const L = lang === "fr"
 </Base>
 
 <script>
-  import { canadaView, canadaSeasons, curveTargets, curvesOf, provName, DEFAULT_STATE, type CanadaState } from "../lib/canada";
+  import { canadaView, canadaSeasons, curveTargets, curvesOf, provName, DEFAULT_STATE, type AllTime, type CanadaState } from "../lib/canada";
   import type { Index, Metric, Race, Scale } from "../lib/types";
   import type { Lang } from "../lib/i18n";
 
   // Filters re-render the whole page in the browser from index.json, plus the race files of the races whose curves
-  // are drawn. The state lives in the URL (?prov=QC&rci=rci5&scale=utmb&season=2025), so a shared link opens as seen.
+  // are drawn. The state lives in the URL (?prov=QC&rci=rci5&scale=utmb&season=2025, or season=all&show=best), so a
+  // shared link opens as seen.
   const root = document.querySelector<HTMLElement>(".canada")!;
   const lang = root.dataset.lang as Lang;
   const q = new URLSearchParams(location.search);
@@ -70,7 +78,8 @@ const L = lang === "fr"
     scale: q.get("scale") === "utmb" ? "utmb" : "itra",
     prov: q.get("prov")?.toUpperCase() || "all",
     metric: (["rci5", "rci20"].includes(q.get("rci") ?? "") ? q.get("rci") : "rci10") as Metric,
-    season: Number(q.get("season")) || null,
+    season: q.get("season") === "all" ? "all" : Number(q.get("season")) || null,
+    allTime: q.get("show") === "best" ? "best" : "editions",
   };
   const select = root.querySelector<HTMLSelectElement>("select[name=season]")!;
   let index: Index | null = null;
@@ -82,9 +91,11 @@ const L = lang === "fr"
     const races = index!.races;
     if (!root.querySelector(`[data-prov="${st.prov}"]`)) st.prov = "all";
     const { years, def } = canadaSeasons(races, st);
-    if (st.season != null && !years.includes(st.season)) st.season = null;
+    if (typeof st.season === "number" && !years.includes(st.season)) st.season = null;
     const season = st.season ?? def;
-    select.innerHTML = years.map(y => `<option value="${y}"${y === season ? " selected" : ""}>${y}</option>`).join("");
+    select.innerHTML = `<option value="all"${season === "all" ? " selected" : ""}>${select.dataset.allLabel}</option>`
+      + years.map(y => `<option value="${y}"${y === season ? " selected" : ""}>${y}</option>`).join("");
+    root.querySelector<HTMLElement>("[data-alltime-filter]")!.hidden = season !== "all";
 
     await Promise.all(curveTargets(races, st).map(async c => {
       if (!files.has(c.id)) files.set(c.id, fetch(`/data/races/${c.id}.json`).then(r => r.json()));
@@ -94,22 +105,25 @@ const L = lang === "fr"
 
     const press = (attr: string, value: string) =>
       root.querySelectorAll<HTMLButtonElement>(`[data-${attr}]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
-    press("prov", st.prov); press("metric", st.metric); press("scale", st.scale);
+    press("prov", st.prov); press("metric", st.metric); press("scale", st.scale); press("alltime", st.allTime);
+    const seasonLabel = season === "all" ? `${select.dataset.allLabel} (${root.querySelector<HTMLElement>(`[data-alltime="${st.allTime}"]`)!.textContent})` : season;
     root.querySelector("[data-print-state]")!.textContent =
-      [st.prov === "all" ? (lang === "fr" ? "Tout le Canada" : "All of Canada") : provName(lang, st.prov), st.metric.toUpperCase(), st.scale.toUpperCase(), season].join(" · ");
+      [st.prov === "all" ? (lang === "fr" ? "Tout le Canada" : "All of Canada") : provName(lang, st.prov), st.metric.toUpperCase(), st.scale.toUpperCase(), seasonLabel].join(" · ");
 
     const p = new URLSearchParams();
     if (st.prov !== DEFAULT_STATE.prov) p.set("prov", st.prov);
     if (st.metric !== DEFAULT_STATE.metric) p.set("rci", st.metric);
     if (st.scale !== DEFAULT_STATE.scale) p.set("scale", st.scale);
     if (st.season != null) p.set("season", String(st.season));
+    if (st.season === "all" && st.allTime !== DEFAULT_STATE.allTime) p.set("show", st.allTime);
     history.replaceState(null, "", p.size ? `?${p}` : location.pathname);
   }
 
   root.querySelectorAll<HTMLButtonElement>("[data-prov]").forEach(b => b.addEventListener("click", () => { st.prov = b.dataset.prov!; render(); }));
   root.querySelectorAll<HTMLButtonElement>("[data-metric]").forEach(b => b.addEventListener("click", () => { st.metric = b.dataset.metric as Metric; render(); }));
   root.querySelectorAll<HTMLButtonElement>("[data-scale]").forEach(b => b.addEventListener("click", () => { st.scale = b.dataset.scale as Scale; render(); }));
-  select.addEventListener("change", () => { st.season = Number(select.value); render(); });
+  root.querySelectorAll<HTMLButtonElement>("[data-alltime]").forEach(b => b.addEventListener("click", () => { st.allTime = b.dataset.alltime as AllTime; render(); }));
+  select.addEventListener("change", () => { st.season = select.value === "all" ? "all" : Number(select.value); render(); });
   // "PDF": the browser's print dialog, where "Save as PDF" is one click; the print styles below lay the page out for paper.
   root.querySelector("[data-pdf]")!.addEventListener("click", () => print());
   if (location.search) render();
@@ -123,6 +137,7 @@ const L = lang === "fr"
   .lede { margin: 8px 0 0; max-width: 680px; }
   .filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
   .filter { display: grid; gap: 6px; justify-self: start; }
+  .filter[hidden] { display: none; }
   .toggle { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: var(--radius-s); overflow: hidden; }
   .toggle button { font: 600 13px var(--font); padding: 7px 13px; border: 0; background: var(--surface); color: var(--text-2); cursor: pointer; }
   .toggle button + button { border-left: 1px solid var(--border); }

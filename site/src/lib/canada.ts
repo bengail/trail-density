@@ -21,8 +21,11 @@ export const METRICS: Metric[] = ["rci5", "rci10", "rci20"];
 const N: Record<Metric, number> = { rci5: 5, rci10: 10, rci20: 20 };
 const label = (m: Metric) => `RCI${N[m]}`;
 
-export interface CanadaState { scale: Scale; prov: string; metric: Metric; season: number | null }   // prov "all" or a region code; season null = default
-export const DEFAULT_STATE: CanadaState = { scale: "itra", prov: "all", metric: "rci10", season: null };
+// prov "all" or a region code; season null = default, "all" = every season (all-time), where `allTime` says whether
+// each edition is a row ("editions": a strong race may appear several times) or only each race's best one ("best").
+export type AllTime = "editions" | "best";
+export interface CanadaState { scale: Scale; prov: string; metric: Metric; season: number | "all" | null; allTime: AllTime }
+export const DEFAULT_STATE: CanadaState = { scale: "itra", prov: "all", metric: "rci10", season: null, allTime: "editions" };
 
 // Provinces and territories (ISO 3166-2:CA suffixes). `in` is the French "au / en …" form, `of` the French "du / de la …" form.
 const PROV: Record<string, { fr: string; en: string; in: string; of: string }> = {
@@ -49,13 +52,19 @@ const TEXT = {
     record: (prov: string) => prov === "all" ? "record canadien" : `record ${PROV[prov]?.of ?? prov}`,
     record_prev: (prov: string, v: string, name: string, y: number) => `Le précédent ${prov === "all" ? "record canadien" : `record ${PROV[prov]?.of ?? prov}`} : ${v} (${name}, ${y}).`,
     season_title: (prov: string, y: number) => `Les courses ${prov === "all" ? "du Canada" : PROV[prov]?.of ?? prov} en ${y}`,
+    best_title_all: (m: Metric) => `Les plateaux les plus relevés de tous les temps, en ${label(m)}`,
+    record_year: (y: number) => `en ${y}`,
+    all_title: (prov: string, mode: AllTime) => `${mode === "best" ? "Les courses" : "Les éditions"} ${prov === "all" ? "du Canada" : PROV[prov]?.of ?? prov}, toutes années confondues`,
+    all_sub: (n: number, m: Metric, mode: AllTime) => `${mode === "best" ? `La meilleure édition de chaque course, classée par ${label(m)}` : `Chaque édition est classée à part par ${label(m)} : une course peut revenir plusieurs fois`}${n > LIST_LIMIT ? ` ; les ${LIST_LIMIT} premières ici, les ${n} dans le tableau plus bas.` : "."}`,
+    all_table_sub: (mode: AllTime) => mode === "best" ? "La meilleure édition de chaque course, avec ses trois RCI et le nombre de finishers avec un index." : "Chaque édition, avec ses trois RCI et le nombre de finishers avec un index.",
+    all_curves_sub: (k: number, m: Metric) => `Index de la 1re à la ${CURVE_PLACES}e place, pour les ${k} plateaux les plus relevés de tous les temps en ${label(m)}. Une courbe haute et plate : un plateau dense ; une courbe qui plonge : une tête qui se détache.`,
     season_sub: (n: number, m: Metric) => `${n > LIST_LIMIT ? `Les ${LIST_LIMIT} plateaux les plus relevés en ${label(m)}, sur ${n} courses : toutes sont dans le tableau plus bas.` : `${n} course${n > 1 ? "s" : ""} classée${n > 1 ? "s" : ""} par ${label(m)}.`} À droite, l'écart avec l'édition précédente.`,
     curves_title: "L'index selon le rang",
     curves_sub: (k: number, m: Metric) => `Index de la 1re à la ${CURVE_PLACES}e place, pour ${k > 1 ? `les ${k} plateaux les plus relevés` : "le plateau le plus relevé"} de la saison en ${label(m)}. Une courbe haute et plate : un plateau dense ; une courbe qui plonge : une tête qui se détache.`,
     curves_chart: (g: Gender) => `Index selon le rang, ${g === "F" ? "femmes" : "hommes"}`,
     table_title: "Tous les chiffres",
     table_sub: (y: number) => `Chaque course de la saison ${y}, avec ses trois RCI et le nombre de finishers avec un index.`,
-    col: { race: "Course", prov: "Prov.", n: "Finishers" },
+    col: { race: "Course", prov: "Prov.", n: "Finishers", year: "Année" },
     trend_title: "Le niveau monte-t-il ?",
     trend_sub: (n: number, m: Metric) => `${label(m)} médian des courses, année par année (au moins ${n} courses par point).`,
     trend_chart: (m: Metric) => `${label(m)} médian par année`,
@@ -85,13 +94,19 @@ const TEXT = {
     record: (prov: string) => prov === "all" ? "Canadian record" : `${PROV[prov]?.en ?? prov} record`,
     record_prev: (prov: string, v: string, name: string, y: number) => `The previous ${prov === "all" ? "Canadian" : PROV[prov]?.en ?? prov} record: ${v} (${name}, ${y}).`,
     season_title: (prov: string, y: number) => `Races in ${prov === "all" ? "Canada" : PROV[prov]?.en ?? prov} in ${y}`,
+    best_title_all: (m: Metric) => `The strongest fields of all time, by ${label(m)}`,
+    record_year: (y: number) => `in ${y}`,
+    all_title: (prov: string, mode: AllTime) => `${mode === "best" ? "Races" : "Editions"} in ${prov === "all" ? "Canada" : PROV[prov]?.en ?? prov}, all seasons`,
+    all_sub: (n: number, m: Metric, mode: AllTime) => `${mode === "best" ? `Each race's best edition, ranked by ${label(m)}` : `Every edition ranked on its own by ${label(m)}: a race can appear more than once`}${n > LIST_LIMIT ? `; the top ${LIST_LIMIT} here, all ${n} in the table below.` : "."}`,
+    all_table_sub: (mode: AllTime) => mode === "best" ? "Each race's best edition, with its three RCIs and the number of finishers with an index." : "Every edition, with its three RCIs and the number of finishers with an index.",
+    all_curves_sub: (k: number, m: Metric) => `Index from 1st to ${CURVE_PLACES}th place, for the ${k} strongest fields of all time by ${label(m)}. A high, flat curve: a deep field; a curve that drops: a few runners ahead of the rest.`,
     season_sub: (n: number, m: Metric) => `${n > LIST_LIMIT ? `The ${LIST_LIMIT} strongest fields by ${label(m)}, out of ${n} races: the table below has them all.` : `${n} race${n > 1 ? "s" : ""} ranked by ${label(m)}.`} On the right, the change from the previous edition.`,
     curves_title: "Index by finishing place",
     curves_sub: (k: number, m: Metric) => `Index from 1st to ${CURVE_PLACES}th place, for the season's ${k > 1 ? `${k} strongest fields` : "strongest field"} by ${label(m)}. A high, flat curve: a deep field; a curve that drops: a few runners ahead of the rest.`,
     curves_chart: (g: Gender) => `Index by finishing place, ${g === "F" ? "women" : "men"}`,
     table_title: "All the figures",
     table_sub: (y: number) => `Every race of the ${y} season, with its three RCIs and the number of finishers with an index.`,
-    col: { race: "Race", prov: "Prov.", n: "Finishers" },
+    col: { race: "Race", prov: "Prov.", n: "Finishers", year: "Year" },
     trend_title: "Is the level rising?",
     trend_sub: (n: number, m: Metric) => `Median ${label(m)} of the races, year by year (at least ${n} races per point).`,
     trend_chart: (m: Metric) => `Median ${label(m)} per year`,
@@ -155,19 +170,35 @@ export function canadaSeasons(races: RaceSummary[], st: CanadaState) {
   return { years, def: years.find(y => count.get(y)! >= MIN_SEASON_RACES) ?? years[0] };
 }
 
+// The season the page is about; for all-time, the newest one (the trend and the movers run up to it).
 export function resolveSeason(races: RaceSummary[], st: CanadaState) {
   const { years, def } = canadaSeasons(races, st);
+  if (st.season === "all") return years[0];
   return st.season != null && years.includes(st.season) ? st.season : def;
 }
 
+// All-time rows: every edition on this scale (or each race's best one), strongest first.
+function allTimeRows(races: RaceSummary[], st: CanadaState, g: Gender): Row[] {
+  const rows = selection(races, st.prov).flatMap(race => {
+    const h = history(race, st, g);
+    const eds = race.editions.flatMap(e => {
+      const b = onScale(e, st.scale, g), v = b?.[st.metric];
+      return v != null ? [{ race, year: e.year, rci10: v, n: b?.n ?? 0, delta: null, prev: null, history: h } as Row] : [];
+    }).sort((a, b) => b.rci10 - a.rci10);
+    return st.allTime === "best" ? eds.slice(0, 1) : eds;
+  });
+  return rows.sort((a, b) => b.rci10 - a.rci10 || b.year - a.year);
+}
+
+// The ranked rows the page shows: one season, or all-time.
 const seasonRows = (races: RaceSummary[], st: CanadaState, season: number, g: Gender) =>
-  rank(selection(races, st.prov), g, season, "all", st.scale, st.metric);
+  st.season === "all" ? allTimeRows(races, st, g) : rank(selection(races, st.prov), g, season, "all", st.scale, st.metric);
 
 // Races whose curves the page draws: the strongest fields of the season, per gender.
 export function curveTargets(races: RaceSummary[], st: CanadaState) {
   const season = resolveSeason(races, st);
   if (season == null) return [];
-  return (["F", "M"] as const).flatMap(g => seasonRows(races, st, season, g).slice(0, CURVE_RACES).map(r => ({ id: r.race.id, year: season })));
+  return (["F", "M"] as const).flatMap(g => seasonRows(races, st, season, g).slice(0, CURVE_RACES).map(r => ({ id: r.race.id, year: r.year })));
 }
 export const curveKey = (id: string, year: number, scale: Scale, g: Gender) => `${id}|${year}|${scale}|${g}`;
 
@@ -186,8 +217,15 @@ export function curvesOf(race: Race, year: number) {
 function best(lang: Lang, sel: RaceSummary[], st: CanadaState, season: number, g: Gender) {
   const s = TEXT[lang];
   const all = sel.flatMap(race => history(race, st, g).map(([year, v]) => ({ race, year, v })));
-  const top = all.filter(x => x.year === season).sort((a, b) => b.v - a.v)[0];
+  const allTime = st.season === "all";
+  const top = all.filter(x => allTime || x.year === season).sort((a, b) => b.v - a.v)[0];
   if (!top) return "";
+  if (allTime) return `<div class="kpi ${g.toLowerCase()}">
+    <p class="kpi-label">${g === "F" ? s.women : s.men}<span class="muted"> · ${label(st.metric)}</span></p>
+    <p class="kpi-value num">${fmtNum(lang, top.v, 1)}</p>
+    <p class="kpi-race"><a href="${racePath(lang, top.race.id)}">${esc(top.race.name)}</a> <span class="muted">${s.record_year(top.year)}</span></p>
+    <p class="kpi-ctx muted">${s.level[level(top.v)]} · <strong>${s.record(st.prov)}</strong></p>
+  </div>`;
   const before = all.filter(x => x.year < season).sort((a, b) => b.v - a.v)[0];
   const isRecord = !before || top.v > before.v;
   return `<div class="kpi ${g.toLowerCase()}">
@@ -200,13 +238,14 @@ function best(lang: Lang, sel: RaceSummary[], st: CanadaState, season: number, g
 }
 
 // Ranked list with the province under each race (a flag would always be the same here).
-function list(lang: Lang, rows: Row[], g: Gender, showProv: boolean) {
+function list(lang: Lang, rows: Row[], g: Gender, showProv: boolean, showYear = false) {
   if (!rows.length) return `<p class="empty muted">${TEXT[lang].empty}</p>`;
+  const meta = (r: Row) => [showYear ? String(r.year) : "", showProv && r.race.region ? provName(lang, r.race.region) : ""].filter(Boolean).join(" · ");
   return `<ol class="ranking ${g.toLowerCase()}">${rows.map((r, i) => `
     <li>
       <span class="pos num">${i + 1}</span>
       <a class="name" href="${racePath(lang, r.race.id)}">
-        <span class="label">${esc(r.race.name)}${showProv && r.race.region ? `<small class="meta">${provName(lang, r.race.region)}</small>` : ""}</span>
+        <span class="label">${esc(r.race.name)}${meta(r) ? `<small class="meta">${meta(r)}</small>` : ""}</span>
       </a>
       ${sparkline(r.history, g)}
       <span class="value num">${fmtNum(lang, r.rci10, 1)}</span>
@@ -219,8 +258,8 @@ function curvesSection(lang: Lang, races: RaceSummary[], st: CanadaState, season
   const card = (g: Gender) => {
     const rows = seasonRows(races, st, season, g).slice(0, CURVE_RACES);
     const series = rows.map((r, k) => ({
-      label: r.race.name, cls: `c${k + 1}`,
-      pts: (curves.get(curveKey(r.race.id, season, st.scale, g)) ?? []).slice(0, CURVE_PLACES).map((v, i) => [i + 1, v] as [number, number]),
+      label: st.season === "all" ? `${r.race.name} ${r.year}` : r.race.name, cls: `c${k + 1}`,
+      pts: (curves.get(curveKey(r.race.id, r.year, st.scale, g)) ?? []).slice(0, CURVE_PLACES).map((v, i) => [i + 1, v] as [number, number]),
     })).filter(x => x.pts.length);
     const chart = series.length ? seriesChart(series, { name: s.curves_chart(g), fmt: v => fmtNum(lang, v), yStep: 50, xTicks: [1, 5, 10, 15, 20], dots: false, narrow: true }) : "";
     return `<div class="card">
@@ -229,7 +268,7 @@ function curvesSection(lang: Lang, races: RaceSummary[], st: CanadaState, season
     </div>`;
   };
   return `<section class="curves-section">
-    <div class="section-head"><div><h2>${s.curves_title}</h2><p class="muted">${s.curves_sub(Math.min(CURVE_RACES, Math.max(...(["F", "M"] as const).map(g => seasonRows(races, st, season, g).length))), st.metric)}</p></div></div>
+    <div class="section-head"><div><h2>${s.curves_title}</h2><p class="muted">${(st.season === "all" ? s.all_curves_sub : s.curves_sub)(Math.min(CURVE_RACES, Math.max(...(["F", "M"] as const).map(g => seasonRows(races, st, season, g).length))), st.metric)}</p></div></div>
     <div class="pair">${card("F")}${card("M")}</div>
   </section>`;
 }
@@ -239,18 +278,19 @@ function tableSection(lang: Lang, races: RaceSummary[], st: CanadaState, season:
   const table = (g: Gender) => {
     const rows = seasonRows(races, st, season, g);
     if (!rows.length) return `<p class="muted">${s.empty}</p>`;
+    const allTime = st.season === "all";
     const cell = (r: Row, m: Metric) => {
-      const e = r.race.editions.find(x => x.year === season);
+      const e = r.race.editions.find(x => x.year === r.year);
       const v = e ? onScale(e, st.scale, g)?.[m] : null;
       return `<td class="num${m === st.metric ? " on" : ""}">${v != null ? fmtNum(lang, v) : "–"}</td>`;
     };
     return `<div class="table-wrap"><table class="figures">
-      <thead><tr><th class="num">#</th><th>${s.col.race}</th><th>${s.col.prov}</th><th class="num">${s.col.n}</th>${METRICS.map(m => `<th class="num${m === st.metric ? " on" : ""}">${label(m)}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td><a href="${racePath(lang, r.race.id)}">${esc(r.race.name)}</a></td><td>${r.race.region ?? ""}</td><td class="num">${r.n}</td>${METRICS.map(m => cell(r, m)).join("")}</tr>`).join("")}</tbody>
+      <thead><tr><th class="num">#</th><th>${s.col.race}</th>${allTime ? `<th class="num">${s.col.year}</th>` : ""}<th>${s.col.prov}</th><th class="num">${s.col.n}</th>${METRICS.map(m => `<th class="num${m === st.metric ? " on" : ""}">${label(m)}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td><a href="${racePath(lang, r.race.id)}">${esc(r.race.name)}</a></td>${allTime ? `<td class="num">${r.year}</td>` : ""}<td>${r.race.region ?? ""}</td><td class="num">${r.n}</td>${METRICS.map(m => cell(r, m)).join("")}</tr>`).join("")}</tbody>
     </table></div>`;
   };
   return `<section class="table-section">
-    <div class="section-head"><div><h2>${s.table_title}</h2><p class="muted">${s.table_sub(season)}</p></div></div>
+    <div class="section-head"><div><h2>${s.table_title}</h2><p class="muted">${st.season === "all" ? s.all_table_sub(st.allTime) : s.table_sub(season)}</p></div></div>
     <div class="card"><h3 class="g-title f">${s.women}</h3>${table("F")}</div>
     <div class="card"><h3 class="g-title m">${s.men}</h3>${table("M")}</div>
   </section>`;
@@ -341,14 +381,16 @@ export function canadaView(lang: Lang, races: RaceSummary[], st: CanadaState = D
   const coverage = provinces(races).map(([p, k]) => `${provName(lang, p)} ${k}`).join(", ");
   return `
   <section>
-    <div class="section-head"><h2>${s.best_title(season, st.metric)}</h2></div>
+    <div class="section-head"><h2>${st.season === "all" ? s.best_title_all(st.metric) : s.best_title(season, st.metric)}</h2></div>
     <div class="kpis">${best(lang, sel, st, season, "F")}${best(lang, sel, st, season, "M")}</div>
   </section>
   <section>
-    <div class="section-head"><div><h2>${s.season_title(st.prov, season)}</h2><p class="muted">${s.season_sub(n, st.metric)}</p></div></div>
+    <div class="section-head"><div>${st.season === "all"
+      ? `<h2>${s.all_title(st.prov, st.allTime)}</h2><p class="muted">${s.all_sub(Math.max(lists.F.length, lists.M.length), st.metric, st.allTime)}</p>`
+      : `<h2>${s.season_title(st.prov, season)}</h2><p class="muted">${s.season_sub(n, st.metric)}</p>`}</div></div>
     <div class="pair">
-      <div class="card"><h3 class="g-title f">${s.women}</h3>${list(lang, lists.F.slice(0, LIST_LIMIT), "F", showProv)}</div>
-      <div class="card"><h3 class="g-title m">${s.men}</h3>${list(lang, lists.M.slice(0, LIST_LIMIT), "M", showProv)}</div>
+      <div class="card"><h3 class="g-title f">${s.women}</h3>${list(lang, lists.F.slice(0, LIST_LIMIT), "F", showProv, st.season === "all")}</div>
+      <div class="card"><h3 class="g-title m">${s.men}</h3>${list(lang, lists.M.slice(0, LIST_LIMIT), "M", showProv, st.season === "all")}</div>
     </div>
   </section>
   ${curvesSection(lang, races, st, season, curves)}
