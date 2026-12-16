@@ -1,0 +1,11 @@
+name: "Grit & Grind – Camp Fortune"
+country: CA
+region: QC
+races:
+  grit-and-grind-20k:
+    name: "Grit & Grind 20K"
+    distance_km: 20
+    elevation_gain: 660
+    editions:
+      2026:
+        utmb: 57242.grit-grind-campfortunegrit-grind20k-thefullsend.2026
