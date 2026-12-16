@@ -9,3 +9,31 @@ races:
     editions:
       2026:
         itra: https://itra.run/Races/RaceResults/Trail.des.Collines.16km...Coupe.Québec.Salomon/2026/114802
+  trail-des-collines-32k:
+    name: Trail des Collines 32 km
+    distance_km: 32
+    elevation_gain: 1701
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Trail.des.Collines.32km...REMAX.Équipe.Casselman/2026/114805
+  trail-des-collines-50k:
+    name: Trail des Collines 50 km
+    distance_km: 52
+    elevation_gain: 1548
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Trail.des.Collines.50km...Trappeurs.euses/2026/114804
+  trail-des-collines-80k:
+    name: Trail des Collines 80 km
+    distance_km: 80
+    elevation_gain: 2057
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Trail.des.Collines.80km...Pionniers.ères/2026/114803
+  trail-des-collines-22k:
+    name: Trail des Collines 22 km
+    distance_km: 22
+    elevation_gain: 1152
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Trail.des.Collines.22km...NAAK/2026/114806

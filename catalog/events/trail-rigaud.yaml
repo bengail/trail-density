@@ -1,0 +1,11 @@
+name: Le Trail du Collège Bourget de Rigaud
+country: CA
+region: QC
+races:
+  rigaud-21k:
+    name: Trail du Collège Bourget de Rigaud 21K
+    distance_km: 21
+    elevation_gain: 491
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Le.Trail.du.Collège.Bourget.de.Rigaud.21.km/2026/115530

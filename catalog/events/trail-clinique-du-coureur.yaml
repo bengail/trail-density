@@ -52,3 +52,11 @@ races:
         utmb: 21623.traillacliniqueducoureur20kmtraillcdc.2024
       2023:
         utmb: 21623.traillacliniqueducoureur20kmtraillcdc.2023
+  tdlc-40k:
+    name: Trail de la Clinique du Coureur 40K
+    distance_km: 40
+    elevation_gain: 1773
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Trail.La.Clinique.Du.Coureur.40.KM.Trail.La.Clinique.Du.Coureur/2026/121739
+        utmb: 64014.traillacliniqueducoureur40kmtraillcdc.2026

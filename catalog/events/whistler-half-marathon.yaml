@@ -10,3 +10,12 @@ races:
         itra: https://itra.run/Races/RaceResults/Beem.Credit.Union.Whistler.Half.Marathon.21K/2026/111225
       2025:
         itra: https://itra.run/Races/RaceResults/BlueShore.Financial.Whistler.Half.Marathon.21K/2025/109771
+  whistler-half-32k:
+    name: Whistler Half Marathon 32K
+    distance_km: 31
+    elevation_gain: 577
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Beem.Credit.Union.Whistler.Half.Marathon.32K/2026/111226
+      2025:
+        itra: https://itra.run/Races/RaceResults/BlueShore.Financial.Whistler.Half.Marathon.32K/2025/109772

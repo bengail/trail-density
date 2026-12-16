@@ -86,3 +86,13 @@ races:
       2024:
         utmb: 48510.ultratrailchic-chocs88km.2024
         itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.La.traversée.du.Parc/2024/89764
+  chic-chocs-39k:
+    name: Chic-Chocs 39K de la Réserve
+    distance_km: 39
+    elevation_gain: 2468
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.39.km.de.la.Réserve/2026/110776
+      2025:
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Chic.chocs.39.km.de.la.Réserve/2025/105644
+        utmb: 55792.ultratrailchic-chocs39kmreservematnae.2025

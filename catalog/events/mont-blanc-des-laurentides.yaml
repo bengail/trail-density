@@ -1,0 +1,12 @@
+name: Le Trail du Mont Blanc des Laurentides
+country: CA
+region: QC
+races:
+  mont-blanc-laurentides-21k:
+    name: Trail du Mont Blanc des Laurentides 21K
+    distance_km: 20.4
+    elevation_gain: 895
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Le.Trail.du.Mont.Blanc.des.Laurentides.21km/2026/115856
+        utmb: 60232.letraildumontblancdeslaurentides21km.2026

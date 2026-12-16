@@ -1,0 +1,31 @@
+name: Ultra Trail Gaspesia 100
+country: CA
+region: QC
+races:
+  gaspesia-tp100:
+    name: Gaspesia TP100 (étapes)
+    distance_km: 100
+    elevation_gain: 2804
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Gaspesia.100.TP100...Stage/2026/108148
+      2025:
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Gaspesia.100.TP100...Stage/2025/98414
+  gaspesia-tp75:
+    name: Gaspesia TP75 (étapes)
+    distance_km: 73
+    elevation_gain: 2173
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Gaspesia.100.TP75/2026/108152
+      2025:
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Gaspesia.100.TP75/2025/103020
+  gaspesia-55k:
+    name: Gaspesia 55K
+    distance_km: 54
+    elevation_gain: 1493
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Gaspesia.100.55.km/2026/108142
+      2025:
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Gaspesia.100.55.km/2025/98407

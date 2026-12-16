@@ -1,0 +1,11 @@
+name: Le Trail du Parc national d'Oka
+country: CA
+region: QC
+races:
+  oka-21k:
+    name: Trail du Parc national d'Oka 21K
+    distance_km: 20.7
+    elevation_gain: 616
+    editions:
+      2026:
+        utmb: 60174.letrailduparcnationald-oka21km.2026

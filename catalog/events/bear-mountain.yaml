@@ -1,0 +1,15 @@
+name: Bear Mountain
+country: CA
+region: BC
+races:
+  bear-mountain-30k:
+    name: Bear Mountain 30K
+    distance_km: 30
+    elevation_gain: 1600
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Bear.Mountain.Bear.Mountain.30k/2026/121952
+        utmb: 55982.bearmountainbearmountain-30k.2026
+      2025:
+        itra: https://itra.run/Races/RaceResults/Bear.Mountain.Bear.Mountain.30k/2025/109690
+        utmb: 55982.bearmountainbearmountain-30k.2025

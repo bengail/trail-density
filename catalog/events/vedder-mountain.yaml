@@ -1,0 +1,11 @@
+name: Vedder Mountain Challenge
+country: CA
+region: BC
+races:
+  vedder-mountain-17k:
+    name: Vedder Mountain Challenge 17K
+    distance_km: 17
+    elevation_gain: 650
+    editions:
+      2026:
+        utmb: 64164.veddermountainchallengeveddermountainchallenge-15k.2026

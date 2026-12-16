@@ -1,0 +1,12 @@
+name: Le Trail du Mont Sutton
+country: CA
+region: QC
+races:
+  crinque-20k:
+    name: Le Crinqué 20K
+    distance_km: 20.3
+    elevation_gain: 1249
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Le.Trail.du.Mont.Sutton.Le.Crinqué/2026/114541
+        utmb: 60074.letraildumontsuttonlecrinque.2026
