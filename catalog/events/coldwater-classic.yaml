@@ -1,0 +1,11 @@
+name: Coldwater Classic
+country: CA
+region: BC
+races:
+  coldwater-classic-26k:
+    name: Coldwater Classic 26K
+    distance_km: 26
+    elevation_gain: 1000
+    editions:
+      2026:
+        utmb: 55984.coldwaterclassiccoldwaterclassic-26k.2026

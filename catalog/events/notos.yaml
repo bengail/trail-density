@@ -1,0 +1,30 @@
+name: Notos Ultra Trail
+country: CA
+region: QC
+races:
+  notos-20k:
+    name: Notos 20K
+    distance_km: 20
+    elevation_gain: 480
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Notos.Ultra.Trail.20km/2026/121130
+      2025:
+        itra: https://itra.run/Races/RaceResults/Notos.Ultra.Trail.20km/2025/104045
+      2024:
+        itra: https://itra.run/Races/RaceResults/Notos.Ultra.Trail.20km/2024/89346
+      2023:
+        itra: https://itra.run/Races/RaceResults/Notos.Ultra.Trail.Notos.Ultra.Trail.20km/2023/85941
+  notos-30k:
+    name: Notos 30K
+    distance_km: 30
+    elevation_gain: 940
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Notos.Ultra.Trail.30km/2026/121131
+      2025:
+        itra: https://itra.run/Races/RaceResults/Notos.Ultra.Trail.30km/2025/104044
+      2024:
+        itra: https://itra.run/Races/RaceResults/Notos.Ultra.Trail.30km/2024/89345
+      2023:
+        itra: https://itra.run/Races/RaceResults/Notos.Ultra.Trail.30km/2023/85940

@@ -1,0 +1,13 @@
+name: La Chute du Diable
+country: CA
+region: QC
+races:
+  chute-du-diable-35k:
+    name: La Chute du Diable 35K
+    distance_km: 34
+    elevation_gain: 1022
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/La.Chute.du.Diable.La.Chute.Du.Diable...35.km...Aux.Portes.de.l.Enfer....ProPieux.Fondations/2026/112591
+      2025:
+        itra: https://itra.run/Races/RaceResults/La.Chute.du.Diable.La.Chute.Du.Diable...35.km...Aux.Portes.de.l.Enfer....ProPieux.Fondations/2025/99873

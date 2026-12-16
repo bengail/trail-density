@@ -25,3 +25,12 @@ races:
         itra: https://itra.run/Races/RaceResults/Buckin..Hell.50K/2016/11759
       2015:
         itra: https://itra.run/Races/RaceResults/Buckin..Hell.50K/2015/11171
+  buckin-hell-35k:
+    name: Buckin' Hell 35K
+    distance_km: 34
+    elevation_gain: 1866
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Buckin..Hell.35K/2026/111219
+      2025:
+        itra: https://itra.run/Races/RaceResults/Buckin..Hell.35K/2025/102179

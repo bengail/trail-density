@@ -1,0 +1,11 @@
+name: The Whole Enchilada
+country: CA
+region: ON
+races:
+  whole-enchilada-50k:
+    name: The Whole Enchilada 50K
+    distance_km: 50
+    elevation_gain: 1074
+    editions:
+      2026:
+        utmb: 63256.thewholeenchiladathewholeenchilada50km.2026

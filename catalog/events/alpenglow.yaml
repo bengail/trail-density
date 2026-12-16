@@ -1,0 +1,31 @@
+name: The Alpenglow 100
+country: CA
+region: BC
+races:
+  alpenglow-100k:
+    name: Alpenglow 100K
+    distance_km: 100
+    elevation_gain: 4991
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/The.Alpenglow.100.100K/2026/111222
+      2025:
+        itra: https://itra.run/Races/RaceResults/The.Alpenglow.100.100.km/2025/101936
+  alpenglow-65k:
+    name: Alpenglow 65K
+    distance_km: 64
+    elevation_gain: 3318
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/The.Alpenglow.100.65K/2026/111221
+      2025:
+        itra: https://itra.run/Races/RaceResults/The.Alpenglow.100.60.km/2025/101935
+  alpenglow-38k:
+    name: Alpenglow 38K
+    distance_km: 38
+    elevation_gain: 1752
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/The.Alpenglow.100.38K/2026/111220
+      2025:
+        itra: https://itra.run/Races/RaceResults/The.Alpenglow.100.35.km/2025/101934

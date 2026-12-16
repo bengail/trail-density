@@ -6,22 +6,23 @@ import { ITRA_DELAY_MS } from "./session.mjs";
 const SEARCH_URL = "https://itra.run/Races/FindRaceResults";
 
 // → [{ name, country, distances: [{ km, elevation, url }] }] for events with published results.
-export async function searchItra(context, terms, { from = "01-01-2023", to = todayDDMMYYYY() } = {}) {
+export async function searchItra(context, terms, { from = "01-01-2023", to = todayDDMMYYYY(), country = null } = {}) {
   const page = await context.newPage();
   try {
     await page.goto(SEARCH_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
     await page.waitForSelector('input[name="__RequestVerificationToken"]', { state: "attached", timeout: 60000 });
     // Submit the search form from inside the page so cookies + CSRF token are the browser's own.
-    const html = await page.evaluate(async ({ url, terms, from, to }) => {
+    const html = await page.evaluate(async ({ url, terms, from, to, country }) => {
       const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
       const p = new URLSearchParams({
         __RequestVerificationToken: token, "Input.DateStart": from, "Input.DateEnd": to,
         "Input.Longitude": "0", "Input.Latitude": "0", ZoomLevel: "2", "Input.SearchTerms": terms,
         "Input.NationalLeagues": "false", "Input.NationalLeague": "false",
       });
+      if (country) p.set("Input.Country", country);
       const r = await fetch(url, { method: "POST", body: p, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
       return r.text();
-    }, { url: SEARCH_URL, terms, from, to });
+    }, { url: SEARCH_URL, terms, from, to, country });
     return parseRaceCards(html);
   } finally {
     await page.close();

@@ -1,0 +1,11 @@
+name: The Coaster Marathon
+country: CA
+region: BC
+races:
+  coaster-marathon-42k:
+    name: The Coaster Marathon
+    distance_km: 41.9
+    elevation_gain: 1200
+    editions:
+      2026:
+        utmb: 62120.thecoastermarathonthecoastermarathon.2026
