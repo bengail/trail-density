@@ -86,7 +86,7 @@ const TEXT = {
     coverage: (list: string) => `Le carnet ne contient pas toutes les courses du Canada : seulement celles qui ont au moins trois éditions et dont le top 10 atteint un RCI10 de 600 (700 pour les courses de moins de 15 km), avec quelques exceptions. Courses par province : ${list}.`,
     notes: [
       "RCI N = moyenne des N premiers index moins leur écart-type. Le RCI5 regarde la pointe du plateau, le RCI20 sa profondeur : une course peut avoir un très bon RCI5 et un RCI20 modeste.",
-      "Boréalys Mont-Tremblant et le 30 km Golden Trail Series du QMT en sont à leur première édition : on ne peut pas encore dire s'ils resteront aussi relevés.",
+      "Boréalys Mont-Tremblant, le 30 km Golden Trail Series du QMT et le Grit & Grind 20K de Camp Fortune en sont à leur première édition : on ne peut pas encore dire s'ils resteront aussi relevés.",
       "L'index des femmes est ramené à l'échelle des hommes (formules Enduraw). Au Canada, le RCI des femmes dépasse souvent celui des hommes : la conversion y est pour quelque chose, alors l'écart entre les deux se lit avec prudence.",
       "Les index ITRA et UTMB n'ont pas la même échelle : la page n'en utilise qu'un à la fois, celui choisi en haut de la page. Certaines éditions n'existent que sur l'un des deux.",
     ],
@@ -130,7 +130,7 @@ const TEXT = {
     coverage: (list: string) => `The notebook does not hold every Canadian race: only those with at least three editions whose top 10 reaches an RCI10 of 600 (700 for races under 15 km), with a few exceptions. Races per province: ${list}.`,
     notes: [
       "RCI N = mean of the top N indexes minus their standard deviation. RCI5 looks at the front of the field, RCI20 at its depth: a race can have a very high RCI5 and a modest RCI20.",
-      "Boréalys Mont-Tremblant and QMT's 30 km Golden Trail Series race are first editions: too early to tell whether they will stay this strong.",
+      "Boréalys Mont-Tremblant, QMT's 30 km Golden Trail Series race and the Grit & Grind 20K at Camp Fortune are first editions: too early to tell whether they will stay this strong.",
       "Women's index is mapped onto the men's scale (Enduraw formulas). In Canada, the women's RCI is often higher than the men's: the mapping plays a part, so read the gap between the two with care.",
       "ITRA and UTMB indexes are not on the same scale, so the page uses one at a time, the one picked at the top of the page. Some editions exist on only one of them.",
     ],
