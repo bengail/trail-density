@@ -59,6 +59,7 @@ const entries = loadAthletes();
   import { athleteView, attachAthleteSearch, esc } from "../lib/athletes";
   import { t, athletePath, duelPath, type Lang } from "../lib/i18n";
   import { setUrl } from "../lib/url";
+  import { athleteFile } from "../lib/shard";
   import type { Athlete, AthleteEntry } from "../lib/types";
 
   const root = document.querySelector<HTMLElement>(".athlete")!;
@@ -71,11 +72,11 @@ const entries = loadAthletes();
   async function show(id: string, push = false) {
     view.classList.add("loading");
     root.querySelector<HTMLElement>("[data-ranking]")!.hidden = true;
-    const res = await fetch(`/data/athletes/${encodeURIComponent(id)}.json`);
-    if (!res.ok) {
+    const res = await fetch(`/data/${athleteFile(id)}`);
+    const a: Athlete | undefined = res.ok ? (await res.json())[id] : undefined;
+    if (!a) {
       view.innerHTML = `<p class="card muted">${esc(s.athlete_missing)}</p>`;
     } else {
-      const a: Athlete = await res.json();
       // The head-to-head starts from this runner, as A: from the button under the name and from the top link.
       view.innerHTML = athleteView(lang, a, `<p class="duel-with"><a class="more" href="${duelPath(lang, a.id)}">${esc(s.duel_with)} →</a></p>`);
       root.querySelector("[data-duel]")!.setAttribute("href", duelPath(lang, a.id));

@@ -1,0 +1,73 @@
+name: "L'Ultra Marin"
+country: FR
+races:
+  ultra-marin-100k:
+    name: "Ultra Marin Raid 100 km"
+    distance_km: 100.2
+    elevation_gain: 800
+    editions:
+      2025:
+        utmb: 99.l-ultramarinraidgolfedumorbihanraid100km.2025
+      2024:
+        utmb: 99.l-ultramarinraidgolfedumorbihanraid100km.2024
+      2023:
+        utmb: 99.l-ultramarinraidgolfedumorbihanraid100km.2023
+      2022:
+        utmb: 99.l-ultramarinraidgolfedumorbihanraid100km.2022
+      2021:
+        utmb: 99.l-ultramarinraidgolfedumorbihanraid100km.2021
+  ultra-marin-arvor-56k:
+    name: "Ultra Marin Arvor 56 km"
+    distance_km: 59.5
+    elevation_gain: 600
+    editions:
+      2026:
+        utmb: 1553.l-ultramarin-r-arvor56km.2026
+      2025:
+        utmb: 1553.l-ultramarinraidgolfedumorbihanarvor56km.2025
+      2024:
+        utmb: 1553.l-ultramarinraidgolfedumorbihanarvor56km.2024
+      2023:
+        utmb: 1553.l-ultramarinraidgolfedumorbihantrail56km.2023
+      2022:
+        utmb: 1553.l-ultramarinraidgolfedumorbihantrail56km.2022
+        distance_km: 56.9
+      2021:
+        utmb: 1553.l-ultramarinraidgolfedumorbihantrail56km.2021
+        distance_km: 57.4
+        elevation_gain: 350
+  ultra-marin-ronde-des-douaniers:
+    name: "Ronde des Douaniers"
+    distance_km: 33
+    elevation_gain: 510
+    editions:
+      2026:
+        utmb: 2926.l-ultramarin-r-rondedesdouaniers34km.2026
+      2025:
+        utmb: 2926.l-ultramarinraidgolfedumorbihanrondedesdouaniers34km.2025
+      2024:
+        utmb: 2926.l-ultramarinraidgolfedumorbihanrondedesdouaniers34km.2024
+      2023:
+        utmb: 2926.l-ultramarinraidgolfedumorbihanrondedesdouaniers34km.2023
+      2022:
+        utmb: 2926.l-ultramarinraidgolfedumorbihanrondedesdouaniers34km.2022
+      2021:
+        utmb: 2926.l-ultramarinraidgolfedumorbihanrondedesdouaniers34km.2021
+  ultra-marin-grand-raid:
+    name: "Ultra Marin Grand Raid"
+    distance_km: 171.8
+    elevation_gain: 1436
+    editions:
+      2026:
+        utmb: 98.l-ultramarin-r-grandraid175km.2026
+      2025:
+        utmb: 98.l-ultramarinraidgolfedumorbihangrandraid175km.2025
+      2024:
+        utmb: 98.l-ultramarinraidgolfedumorbihangrandraid175km.2024
+      2023:
+        utmb: 98.l-ultramarinraidgolfedumorbihangrandraid175km.2023
+      2022:
+        utmb: 98.l-ultramarinraidgolfedumorbihangrandraid175km.2022
+        distance_km: 178.7
+      2021:
+        utmb: 98.l-ultramarinraidgolfedumorbihangrandraid175km.2021

@@ -57,3 +57,65 @@ races:
         utmb: 432.marathondumont-blanc42kmdumont-blanc.2007
       2006:
         utmb: 432.marathondumont-blanc42kmdumont-blanc.2006
+  mont-blanc-23k:
+    name: "23 km du Mont-Blanc"
+    distance_km: 23
+    elevation_gain: 1680
+    editions:
+      2026:
+        utmb: 1513.marathondumont-blanc23kmdumont-blanc.2026
+      2025:
+        utmb: 1513.marathondumont-blanc23kmdumont-blanc.2025
+      2024:
+        utmb: 1513.marathondumont-blanc23kmdumont-blanc.2024
+      2023:
+        utmb: 1513.marathondumont-blanc23kmdumont-blanc.2023
+      2022:
+        utmb: 1513.marathondumont-blanc23kmdumont-blanc.2022
+        distance_km: 24.4
+      2021:
+        utmb: 1513.marathondumont-blanc23kmdumont-blanc.2021
+        distance_km: 24.4
+  mont-blanc-90k:
+    name: "90 km du Mont-Blanc"
+    distance_km: 88.8
+    elevation_gain: 6256
+    editions:
+      2026:
+        utmb: 1646.marathondumont-blanc90kmdumont-blanc.2026
+      2025:
+        utmb: 1646.marathondumont-blanc90kmdumont-blanc.2025
+        elevation_gain: 7000
+      2024:
+        utmb: 1646.marathondumont-blanc90kmdumont-blanc.2024
+        elevation_gain: 7000
+      2023:
+        utmb: 1646.marathondumont-blanc90kmdumont-blanc.2023
+        elevation_gain: 7000
+      2021:
+        utmb: 1646.marathondumont-blanc90kmdumont-blanc.2021
+  mont-blanc-young-race:
+    name: "Young Race Marathon U20"
+    distance_km: 13
+    elevation_gain: 1200
+    editions:
+      2026:
+        utmb: 7545.marathondumont-blancyoungracemarathonu20.2026
+      2025:
+        utmb: 7545.marathondumont-blancyoungracemarathonu20.2025
+        distance_km: 14
+      2024:
+        utmb: 7545.marathondumont-blancyoungracemarathon.2024
+        distance_km: 16.4
+        elevation_gain: 990
+      2023:
+        utmb: 7545.marathondumont-blancyoungracemarathon.2023
+        distance_km: 16.4
+        elevation_gain: 990
+      2022:
+        utmb: 7545.marathondumont-blancyoungracemarathon.2022
+        distance_km: 16
+        elevation_gain: 810
+      2021:
+        utmb: 7545.marathondumont-blancyoungracemarathon.2021
+        distance_km: 12.4

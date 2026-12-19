@@ -110,12 +110,17 @@ export async function getUtmbToken(context) {
   return (await readUtmbTokenCookie(context)) ?? ((await loginUtmb(context)) ? readUtmbTokenCookie(context) : null);
 }
 
+// The token's own end of life (ms), which can come before the cookie's. Unreadable tokens are taken as valid.
+export function tokenExpiry(jwt) {
+  try { return JSON.parse(Buffer.from(jwt.split(".")[1], "base64url")).exp * 1000 || Infinity; } catch { return Infinity; }
+}
+
 async function readUtmbTokenCookie(context) {
   const cookies = await context.cookies(["https://utmb.world", "https://api.utmb.world"]);
   const c = cookies.find(c => c.name === "access_token");
   if (!c) return null;
   if (c.expires > 0 && c.expires * 1000 < Date.now()) return null;
-  return c.value;
+  return tokenExpiry(c.value) > Date.now() ? c.value : null;
 }
 
 // ── Automatic login (credentials from .env, see .env.example) ────────────────

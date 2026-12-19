@@ -1,0 +1,73 @@
+name: "SaintéLyon"
+country: FR
+races:
+  saintelyon:
+    name: "SaintéLyon"
+    distance_km: 80
+    elevation_gain: 2500
+    editions:
+      2026:
+        utmb: 113.laasicssaintelyonsaintelyon.2026
+      2025:
+        utmb: 113.laasicssaintelyonsaintelyon.2025
+        elevation_gain: 2105
+      2024:
+        utmb: 113.laasicssaintelyonsaintelyon.2024
+      2023:
+        utmb: 113.laasicssaintelyonlasaintelyon.2023
+        elevation_gain: 2201
+      2022:
+        utmb: 113.laasicssaintelyonlasaintelyon.2022
+        elevation_gain: 2200
+      2021:
+        utmb: 113.laasicssaintelyonlasaintelyon.2021
+        elevation_gain: 2195
+  saintexpress:
+    name: "SaintExpress"
+    distance_km: 46
+    elevation_gain: 1200
+    editions:
+      2026:
+        utmb: 2521.laasicssaintelyonsaintexpress.2026
+      2025:
+        utmb: 2521.laasicssaintelyonsaintexpress.2025
+        elevation_gain: 948
+      2024:
+        utmb: 2521.laasicssaintelyonsaintexpress.2024
+        elevation_gain: 906
+      2023:
+        utmb: 2521.laasicssaintelyonlasaintexpress.2023
+        distance_km: 44
+        elevation_gain: 974
+      2022:
+        utmb: 2521.laasicssaintelyonlasaintexpress.2022
+        distance_km: 44
+      2021:
+        utmb: 2521.laasicssaintelyonlasaintexpress.2021
+        elevation_gain: 1000
+  saintesprint:
+    name: "SaintéSprint"
+    distance_km: 25
+    elevation_gain: 465
+    editions:
+      2026:
+        utmb: 2522.laasicssaintelyonsaintesprint.2026
+      2025:
+        utmb: 2522.laasicssaintelyonsaintesprint.2025
+        elevation_gain: 347
+      2024:
+        utmb: 2522.laasicssaintelyonsaintesprint.2024
+        distance_km: 24
+        elevation_gain: 347
+      2023:
+        utmb: 2522.laasicssaintelyonlasaintesprint.2023
+        distance_km: 24
+        elevation_gain: 412
+      2022:
+        utmb: 2522.laasicssaintelyonlasaintesprint.2022
+        distance_km: 24
+        elevation_gain: 520
+      2021:
+        utmb: 2522.laasicssaintelyonlasaintesprint.2021
+        distance_km: 23.3
+        elevation_gain: 410

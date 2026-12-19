@@ -8,7 +8,7 @@
 //   site/public/data/placement.json      every finisher's score at each race's latest complete edition, for "Et moi ?"
 //   site/public/data/athletes.json       every runner with a top 10 in the catalog (search, duels)
 //   site/public/data/performances/<year>.json  every strong result of a season, for the runner rankings
-//   site/public/data/athletes/<id>.json  one runner's catalog results and most frequent rivals
+//   site/public/data/athletes/<n>.json  runners' catalog results and most frequent rivals, { id: record } (lib/shard.mjs)
 //
 // Each edition has a primary source (ITRA, else UTMB, else legacy) whose blocks are also copied to edition.M / .F;
 // every available source is under edition.sources. Charts and depth counts use the normalized index
@@ -18,6 +18,7 @@ import path from "node:path";
 import { connect } from "./lib/db.mjs";
 import { normalize } from "./lib/stats.mjs";
 import { loadCatalog } from "./lib/catalog.mjs";
+import { shardOf } from "./lib/shard.mjs";
 import { buildAthletes, rivalsOf, loadAthleteAliases } from "./lib/athletes.mjs";
 
 const OUT = path.resolve("site/public/data");
@@ -145,13 +146,13 @@ try {
   await sql.end();
 }
 
-// athletes.json: [id, name, gender, nat, starts, top 10s, wins] per runner; athletes/<id>.json: the full record.
+// athletes.json: [id, name, gender, nat, starts, top 10s, wins] per runner; athletes/<n>.json: the full records.
 async function writeAthletes(athletes, races) {
   await fs.mkdir(path.join(OUT, "athletes"), { recursive: true });
   const rivals = rivalsOf(athletes);
   const byId = new Map(athletes.map(a => [a.id, a]));
   let bytes = 0;
-  const list = [];
+  const list = [], shards = new Map();
   for (const a of athletes) {
     const results = a.results.map(({ edition, ...r }) => {
       const race = races.get(r.race), ed = race?.editions.find(e => e.year === r.year);
@@ -161,12 +162,14 @@ async function writeAthletes(athletes, races) {
     const top10 = results.filter(r => r.rank != null && r.rank <= 10).length;
     const wins = results.filter(r => r.rank === 1).length;
     list.push([a.id, a.name, a.gender, a.nat, results.length, top10, wins]);
-    bytes += await write(`athletes/${a.id}.json`, {
+    const n = shardOf(a.id);
+    (shards.get(n) ?? shards.set(n, {}).get(n))[a.id] = {
       id: a.id, name: a.name, gender: a.gender, nat: a.nat, ...(a.homonyms ? { homonyms: true } : {}),
       results,
       rivals: (rivals.get(a.id) ?? []).map(r => ({ ...r, name: byId.get(r.id).name, nat: byId.get(r.id).nat })),
-    });
+    };
   }
+  for (const [n, records] of shards) bytes += await write(`athletes/${n}.json`, records);
   list.sort((a, b) => b[5] - a[5] || b[4] - a[4] || a[1].localeCompare(b[1]));
   return bytes + await write("athletes.json", list);
 }

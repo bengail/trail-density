@@ -1,0 +1,24 @@
+name: "La Veni Vici"
+country: FR
+races:
+  veni-vici-87k:
+    name: "La Veni Vici 87 km"
+    distance_km: 87.86
+    elevation_gain: 2250
+    editions:
+      2026:
+        utmb: 34188.lavenivici87km.2026
+      2025:
+        utmb: 34188.lavenivici82km.2025
+        distance_km: 82.74
+      2024:
+        utmb: 34188.lavenivicilavenivici-82km.2024
+        distance_km: 81.7
+      2023:
+        utmb: 34188.lavenivicilavenivici-72km.2023
+        distance_km: 72
+        elevation_gain: 1850
+      2022:
+        utmb: 34188.lavenivicilavenivici-70km.2022
+        distance_km: 70.25
+        elevation_gain: 1800

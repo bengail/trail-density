@@ -1,0 +1,26 @@
+name: "Trail D2B"
+country: FR
+races:
+  marathon-des-plages:
+    name: "Marathon des Plages"
+    distance_km: 39.5
+    elevation_gain: 350
+    editions:
+      2026:
+        utmb: 14635.traild2bmarathondesplages.2026
+      2025:
+        utmb: 14635.traild2bmarathondesplages.2025
+      2024:
+        utmb: 14635.traild2bmarathondesplages.2024
+        distance_km: 37.5
+      2023:
+        utmb: 14635.traild2bmarathondesplages.2023
+        distance_km: 41.5
+      2022:
+        utmb: 14635.traild2bmarathondesplages.2022
+        distance_km: 38
+        elevation_gain: 700
+      2021:
+        utmb: 14635.traild2bmarathondesplages.2021
+        distance_km: 41.5
+        elevation_gain: 690

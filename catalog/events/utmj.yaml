@@ -1,0 +1,23 @@
+name: "Ultra-Trail des Montagnes du Jura"
+country: FR
+races:
+  utmj-la-cmm:
+    name: "La CMM"
+    distance_km: 42.6
+    elevation_gain: 1310
+    editions:
+      2026:
+        utmb: 23409.ultratraildesmontagnesdujuralacmm.2026
+      2025:
+        utmb: 23409.ultratraildesmontagnesdujuralacmm.2025
+        elevation_gain: 1149
+      2024:
+        utmb: 23409.ultratraildesmontagnesdujuralacmm.2024
+        elevation_gain: 1149
+      2023:
+        utmb: 23409.ultratraildesmontagnesdujuralacmm.2023
+        elevation_gain: 1130
+      2022:
+        utmb: 23409.ultratraildesmontagnesdujuralacmm.2022
+      2021:
+        utmb: 23409.ultratraildesmontagnesdujuralacmm.2021

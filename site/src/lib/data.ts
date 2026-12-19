@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Athlete, AthleteEntry, Gender, Index, Performances, PlacementRace, Podiums, Race, RaceSummary, Scale } from "./types";
 import { onScale } from "./rankings";
+import { athleteFile } from "./shard";
 
 const DATA_DIR = path.resolve("public/data");
 
@@ -50,14 +51,18 @@ export function catalogRank(race: RaceSummary, g: "M" | "F", scale: Scale) {
   return rankAmong(race, g, scale, () => true);
 }
 
-// athletes.json and athletes/<id>.json (runner pages, head-to-heads).
+// athletes.json and the grouped records of athletes/<n>.json (runner pages, head-to-heads).
 let athletes: AthleteEntry[] | null = null;
 export function loadAthletes(): AthleteEntry[] {
   return (athletes ??= JSON.parse(fs.readFileSync(path.join(DATA_DIR, "athletes.json"), "utf8")));
 }
 
+const shards = new Map<string, Record<string, Athlete>>();
 export function loadAthlete(id: string): Athlete {
-  return JSON.parse(fs.readFileSync(path.join(DATA_DIR, "athletes", `${id}.json`), "utf8"));
+  const file = athleteFile(id);
+  let records = shards.get(file);
+  if (!records) shards.set(file, (records = JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), "utf8")) as Record<string, Athlete>));
+  return records[id];
 }
 
 // Suggested head-to-heads: winners (several victories each) who met often, the closest and longest records first.

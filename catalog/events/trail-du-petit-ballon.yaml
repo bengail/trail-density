@@ -1,0 +1,37 @@
+name: "Trail du Petit Ballon"
+country: FR
+races:
+  petit-ballon-53k:
+    name: "Trail du Petit Ballon 53 km"
+    distance_km: 53
+    elevation_gain: 2100
+    editions:
+      2026:
+        utmb: 723.traildupetitballontraildupetitballon53km.2026
+      2025:
+        utmb: 723.traildupetitballontraildupetitballon53km.2025
+      2024:
+        utmb: 723.traildupetitballontraildupetitballon53km.2024
+      2023:
+        utmb: 723.traildupetitballontraildupetitballon53km.2023
+      2022:
+        utmb: 723.traildupetitballon54km.2022
+        distance_km: 55.9
+      2021:
+        utmb: 723.traildupetitballon54km.2021
+        distance_km: 55.9
+  petit-ballon-grands-crus:
+    name: "Circuit des Grands Crus"
+    distance_km: 22.6
+    elevation_gain: 750
+    editions:
+      2026:
+        utmb: 36280.traildupetitballoncircuitdesgrandscrus24km.2026
+      2025:
+        utmb: 36280.traildupetitballoncircuitdesgrandscrus24km.2025
+      2024:
+        utmb: 36280.traildupetitballoncircuitdesgrandscrus24km.2024
+        distance_km: 24.47
+      2023:
+        utmb: 36280.traildupetitballoncircuitdesgrandscrus24km.2023
+        distance_km: 24.47

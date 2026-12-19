@@ -1,0 +1,23 @@
+name: "Trail de la Côte d'Émeraude"
+country: FR
+races:
+  cote-emeraude-32k:
+    name: "Trail court de la Côte d'Émeraude"
+    distance_km: 32
+    elevation_gain: 493
+    editions:
+      2026:
+        utmb: 51918.traildelacoted-emeraudetrailcourtdelacoted-emeraude32k.2026
+      2025:
+        utmb: 51918.traildelacoted-emeraudetrailcourtdelacoted-emeraude32k.2025
+  cote-emeraude-54k:
+    name: "Trail long de la Côte d'Émeraude"
+    distance_km: 54
+    elevation_gain: 1200
+    editions:
+      2026:
+        utmb: 46046.traildelacoted-emeraudetraillongdelacoted-emeraude54k.2026
+      2025:
+        utmb: 46046.traildelacoted-emeraudetraillongdelacoted-emeraude54k.2025
+      2024:
+        utmb: 46046.traildelacoted-emeraudetraildelacoted-emeraude.2024

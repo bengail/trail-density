@@ -1,0 +1,24 @@
+name: "La Romagnatoise"
+country: FR
+races:
+  romagnatoise-conquete-gaule:
+    name: "À la conquête de la Gaule"
+    distance_km: 45
+    elevation_gain: 1590
+    editions:
+      2026:
+        utmb: 56154.laromagnatoisealaconquetedelagaule.2026
+  romagnatoise-assaut-gergovie:
+    name: "L'assaut de Gergovie"
+    distance_km: 26.6
+    elevation_gain: 960
+    editions:
+      2026:
+        utmb: 35082.laromagnatoisel-assautdegergovie.2026
+      2025:
+        utmb: 35082.laromagnatoisel-assautdegergovie.2025
+      2024:
+        utmb: 35082.laromagnatoisel-assautdegergovie.2024
+      2023:
+        utmb: 35082.laromagnatoisel-assautdegergovie.2023
+        distance_km: 25

@@ -1,0 +1,39 @@
+name: "Trail de la Sainte-Baume"
+country: FR
+races:
+  la-grande-baume:
+    name: "La Grande Baume"
+    distance_km: 55
+    elevation_gain: 3100
+    editions:
+      2026:
+        utmb: 770.traildelasaintebaumelagrandebaume.2026
+      2025:
+        utmb: 770.traildelasaintebaumelagrandebaume.2025
+        distance_km: 45
+        elevation_gain: 2600
+      2024:
+        utmb: 770.traildelasaintebaumelagrandebaume.2024
+        distance_km: 45
+        elevation_gain: 2600
+      2021:
+        utmb: 770.traildelasaintebaumegrandebaume.2021
+        distance_km: 46.1
+        elevation_gain: 2650
+  la-boucle-cugeoise:
+    name: "La Boucle Cugeoise"
+    distance_km: 26.5
+    elevation_gain: 1700
+    editions:
+      2026:
+        utmb: 12489.traildelasaintebaumelabouclecugeoise.2026
+      2025:
+        utmb: 12489.traildelasaintebaumelabouclecugeoise.2025
+        distance_km: 29.5
+      2024:
+        utmb: 12489.traildelasaintebaumelabouclecugeoise.2024
+        distance_km: 29.5
+      2021:
+        utmb: 12489.traildelasaintebaumelabouclecugeoise.2021
+        distance_km: 23.8
+        elevation_gain: 1330

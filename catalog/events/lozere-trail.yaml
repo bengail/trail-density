@@ -1,0 +1,14 @@
+name: "Lozère Trail"
+country: FR
+races:
+  skyrace-gorges-du-tarn:
+    name: "Skyrace Gorges du Tarn"
+    distance_km: 24
+    elevation_gain: 1800
+    editions:
+      2026:
+        utmb: 42782.lozeretrailskyracegorgesdutarn.2026
+      2025:
+        utmb: 42782.lozeretrailskyracegorgesdutarn.2025
+      2024:
+        utmb: 42782.lozeretrailskyracegorgesdutarn.2024

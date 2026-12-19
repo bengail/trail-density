@@ -4,6 +4,8 @@
 // title, description, preview image, canonical URL, hreflang, structured data. The page body is unchanged.
 // They only parse small JSON files and stream the HTML, to stay well within the free plan's CPU limit.
 
+import { athleteFile } from "../site/src/lib/shard";
+
 type Lang = "fr" | "en";
 type Kind = "runner" | "duel" | "compare";
 interface Ctx { request: Request; next: () => Promise<Response>; env: { ASSETS: { fetch: (u: URL | string) => Promise<Response> } } }
@@ -102,6 +104,10 @@ async function getJson<T>(ctx: Ctx, path: string): Promise<T | null> {
   return r.ok ? (r.json() as Promise<T>) : null;
 }
 
+async function getAthlete(ctx: Ctx, id: string) {
+  return (await getJson<Record<string, Athlete>>(ctx, `/data/${athleteFile(id)}`))?.[id] ?? null;
+}
+
 export function handler(lang: Lang, kind: Kind) {
   return async (ctx: Ctx) => {
     const res = await ctx.next();
@@ -112,7 +118,7 @@ export function handler(lang: Lang, kind: Kind) {
       if (kind === "runner") {
         const id = q.get("a") ?? "";
         if (!ID.test(id)) return res;
-        const a = await getJson<Athlete>(ctx, `/data/athletes/${id}.json`);
+        const a = await getAthlete(ctx, id);
         if (!a) return res;
         const st = stats(a);
         return rewrite(res, lang, kind, {
@@ -129,7 +135,7 @@ export function handler(lang: Lang, kind: Kind) {
       if (kind === "duel") {
         const ia = q.get("a") ?? "", ib = q.get("b") ?? "";
         if (!ID.test(ia) || !ID.test(ib) || ia === ib) return res;
-        const [a, b] = await Promise.all([getJson<Athlete>(ctx, `/data/athletes/${ia}.json`), getJson<Athlete>(ctx, `/data/athletes/${ib}.json`)]);
+        const [a, b] = await Promise.all([getAthlete(ctx, ia), getAthlete(ctx, ib)]);
         if (!a || !b) return res;
         const t = tally(a, b);
         return rewrite(res, lang, kind, {

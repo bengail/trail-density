@@ -1,0 +1,19 @@
+name: "Gapen'Cimes"
+country: FR
+races:
+  gapencimes-des-cretes:
+    name: "Gapen'Cimes Trail des Crêtes"
+    distance_km: 25.5
+    elevation_gain: 1266
+    editions:
+      2026:
+        utmb: 41692.gapen-cimestrailgapen-cimesdescretes.2026
+      2025:
+        utmb: 41692.gapen-cimestrailgapen-cimesdescretes.2025
+        distance_km: 28.82
+      2024:
+        utmb: 41692.gapen-cimestrailgapen-cimesdescretes.2024
+        distance_km: 29.4
+      2023:
+        utmb: 41692.gapen-cimestraildescretes.2023
+        distance_km: 29.4

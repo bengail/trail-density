@@ -1,0 +1,18 @@
+name: "Trail Givré"
+country: FR
+races:
+  trail-givre:
+    name: "Trail Givré"
+    distance_km: 25.4
+    elevation_gain: 520
+    editions:
+      2026:
+        utmb: 1956.trailgivretrailgivre.2026
+      2025:
+        utmb: 1956.trailgivretrailgivre.2025
+      2024:
+        utmb: 1956.trailgivretrailgivre.2024
+      2023:
+        utmb: 1956.trailgivretrailgivre.2023
+      2022:
+        utmb: 1956.trailgivretrailgivre.2022

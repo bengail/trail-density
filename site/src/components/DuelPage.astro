@@ -47,6 +47,7 @@ const first = famous[0];
   import { duelView, athleteView, attachAthleteSearch, esc } from "../lib/athletes";
   import { t, duelPath, type Lang } from "../lib/i18n";
   import { setUrl } from "../lib/url";
+  import { athleteFile } from "../lib/shard";
   import type { Athlete, AthleteEntry } from "../lib/types";
 
   const root = document.querySelector<HTMLElement>(".duel")!;
@@ -63,7 +64,7 @@ const first = famous[0];
   const loadEntries = () => (loading ??= fetch("/data/athletes.json").then(r => r.json()).then(e => (entries = e)));
   const cache = new Map<string, Promise<Athlete | null>>();
   const fetchAthlete = (id: string) => {
-    if (!cache.has(id)) cache.set(id, fetch(`/data/athletes/${encodeURIComponent(id)}.json`).then(r => (r.ok ? r.json() : null)));
+    if (!cache.has(id)) cache.set(id, fetch(`/data/${athleteFile(id)}`).then(r => (r.ok ? r.json() : null)).then(x => x?.[id] ?? null));
     return cache.get(id)!;
   };
 

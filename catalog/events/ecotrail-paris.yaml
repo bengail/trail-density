@@ -1,0 +1,56 @@
+name: "EcoTrail Paris"
+country: FR
+races:
+  ecotrail-paris-120k:
+    name: "EcoTrail Paris 120 km"
+    distance_km: 120.12
+    elevation_gain: 1809
+    editions:
+      2026:
+        utmb: 53970.salomonecotrailparis-printempstrail120km.2026
+  ecotrail-paris-30k:
+    name: "EcoTrail Paris 30 km"
+    distance_km: 29.54
+    elevation_gain: 409
+    editions:
+      2026:
+        utmb: 1905.salomonecotrailparis-printempstrail30km.2026
+      2025:
+        utmb: 1905.ecotrailparis-r-trail30km.2025
+        distance_km: 31.6
+      2024:
+        utmb: 1905.ecotrailparis-r-trail30km.2024
+        distance_km: 31.3
+        elevation_gain: 520
+      2023:
+        utmb: 1905.ecotrailparis-r-trail30km.2023
+        distance_km: 30.9
+        elevation_gain: 520
+      2022:
+        utmb: 1905.ecotrailparis-r-trail30km.2022
+        distance_km: 30.5
+        elevation_gain: 520
+      2021:
+        utmb: 1905.ecotrailparis-r-trail30km.2021
+        distance_km: 31
+        elevation_gain: 470
+  ecotrail-paris-80k:
+    name: "EcoTrail Paris 80 km"
+    distance_km: 81.89
+    elevation_gain: 1369
+    editions:
+      2026:
+        utmb: 407.salomonecotrailparis-printempstrail80km.2026
+      2025:
+        utmb: 407.ecotrailparis-r-trail80km.2025
+        elevation_gain: 1200
+      2024:
+        utmb: 407.ecotrailparis-r-trail80km.2024
+      2023:
+        utmb: 407.ecotrailparis-r-trail80km.2023
+      2022:
+        utmb: 407.ecotrailparis-r-trail80km.2022
+        distance_km: 79.2
+      2021:
+        utmb: 407.ecotrailparis-r-trail80km.2021
+        elevation_gain: 1160

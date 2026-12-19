@@ -11,7 +11,7 @@
 import { createHash } from "node:crypto";
 import { parseArgs } from "node:util";
 import { loadCatalog, allEditions } from "./lib/catalog.mjs";
-import { openSession, getUtmbToken, saveSessionCookies, ITRA_DELAY_MS } from "./lib/session.mjs";
+import { openSession, getUtmbToken, tokenExpiry, saveSessionCookies, ITRA_DELAY_MS } from "./lib/session.mjs";
 import { fetchItraResults, parseItraResults, itraIdFromUrl } from "./lib/itra.mjs";
 import { fetchUtmbResults, parseUtmbResults } from "./lib/utmb.mjs";
 import { readLegacy, parseLegacy } from "./lib/legacy.mjs";
@@ -60,7 +60,14 @@ console.log(`${tasks.length} result sets to process (${jobs.length} editions)${d
 
 const sql = dryRun ? null : db.connect();
 let browser = null;
-const getBrowser = async () => (browser ??= await openSession());
+const getBrowser = () => (browser ??= openSession());   // a promise: parallel callers share one Chrome
+let token = null;
+const utmbToken = async () => {                        // lives ~30 min: renewed when it is about to end
+  const t = await (token ??= getBrowser().then(getUtmbToken));
+  if (!t || tokenExpiry(t) > Date.now() + 5000) return t;
+  token = null;
+  return utmbToken();
+};
 const report = [];
 
 try {
@@ -73,6 +80,15 @@ try {
   }
   const published = sql ? await db.existingResultSets(sql) : new Map();
 
+  // UTMB rankings are small API calls: fetch the missing ones two at a time into the cache. Failures are
+  // left to the loop below, which fetches again one by one and reports them.
+  if (!opts.refresh) {
+    const queue = tasks.filter(t => t.source === "utmb").map(t => t.edition.utmb_uri);
+    await Promise.all(Array.from({ length: 2 }, async () => {
+      for (let uri; (uri = queue.shift()); ) await fetchUtmbResults(uri, utmbToken).catch(() => {});
+    }));
+  }
+
   for (const { race, edition, source } of tasks) {
     const label = `${edition.id} [${source}]`.padEnd(48);
     try {
@@ -83,7 +99,7 @@ try {
         parsed = parseItraResults(raw.body);
         context.year = itraIdFromUrl(edition.itra_url).year;
       } else if (source === "utmb") {
-        raw = await fetchUtmbResults(edition.utmb_uri, async () => getUtmbToken(await getBrowser()), { refresh: opts.refresh });
+        raw = await fetchUtmbResults(edition.utmb_uri, utmbToken, { refresh: opts.refresh });
         parsed = parseUtmbResults(raw.body);
         context.year = Number(edition.utmb_uri.split(".").pop());
       } else {
@@ -129,11 +145,13 @@ try {
       report.push({ label, status: "✗", note: msg });
       console.log(`✗ ${label} ${msg}`);
       if (msg.includes("pnpm run login")) break;
+      if (msg === "UTMB_RATE_LIMITED") { console.log("UTMB asks to slow down: run the same command again later, what was fetched is kept."); break; }
     }
   }
 } finally {
-  if (browser) await saveSessionCookies(browser).catch(() => {});   // keep refreshed session cookies
-  await browser?.close();
+  const context = await browser;
+  if (context) await saveSessionCookies(context).catch(() => {});   // keep refreshed session cookies
+  await context?.close();
   await sql?.end();
 }
 

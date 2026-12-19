@@ -1,0 +1,37 @@
+name: "Trail des Forts de Besançon"
+country: FR
+races:
+  forts-de-besancon-42k:
+    name: "Trail des Forts de Besançon 42 km"
+    distance_km: 41
+    elevation_gain: 1293
+    editions:
+      2026:
+        utmb: 45706.traildesfortsdebesancon42km.2026
+      2025:
+        utmb: 45706.traildesfortsdebesancon42km.2025
+        distance_km: 43
+      2024:
+        utmb: 45706.traildesfortsdebesancon36km.2024
+        distance_km: 36
+        elevation_gain: 1070
+  forts-de-besancon-62k:
+    name: "Trail des Forts de Besançon 62 km"
+    distance_km: 61.41
+    elevation_gain: 2404
+    editions:
+      2026:
+        utmb: 711.traildesfortsdebesancon62km.2026
+      2025:
+        utmb: 711.traildesfortsdebesancon62km.2025
+      2024:
+        utmb: 711.traildesfortsdebesancon60km.2024
+      2023:
+        utmb: 711.traildesfortsdebesancon60km.2023
+      2022:
+        utmb: 711.traildesfortsdebesancon57km.2022
+        distance_km: 56.4
+        elevation_gain: 2000
+      2021:
+        utmb: 711.traildesfortsdebesancon57km.2021
+        distance_km: 55.2

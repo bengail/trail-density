@@ -1,0 +1,26 @@
+name: "Caen ça bouge"
+country: FR
+races:
+  caen-trail-medium:
+    name: "Caen ça bouge Trail Medium"
+    distance_km: 23
+    elevation_gain: 350
+    editions:
+      2026:
+        utmb: 44022.caencabougetrailmedium.2026
+      2025:
+        utmb: 44022.caencabouge21km.2025
+        distance_km: 21
+        elevation_gain: 240
+      2024:
+        utmb: 44022.caencabouge21km.2024
+        distance_km: 21
+        elevation_gain: 240
+      2023:
+        utmb: 44022.caencabouge21km.2023
+        distance_km: 21
+        elevation_gain: 260
+      2022:
+        utmb: 44022.caencabouge19km.2022
+        distance_km: 19
+        elevation_gain: 260

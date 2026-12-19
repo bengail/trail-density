@@ -1,0 +1,14 @@
+name: "Trail des 3 Pucelles"
+country: FR
+races:
+  montee-saint-nizier:
+    name: "Montée Saint-Nizier"
+    distance_km: 12
+    elevation_gain: 1130
+    editions:
+      2026:
+        utmb: 46488.traildes3pucellesmonteesaintnizier.2026
+      2025:
+        utmb: 46488.traildes3pucellesmonteesaintnizier.2025
+      2024:
+        utmb: 46488.traildes3pucellesmonteesaintnizier.2024

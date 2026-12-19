@@ -1,0 +1,64 @@
+name: "Grand Raid Ventoux by UTMB"
+country: FR
+races:
+  mistral-marathon-trail:
+    name: "Mistral Marathon Trail"
+    distance_km: 51
+    elevation_gain: 2500
+    editions:
+      2026:
+        utmb: 42920.grandraidventouxbyutmbmistralmarathontrail-mmt.2026
+      2025:
+        utmb: 42920.grandraidventouxbyutmbgrv-50k.2025
+        distance_km: 49
+        elevation_gain: 2200
+      2024:
+        utmb: 42920.grandraidventouxgrandraidventoux-47km.2024
+        distance_km: 47
+  grande-epopee-ventoux:
+    name: "Grande Épopée Ventoux"
+    distance_km: 87
+    elevation_gain: 4200
+    editions:
+      2026:
+        utmb: 42918.grandraidventouxbyutmbgrandeepopeeventoux-gev.2026
+      2025:
+        utmb: 42918.grandraidventouxbyutmbgrv-100k.2025
+        elevation_gain: 3750
+      2024:
+        utmb: 42918.grandraidventouxgrandraidventoux-82km.2024
+        distance_km: 84
+        elevation_gain: 4700
+  ultra-geant-de-provence:
+    name: "Ultra Géant de Provence"
+    distance_km: 125
+    elevation_gain: 5700
+    editions:
+      2026:
+        utmb: 133.grandraidventouxbyutmbultrageantdeprovence-ugp.2026
+      2025:
+        utmb: 133.grandraidventouxbyutmbgrv-100m.2025
+        elevation_gain: 6500
+      2024:
+        utmb: 133.grandraidventouxgrandraidventoux-125km.2024
+        elevation_gain: 7000
+      2023:
+        utmb: 133.grandraidventouxgrandraidventoux-solo.2023
+        distance_km: 120
+        elevation_gain: 6652
+      2021:
+        utmb: 133.grandraidventouxgrandraidventoux-traverseenesque-ventoux-dentelles.2021
+        distance_km: 105
+  ventoux-trail-des-coteaux:
+    name: "Trail des Coteaux"
+    distance_km: 26
+    elevation_gain: 1100
+    editions:
+      2026:
+        utmb: 42922.grandraidventouxbyutmbtraildescoteaux-tdc.2026
+      2025:
+        utmb: 42922.grandraidventouxbyutmbgrv-20k.2025
+        distance_km: 28
+      2024:
+        utmb: 42922.grandraidventouxgrandraidventoux-27km.2024
+        distance_km: 27

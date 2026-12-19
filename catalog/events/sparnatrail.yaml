@@ -1,0 +1,16 @@
+name: "Sparnatrail"
+country: FR
+races:
+  ptiot-sparnatrail:
+    name: "P'tiot Sparnatrail"
+    distance_km: 33
+    elevation_gain: 740
+    editions:
+      2026:
+        utmb: 1660.sparnatrailp-tiotsparnatrail.2026
+      2025:
+        utmb: 1660.sparnatrailp-tiotsparnatrail.2025
+      2024:
+        utmb: 1660.sparnatrailp-tiotsparnatrail.2024
+      2023:
+        utmb: 1660.sparnatrailp-tiotsparnatrail.2023

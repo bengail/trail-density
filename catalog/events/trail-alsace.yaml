@@ -1,0 +1,76 @@
+name: "Trail Alsace by UTMB"
+country: FR
+races:
+  ultra-trail-des-paiens:
+    name: "Ultra-Trail des Païens"
+    distance_km: 108
+    elevation_gain: 3750
+    editions:
+      2026:
+        utmb: 35488.trailalsacebyutmbultra-traildespaiens.2026
+      2025:
+        utmb: 35488.trailalsacegrandestbyutmbultra-traildespaiens.2025
+        distance_km: 112.2
+        elevation_gain: 4560
+      2024:
+        utmb: 35488.trailalsacegrandestbyutmbultra-traildespaiens.2024
+        distance_km: 114.3
+        elevation_gain: 4196
+      2023:
+        utmb: 35488.trailalsacegrandestbyutmbultra-traildespaiens.2023
+  ultra-trail-des-chevaliers:
+    name: "Ultra-Trail des Chevaliers"
+    distance_km: 158
+    elevation_gain: 5100
+    editions:
+      2026:
+        utmb: 35486.trailalsacebyutmbultra-traildeschevaliers.2026
+      2025:
+        utmb: 35486.trailalsacegrandestbyutmbultra-traildeschevaliersenregiongrandest.2025
+        elevation_gain: 6610
+      2024:
+        utmb: 35486.trailalsacegrandestbyutmbultra-traildeschevaliersenregiongrandest.2024
+        distance_km: 172.5
+        elevation_gain: 6625
+      2023:
+        utmb: 35486.trailalsacegrandestbyutmbultra-traildeschevaliers.2023
+        distance_km: 175
+        elevation_gain: 6200
+  trail-des-pelerins:
+    name: "Trail des Pèlerins"
+    distance_km: 29
+    elevation_gain: 800
+    editions:
+      2026:
+        utmb: 35484.trailalsacebyutmbtraildespelerins.2026
+      2025:
+        utmb: 35484.trailalsacegrandestbyutmbtraildespelerins.2025
+        distance_km: 34.6
+        elevation_gain: 1370
+      2024:
+        utmb: 35484.trailalsacegrandestbyutmbtraildespelerins.2024
+        distance_km: 33.3
+        elevation_gain: 1289
+      2023:
+        utmb: 35484.trailalsacegrandestbyutmbtraildespelerins.2023
+        distance_km: 34
+        elevation_gain: 1280
+  trail-des-celtes:
+    name: "Trail des Celtes"
+    distance_km: 47
+    elevation_gain: 1600
+    editions:
+      2026:
+        utmb: 35482.trailalsacebyutmbtraildesceltes.2026
+      2025:
+        utmb: 35482.trailalsacegrandestbyutmbtraildesceltes.2025
+        distance_km: 50
+        elevation_gain: 2000
+      2024:
+        utmb: 35482.trailalsacegrandestbyutmbtraildesceltes.2024
+        distance_km: 50
+        elevation_gain: 1980
+      2023:
+        utmb: 35482.trailalsacegrandestbyutmbtraildesceltes.2023
+        distance_km: 49.6
+        elevation_gain: 2020
