@@ -1,0 +1,10 @@
+name: "Nîmes Urban Trail"
+country: FR
+races:
+  nimes-urban-trail-16k:
+    name: "Nîmes Urban Trail 16 km"
+    distance_km: 16
+    elevation_gain: 400
+    editions:
+      2026:
+        utmb: 53960.nimesurbantrail16km.2026

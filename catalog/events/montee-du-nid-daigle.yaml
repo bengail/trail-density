@@ -1,0 +1,24 @@
+name: "Montée du Nid d'Aigle"
+country: FR
+races:
+  montee-du-nid-daigle:
+    name: "Montée du Nid d'Aigle"
+    distance_km: 20
+    elevation_gain: 2000
+    editions:
+      2026:
+        utmb: 30235.monteedunidd-aiglemonteedunidd-aigle.2026
+      2025:
+        utmb: 30235.monteedunidd-aiglemonteedunidd-aigle.2025
+      2024:
+        utmb: 30235.monteedunidd-aiglemonteedunidd-aigle.2024
+        distance_km: 18.8
+      2023:
+        utmb: 30235.monteedunidd-aiglemonteedunidd-aigle.2023
+        distance_km: 18.8
+      2022:
+        utmb: 30235.monteedunidd-aiglemonteedunidd-aigle.2022
+        distance_km: 18.8
+      2021:
+        utmb: 30235.monteedunidd-aiglemonteedunidd-aigle.2021
+        distance_km: 18.8

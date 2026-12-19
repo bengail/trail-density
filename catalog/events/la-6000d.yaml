@@ -1,0 +1,39 @@
+name: "La 6000D"
+country: FR
+races:
+  la-6000d-marathon:
+    name: "6D Marathon"
+    distance_km: 43.7
+    elevation_gain: 2110
+    editions:
+      2026:
+        utmb: 26863.la6000dbydare2b-traildelegende6dmarathon.2026
+      2025:
+        utmb: 26863.la6000dtraildelegende6dmarathon.2025
+      2024:
+        utmb: 26863.la6000dtraildelegende6dmarathon.2024
+      2023:
+        utmb: 26863.la6000dtraildelegende6dmarathon.2023
+      2022:
+        utmb: 26863.la6000dtraildelegende6dmarathon.2022
+        distance_km: 42.3
+      2021:
+        utmb: 26863.la6000dlacoursedesgeants6dmarathon.2021
+        distance_km: 42.3
+  la-6000d:
+    name: "La 6000D"
+    distance_km: 68.7
+    elevation_gain: 3468
+    editions:
+      2026:
+        utmb: 117.la6000dbydare2b-traildelegendela6000d.2026
+      2025:
+        utmb: 117.la6000dtraildelegendela6000d.2025
+      2024:
+        utmb: 117.la6000dtraildelegendela6000d.2024
+      2023:
+        utmb: 117.la6000dtraildelegendela6000d.2023
+      2022:
+        utmb: 117.la6000dtraildelegendela6000d.2022
+      2021:
+        utmb: 117.la6000dlacoursedesgeantsla6000d.2021

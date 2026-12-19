@@ -1,0 +1,43 @@
+name: "Échappée Belle"
+country: FR
+races:
+  echappee-belle-parcours-des-cretes:
+    name: "Parcours des Crêtes"
+    distance_km: 63.5
+    elevation_gain: 4780
+    editions:
+      2026:
+        utmb: 3380.echappeebelleparcoursdescretes.2026
+      2025:
+        utmb: 3380.echappeebelleparcoursdescretes.2025
+      2024:
+        utmb: 3380.echappeebelleparcoursdescretes.2024
+      2022:
+        utmb: 3380.echappeebelleparcoursdescretes.2022
+      2021:
+        utmb: 3380.echappeebelleparcoursdescretes.2021
+  skyrace-rocher-blanc:
+    name: "Skyrace du Rocher Blanc"
+    distance_km: 20.05
+    elevation_gain: 1400
+    editions:
+      2026:
+        utmb: 29121.echappeebelleskyracedurocherblanc.2026
+      2025:
+        utmb: 29121.echappeebelleskyracedurocherblanc.2025
+        distance_km: 21
+        elevation_gain: 2000
+      2024:
+        utmb: 29121.echappeebelleskyracedurocherblanc.2024
+        distance_km: 21
+        elevation_gain: 2000
+      2023:
+        utmb: 29121.echappeebelleskyracedurocherblanc.2023
+        elevation_gain: 1950
+      2022:
+        utmb: 29121.echappeebelleskyracedurocherblanc.2022
+        distance_km: 16.3
+        elevation_gain: 1220
+      2021:
+        utmb: 29121.echappeebelleskyracedurocherblanc.2021
+        elevation_gain: 1880

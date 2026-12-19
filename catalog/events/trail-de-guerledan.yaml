@@ -1,0 +1,24 @@
+name: "Trail de Guerlédan"
+country: FR
+races:
+  guerledan-interceltique:
+    name: "L'Interceltique"
+    distance_km: 26
+    elevation_gain: 800
+    editions:
+      2026:
+        utmb: 59996.traildeguerledanl-interceltique.2026
+  guerledan-ardoisieres:
+    name: "Trail des Ardoisières"
+    distance_km: 22.5
+    elevation_gain: 800
+    editions:
+      2026:
+        utmb: 59994.traildeguerledanletraildesardoisieres.2026
+  guerledan-66k:
+    name: "Trail de Guerlédan"
+    distance_km: 66
+    elevation_gain: 2550
+    editions:
+      2026:
+        utmb: 59990.traildeguerledanletraildeguerledan.2026

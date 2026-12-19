@@ -1,6 +1,6 @@
 // Trail Density MCP server: read-only questions about trail race field strength (RCI).
 // Stateless Worker; all data comes from the public JSON the site publishes (/data/index.json, /data/races/<id>.json,
-// /data/athletes.json, /data/athletes/<id>.json).
+// /data/athletes.json, /data/athletes/<n>.json).
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { z } from "zod";
@@ -106,6 +106,17 @@ interface Athlete {
   id: string; name: string; gender: Gender; nat: string | null; homonyms?: boolean; results: AthleteResult[];
   rivals: { id: string; name: string; nat: string | null; n: number; ahead: number }[];
 }
+// Runner records are grouped in 512 files; keep in step with site/src/lib/shard.ts.
+function shardOf(id: string) {
+  let h = 2166136261;
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619) >>> 0;
+  return h % 512;
+}
+// Falls back to the former one-file-per-runner layout, so the Worker can be deployed before the site.
+async function loadAthlete(env: Env, id: string): Promise<Athlete> {
+  const group = await getJson<Record<string, Athlete>>(env, `athletes/${shardOf(id)}.json`).catch(() => null);
+  return group?.[id] ?? getJson<Athlete>(env, `athletes/${id}.json`);
+}
 const loadAthletes = (env: Env) => getJson<AthleteRow[]>(env, "athletes.json");
 const runnerUrl = (env: Env, id: string) => `${env.SITE_URL}/en/runner/?a=${id}`;
 const duelUrl = (env: Env, a: string, b: string) => `${env.SITE_URL}/en/head-to-head/?a=${a}&b=${b}`;
@@ -132,7 +143,7 @@ async function resolveRunner(env: Env, ref: string): Promise<Athlete> {
       ? `"${ref}" matches ${hits.length} runners${hits.length > 10 ? " (first 10)" : ""}: ${list}. Call again with an id.`
       : `No runner matches "${ref}". Only runners with a top 10 in a catalog race are covered.`);
   }
-  return getJson<Athlete>(env, `athletes/${hits[0][0]}.json`);
+  return loadAthlete(env, hits[0][0]);
 }
 
 function runnerStats(a: Athlete) {

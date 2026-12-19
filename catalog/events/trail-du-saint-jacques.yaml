@@ -1,0 +1,65 @@
+name: "Trail du Saint-Jacques by UTMB"
+country: FR
+races:
+  monistrail:
+    name: "Monistrail"
+    distance_km: 55
+    elevation_gain: 2100
+    editions:
+      2026:
+        utmb: 4004.traildusaint-jacquesbyutmb-r-monistrail-50k.2026
+      2025:
+        utmb: 4004.traildusaint-jacquesbyutmb-r-monistrail-50k.2025
+        distance_km: 52.8
+        elevation_gain: 1810
+      2024:
+        utmb: 4004.traildusaint-jacquesbyutmb-r-maratrail-50k.2024
+        distance_km: 51
+      2023:
+        utmb: 4004.traildusaint-jacquesbyutmb-r-maratrail50k.2023
+        distance_km: 46
+        elevation_gain: 1450
+      2022:
+        utmb: 4004.traildusaint-jacquesbyutmb-r-maratraildusaint-jacques.2022
+        distance_km: 43
+        elevation_gain: 1450
+      2021:
+        utmb: 4004.grandtraildusaint-jacquesmaratraildusaint-jacques.2021
+        distance_km: 42
+        elevation_gain: 1740
+  grand-trail-du-saint-jacques:
+    name: "Grand Trail du Saint-Jacques"
+    distance_km: 88
+    elevation_gain: 3600
+    editions:
+      2026:
+        utmb: 1231.traildusaint-jacquesbyutmb-r-grandtraildusaintjacques-100k.2026
+      2025:
+        utmb: 1231.traildusaint-jacquesbyutmb-r-grandtraildusaintjacques-100k.2025
+        distance_km: 81.9
+        elevation_gain: 3080
+      2024:
+        utmb: 1231.traildusaint-jacquesbyutmb-r-grandtraildusaintjacques-100k.2024
+        distance_km: 80.1
+      2023:
+        utmb: 1231.traildusaint-jacquesbyutmb-r-grandtrail100k.2023
+        distance_km: 75
+        elevation_gain: 3100
+      2022:
+        utmb: 1231.traildusaint-jacquesbyutmb-r-grandtraildusaint-jacques.2022
+        distance_km: 72
+        elevation_gain: 3000
+      2021:
+        utmb: 1231.grandtraildusaint-jacquesgrandtraildusaint-jacques.2021
+        distance_km: 72
+        elevation_gain: 2800
+  les-chibottes:
+    name: "Les Chibottes"
+    distance_km: 28
+    elevation_gain: 750
+    editions:
+      2026:
+        utmb: 4001.traildusaint-jacquesbyutmb-r-leschibottes-20k.2026
+      2025:
+        utmb: 4001.traildusaint-jacquesbyutmb-r-leschibottes-20k.2025
+        distance_km: 26.7

@@ -1,0 +1,21 @@
+name: "Trail de la Cité de Pierres"
+country: FR
+races:
+  cite-de-pierres-31k:
+    name: "Trail de la Cité de Pierres 31 km"
+    distance_km: 31
+    elevation_gain: 1600
+    editions:
+      2026:
+        utmb: 61728.traildelacitedepierrestrail31kmclassic.2026
+      2025:
+        utmb: 22897.traildelacitedepierres31kmclassic.2025
+      2024:
+        utmb: 22897.traildelacitedepierres31kmclassic.2024
+      2023:
+        utmb: 22897.traildelacitedepierres31kmchampfract2023.2023
+      2022:
+        utmb: 22897.traildelacitedepierres31km.2022
+        distance_km: 30
+      2021:
+        utmb: 22897.traildelacitedepierres31km.2021

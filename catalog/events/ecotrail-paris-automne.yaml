@@ -1,0 +1,10 @@
+name: "EcoTrail Paris Automne"
+country: FR
+races:
+  ecotrail-paris-automne-20k:
+    name: "EcoTrail Paris Automne 20 km"
+    distance_km: 20.08
+    elevation_gain: 202
+    editions:
+      2026:
+        utmb: 61662.salomonecotrailparis-automnetrail20km.2026

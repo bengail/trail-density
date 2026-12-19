@@ -1,0 +1,18 @@
+name: "Lyon Urban Trail"
+country: FR
+races:
+  lyon-urban-trail-by-night-20k:
+    name: "Lyon Urban Trail by Night 20 km"
+    distance_km: 19.2
+    elevation_gain: 700
+    editions:
+      2026:
+        utmb: 45730.lyonurbantrailbynight18kms.2026
+      2025:
+        utmb: 45730.lyonurbantrailbynight20km.2025
+      2024:
+        utmb: 45730.lyonurbantrailbynight20km.2024
+        elevation_gain: 584
+      2021:
+        utmb: 45730.lyonurbantrailbynight18kms.2021
+        elevation_gain: 591

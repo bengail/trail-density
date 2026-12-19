@@ -1,0 +1,43 @@
+name: "MaXi-Race Annecy"
+country: FR
+races:
+  maxi-race:
+    name: "MaXi-Race (tour du lac d'Annecy)"
+    distance_km: 100
+    elevation_gain: 5400
+    editions:
+      2026:
+        utmb: 952.adidasterrexmaxi-racetourdulacd-annecyen1jour-maxi-race.2026
+      2025:
+        utmb: 952.adidasterrexmaxi-racetourdulacd-annecyen1jour-maxi-race.2025
+      2024:
+        utmb: 952.maxi-racedulacd-annecymaxi-raceletourdulacd-annecyen1jour.2024
+        distance_km: 93
+      2023:
+        utmb: 952.maxi-racedulacd-annecymaxi-raceletourdulacd-annecyen1jour.2023
+        distance_km: 87
+      2022:
+        utmb: 952.greenweezmaxi-racemaxi-racel-ultratourdulacd-annecy.2022
+        distance_km: 86.6
+      2021:
+        utmb: 952.greenweezmaxi-racemaxi-racel-ultratourdulacd-annecy.2021
+        distance_km: 83.8
+  maxi-race-demi-tour:
+    name: "MaXi-Race Demi-tour"
+    distance_km: 58
+    elevation_gain: 3300
+    editions:
+      2026:
+        utmb: 1523.adidasterrexmaxi-raceshokz-demi-tour.2026
+      2025:
+        utmb: 1523.adidasterrexmaxi-raceshokz-race60k.2025
+        distance_km: 59.8
+        elevation_gain: 4050
+      2024:
+        utmb: 1523.maxi-racedulacd-annecyeuro-open-trail-marathon-race-.2024
+        distance_km: 59.8
+        elevation_gain: 4050
+      2021:
+        utmb: 1523.maxi-racedulacd-annecymarathonrace-lacoursesecrete.2021
+        distance_km: 44.7
+        elevation_gain: 2467

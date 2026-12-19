@@ -1,0 +1,63 @@
+name: "Nice Côte d'Azur by UTMB"
+country: FR
+races:
+  nice-50k:
+    name: "Èze – Nice 50K"
+    distance_km: 50
+    elevation_gain: 2000
+    editions:
+      2026:
+        utmb: 32446.nicecoted-azurbyutmb-r-eze-nice-50k.2026
+      2025:
+        utmb: 32446.nicecoted-azurbyutmb-r-eze-nice-50k.2025
+        distance_km: 54.5
+        elevation_gain: 2450
+      2024:
+        utmb: 32446.nicecoted-azurbyutmb-r-eze-nice-50k.2024
+        distance_km: 54
+      2023:
+        utmb: 32446.nicecoted-azurbyutmb-r-nice50k.2023
+        distance_km: 62
+        elevation_gain: 3300
+      2022:
+        utmb: 32446.nicecoted-azurbyutmb-r-nice50k.2022
+        distance_km: 59.1
+        elevation_gain: 3040
+  nice-100k:
+    name: "Roubion – Nice 100K"
+    distance_km: 113
+    elevation_gain: 5400
+    editions:
+      2026:
+        utmb: 32444.nicecoted-azurbyutmb-r-roubion-nice-100k.2026
+      2025:
+        utmb: 32444.nicecoted-azurbyutmb-r-roubion-nice-100k.2025
+        distance_km: 109
+      2024:
+        utmb: 32444.nicecoted-azurbyutmb-r-roubion-nice-100k.2024
+        distance_km: 107
+        elevation_gain: 4500
+      2023:
+        utmb: 32444.nicecoted-azurbyutmb-r-roubion-nice100k.2023
+        elevation_gain: 4800
+      2022:
+        utmb: 32444.nicecoted-azurbyutmb-r-nice100k.2022
+        distance_km: 108.1
+  nice-20k:
+    name: "Saint-Jean-Cap-Ferrat – Nice 20K"
+    distance_km: 23
+    elevation_gain: 680
+    editions:
+      2026:
+        utmb: 32448.nicecoted-azurbyutmb-r-saint-jean-cap-ferrat-nice-20k.2026
+      2025:
+        utmb: 32448.nicecoted-azurbyutmb-r-saint-jean-cap-ferrat-nice-20k.2025
+      2024:
+        utmb: 32448.nicecoted-azurbyutmb-r-saint-jean-cap-ferrat-nice-20k.2024
+        distance_km: 22
+      2023:
+        utmb: 32448.nicecoted-azurbyutmb-r-saint-jean-cap-ferrat-nice20k.2023
+        distance_km: 22
+      2022:
+        utmb: 32448.nicecoted-azurbyutmb-r-nice20k.2022
+        distance_km: 16.8

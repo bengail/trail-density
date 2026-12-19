@@ -1,0 +1,17 @@
+name: "Trail du Ventoux"
+country: FR
+races:
+  ventoux-championnat-france-court:
+    name: "Championnat de France de trail court 2026 (Ventoux)"
+    distance_km: 28.39
+    elevation_gain: 1300
+    editions:
+      2026:
+        utmb: 61426.trailduventouxchampionnatdefrancecourt.2026
+  ventoux-championnat-france-long:
+    name: "Championnat de France de trail long 2026 (Ventoux)"
+    distance_km: 51.46
+    elevation_gain: 2521
+    editions:
+      2026:
+        utmb: 61424.trailduventouxchampionnatdefrancelong.2026

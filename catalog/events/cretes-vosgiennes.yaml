@@ -1,0 +1,26 @@
+name: "Les Crêtes Vosgiennes"
+country: FR
+races:
+  cretes-vosgiennes:
+    name: "Les Crêtes Vosgiennes"
+    distance_km: 34.17
+    elevation_gain: 1291
+    editions:
+      2026:
+        utmb: 2224.lescretesvosgienneslescretesvosgiennes.2026
+      2025:
+        utmb: 2224.lescretesvosgienneslescretesvosgiennes.2025
+        distance_km: 32.7
+      2024:
+        utmb: 2224.lescretesvosgienneslescretesvosgiennes.2024
+        distance_km: 32.7
+      2023:
+        utmb: 2224.lescretesvosgienneslescretesvosgiennes.2023
+        distance_km: 32.7
+      2022:
+        utmb: 2224.lescretesvosgienneslescretesvosgiennes.2022
+        distance_km: 33
+      2021:
+        utmb: 2224.lescretesvosgienneslescretesvosgiennes.2021
+        distance_km: 33
+        elevation_gain: 1480

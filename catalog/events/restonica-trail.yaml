@@ -1,0 +1,41 @@
+name: "Restonica Trail by UTMB"
+country: FR
+races:
+  restonica-100k:
+    name: "Restonica Trail RT100K"
+    distance_km: 69
+    elevation_gain: 3950
+    editions:
+      2026:
+        utmb: 720.restonicatrailbyutmbrt100k.2026
+      2025:
+        utmb: 720.restonicatrailbyutmbrt100k.2025
+        distance_km: 59.7
+        elevation_gain: 3080
+      2024:
+        utmb: 720.restonicatrailbyutmbrestonicatrail.2024
+      2023:
+        utmb: 720.restonicatrailbyutmbrestonicatrail.2023
+      2022:
+        utmb: 720.restonicatrailbyutmbrestonicatrail.2022
+        distance_km: 66.8
+      2021:
+        utmb: 720.restonicatrailbyutmbrestonicatrail.2021
+        distance_km: 66.8
+  restonica-100m:
+    name: "Restonica Trail UTC100M"
+    distance_km: 110
+    elevation_gain: 7200
+    editions:
+      2026:
+        utmb: 2091.restonicatrailbyutmbutc100m.2026
+      2025:
+        utmb: 2091.restonicatrailbyutmbutc100m.2025
+      2024:
+        utmb: 2091.restonicatrailbyutmbultra-trail-r-dicorsica.2024
+      2023:
+        utmb: 2091.restonicatrailbyutmbultra-trail-r-dicorsica.2023
+      2022:
+        utmb: 2091.restonicatrailbyutmbultra-trail-r-dicorsica.2022
+      2021:
+        utmb: 2091.restonicatrailbyutmbultra-trail-r-dicorsica.2021

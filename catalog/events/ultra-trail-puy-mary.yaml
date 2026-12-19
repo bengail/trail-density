@@ -1,0 +1,20 @@
+name: "Ultra-Trail du Puy Mary Aurillac"
+country: FR
+races:
+  ultra-trail-puy-mary:
+    name: "Ultra-Trail du Puy Mary Aurillac"
+    distance_km: 114
+    elevation_gain: 5500
+    editions:
+      2026:
+        utmb: 1276.ultratraildupuymaryaurillacultratraildupuymaryaurillacsolo.2026
+      2025:
+        utmb: 1276.ultratraildupuymaryaurillacultratraildupuymaryaurillac.2025
+      2024:
+        utmb: 1276.ultratraildupuymaryaurillacultratraildupuymaryaurillac.2024
+      2023:
+        utmb: 1276.ultratraildupuymaryaurillacultratraildupuymaryaurillac.2023
+        distance_km: 105
+      2022:
+        utmb: 1276.ultratraildupuymaryaurillacultratraildupuymaryaurillac.2022
+        distance_km: 105

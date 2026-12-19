@@ -3,12 +3,21 @@ import { cached } from "./cache.mjs";
 import { toIso2 } from "./countries.mjs";
 
 const API = "https://api.utmb.world";
-const PAGE = 50;
+const PAGE = 1000;   // the API serves whole rankings (3000 tested); 50 per page took 40+ requests for a big race
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// One pace for every caller, parallel or not. The API answers 503 when busy and 429 when asked too much:
+// both push the next request back for everyone, and a 429 that lasts stops the run instead of insisting.
+const GAP_MS = 400;
+let nextAt = 0, limited = false;
 
 async function api(path, params, token) {
   const qs = new URLSearchParams(params).toString();
   for (let attempt = 1; ; attempt++) {
+    if (limited) throw new Error("UTMB_RATE_LIMITED");
+    const at = Math.max(Date.now(), nextAt);
+    nextAt = at + GAP_MS;
+    await sleep(at - Date.now());
     const resp = await fetch(`${API}/${path}?${qs}`, {
       headers: {
         accept: "application/json",
@@ -19,8 +28,13 @@ async function api(path, params, token) {
       },
     });
     if (resp.ok) return resp.json();
-    // The API answers 503 when paged too fast — back off and retry.
-    if (resp.status === 503 && attempt < 5) { await sleep(2000 * attempt); continue; }
+    if (resp.status === 429) {
+      const wait = (Number(resp.headers.get("retry-after")) || 60) * 1000;
+      if (attempt >= 3 || wait > 5 * 60e3) { limited = true; throw new Error("UTMB_RATE_LIMITED"); }
+      nextAt = Math.max(nextAt, Date.now() + wait);
+      continue;
+    }
+    if (resp.status >= 500 && attempt < 6) { nextAt = Math.max(nextAt, Date.now() + 2000 * attempt); continue; }
     throw new Error(`api.utmb.world ${path} → HTTP ${resp.status}`);
   }
 }
@@ -38,7 +52,6 @@ export async function fetchUtmbResults(uri, getToken, { refresh = false } = {}) 
       total = data.nbHits ?? 0;
       rows.push(...(data.results || []));
       if (!data.results?.length) break;
-      await sleep(400);
     }
     return JSON.stringify({ uri, fetched_at: new Date().toISOString(), nbHits: total, results: rows });
   }, { refresh });

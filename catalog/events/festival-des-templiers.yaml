@@ -57,3 +57,66 @@ races:
       2008:
         itra: https://itra.run/Races/RaceResults/Festival.Des.Templiers.Grand.Trail.Des.Templiers/2008/519
         utmb: 78.festivaldestempliersgrandtraildestempliers.2008
+  marathon-des-causses:
+    name: "Marathon des Causses"
+    distance_km: 33.6
+    elevation_gain: 1550
+    editions:
+      2026:
+        utmb: 2314.festivaldestempliersmarathondescausses.2026
+      2025:
+        utmb: 2314.festivaldestempliersmarathondescausses.2025
+        distance_km: 36.1
+      2024:
+        utmb: 2314.festivaldestempliersmarathondescausses.2024
+        distance_km: 36.1
+      2023:
+        utmb: 2314.festivaldestempliersmarathondescausses.2023
+        distance_km: 35.1
+      2022:
+        utmb: 2314.festivaldestempliersmarathondescausses.2022
+        distance_km: 36
+      2021:
+        utmb: 2314.festivaldestempliersmarathondescausses.2021
+        distance_km: 35
+  endurance-trail:
+    name: "Endurance Trail"
+    distance_km: 100.5
+    elevation_gain: 4075
+    editions:
+      2026:
+        utmb: 623.festivaldestempliersendurancetrail.2026
+      2025:
+        utmb: 623.festivaldestempliersendurancetrail.2025
+      2024:
+        utmb: 623.festivaldestempliersendurancetrail.2024
+      2023:
+        utmb: 623.festivaldestempliersendurancetrail.2023
+      2022:
+        utmb: 623.festivaldestempliersendurancetrail.2022
+        distance_km: 105.2
+        elevation_gain: 4550
+      2021:
+        utmb: 623.festivaldestempliersendurancetrail.2021
+        distance_km: 108.5
+        elevation_gain: 4840
+  templiers-vo2-trail:
+    name: "VO2 Trail"
+    distance_km: 17.1
+    elevation_gain: 708
+    editions:
+      2026:
+        utmb: 4270.festivaldestempliersvo2trail.2026
+      2025:
+        utmb: 4270.festivaldestempliersvo2trail.2025
+      2024:
+        utmb: 4270.festivaldestempliersvo2trail.2024
+      2023:
+        utmb: 4270.festivaldestempliersvo2trail.2023
+      2022:
+        utmb: 4270.festivaldestempliersvo2trail.2022
+        distance_km: 17.8
+      2021:
+        utmb: 4270.festivaldestempliersvo2trail.2021
+        distance_km: 19.2
+        elevation_gain: 810

@@ -1,0 +1,14 @@
+name: "Trail Glazig"
+country: FR
+races:
+  trail-glazig-28k:
+    name: "Trail Glazig 28 km"
+    distance_km: 28
+    elevation_gain: 501
+    editions:
+      2026:
+        utmb: 53518.trailglazig28k.2026
+      2025:
+        utmb: 53518.trailglazigtrailglazig25k.2025
+        distance_km: 25.5
+        elevation_gain: 630

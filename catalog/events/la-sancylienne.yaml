@@ -1,0 +1,10 @@
+name: "La Sancylienne"
+country: FR
+races:
+  ronde-de-chaudefour:
+    name: "Ronde de Chaudefour"
+    distance_km: 16.9
+    elevation_gain: 1030
+    editions:
+      2026:
+        utmb: 60198.lasancyliennerondedechaudefour.2026
