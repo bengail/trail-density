@@ -7,6 +7,7 @@
 //                                 density curve, index histogram, depth counts and top 10
 //   site/public/data/placement.json      every finisher's score at each race's latest complete edition, for "Et moi ?"
 //   site/public/data/athletes.json       every runner with a top 10 in the catalog (search, duels)
+//   site/public/data/performances/<year>.json  every strong result of a season, for the runner rankings
 //   site/public/data/athletes/<id>.json  one runner's catalog results and most frequent rivals
 //
 // Each edition has a primary source (ITRA, else UTMB, else legacy) whose blocks are also copied to edition.M / .F;
@@ -25,6 +26,9 @@ const HIST = { start: 300, step: 20, bins: 33 };          // 300–960; lower sc
 const DEPTH_THRESHOLDS = [800, 750, 700, 650];
 const MIN_FOR_RCI10 = 10;
 const PLACEMENT_SCALES = ["itra", "utmb"];                // legacy lists are cut at 249 rows, so places would be wrong
+
+// Runner rankings keep the results from these scores up, top 10 or not. A woman's 500 is about 650 on the men's scale.
+const PERFORMANCE_MIN = { M: 650, F: 500 };
 
 // Regions (e.g. QC) live in the catalog only, not in the database.
 const regionByEvent = new Map((await loadCatalog()).events.map(ev => [ev.id, ev.region]));
@@ -56,7 +60,7 @@ try {
     const set = setById.get(r.result_set_id), ed = editionById.get(set.edition_id);
     Object.assign(r, { edition_id: set.edition_id, source: set.source, race_id: ed.race_id, year: ed.year });
   }
-  const { athletes, conflicts } = buildAthletes(results, await loadAthleteAliases());
+  const { athletes, others, conflicts } = buildAthletes(results, await loadAthleteAliases());
   const setsByEdition = groupBy(sets, s => s.edition_id);
   const statsByKey = new Map(stats.map(s => [`${s.edition_id}|${s.source}|${s.gender}`, s]));
 
@@ -133,6 +137,7 @@ try {
   bytes += await write("placement.json", [...races.values()].map(r => ({
     id: r.id, name: r.name, country: r.country, format: r.format, scales: placement.get(r.id),
   })));
+  bytes += await writePerformances([...athletes, ...others], races);
   bytes += await writeAthletes(athletes, races);
   console.log(`${races.size} races, ${editions.length} editions, ${athletes.length} athletes → site/public/data (${Math.round(bytes / 1024)} KB)`);
   if (conflicts.length) console.log(`  ${conflicts.length} result rows share an athlete's name in the same race (homonyms, flagged on their page)`);
@@ -164,6 +169,29 @@ async function writeAthletes(athletes, races) {
   }
   list.sort((a, b) => b[5] - a[5] || b[4] - a[4] || a[1].localeCompare(b[1]));
   return bytes + await write("athletes.json", list);
+}
+
+// performances/<year>.json: { M, F } → [name, nat, runner page id or "", race, place, ITRA score, UTMB score],
+// best first. A score under the minimum is null; race names and formats are in index.json.
+async function writePerformances(people, races) {
+  await fs.mkdir(path.join(OUT, "performances"), { recursive: true });
+  const years = new Map();
+  for (const p of people) {
+    const kept = v => (v != null && v >= PERFORMANCE_MIN[p.gender] ? Math.round(v) : null);
+    for (const r of p.results) {
+      const itra = kept(r.itra), utmb = kept(r.utmb);
+      if ((itra == null && utmb == null) || !races.has(r.race)) continue;
+      const y = years.get(r.year) ?? years.set(r.year, { M: [], F: [] }).get(r.year);
+      y[p.gender].push([p.name, p.nat, p.id ?? "", r.race, r.rank, itra, utmb]);
+    }
+  }
+  const top = r => Math.max(r[5] ?? 0, r[6] ?? 0);
+  let bytes = 0;
+  for (const [year, y] of years) {
+    for (const g of ["M", "F"]) y[g].sort((a, b) => top(b) - top(a) || a[0].localeCompare(b[0]) || a[3].localeCompare(b[3]));
+    bytes += await write(`performances/${year}.json`, y);
+  }
+  return bytes;
 }
 
 function isPartial(set) {

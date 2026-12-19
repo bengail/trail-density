@@ -108,38 +108,7 @@ export function buildAthletes(rows, aliases = []) {
   const usedIds = new Set();
   // Most results first, so the best-known runner keeps the plain id when two share a name.
   for (const rs of [...rowsOf.values()].sort((a, b) => b.length - a.length)) {
-    // One row per edition and source: a second one is a homonym in the same race.
-    const bySet = new Map();
-    for (const r of rs) {
-      const k = `${r.edition_id}|${r.source}`;
-      const cur = bySet.get(k);
-      if (!cur) bySet.set(k, r);
-      else {
-        conflicts.push(`${r.edition_id} [${r.source}] ${r.runner} / ${cur.runner}`);
-        if ((r.gender_rank ?? 1e9) < (cur.gender_rank ?? 1e9)) bySet.set(k, r);
-      }
-    }
-    const byEdition = new Map();
-    for (const r of bySet.values()) push(byEdition, r.edition_id, r);
-
-    const results = [...byEdition.values()].map(set => {
-      set.sort((a, b) => SOURCE_PRIORITY.indexOf(a.source) - SOURCE_PRIORITY.indexOf(b.source));
-      const main = set[0];
-      const scale = s => set.find(r => (s === "itra" ? r.source !== "utmb" : r.source === "utmb"))?.index ?? null;
-      return {
-        race: main.race_id, year: main.year, edition: main.edition_id,
-        rank: main.gender_rank ?? null, time_s: main.time_s ?? null,
-        itra: scale("itra"), utmb: scale("utmb"),
-      };
-    }).sort((a, b) => b.year - a.year || a.race.localeCompare(b.race));
-
-    // Name: the most frequent spelling, ITRA's preferred on ties.
-    const counts = new Map();
-    for (const r of rs) if (!maskedFirst(r.runner)) counts.set(r.runner, (counts.get(r.runner) ?? 0) + (r.source === "itra" ? 1.1 : 1));
-    const name = displayName([...counts].sort((a, b) => b[1] - a[1])[0][0]);
-    const nats = new Map();
-    for (const r of rs) if (r.nationality?.trim()) nats.set(r.nationality.trim(), (nats.get(r.nationality.trim()) ?? 0) + 1);
-    const nat = [...nats].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+    const { name, nat, results, homonyms } = record(rs, conflicts);
 
     let id = slug(name) || "runner";
     if (usedIds.has(id)) id = `${id}-${(nat ?? rs[0].gender).toLowerCase()}`;
@@ -147,14 +116,59 @@ export function buildAthletes(rows, aliases = []) {
     usedIds.add(id);
 
     const athlete = { id, name, gender: rs[0].gender, nat, results };
-    if (bySet.size < rs.length) athlete.homonyms = true;
+    if (homonyms) athlete.homonyms = true;
     for (const r of rs) {
       r.athlete = id;
       if (maskedFirst(r.runner)) r.runner = name;      // the top 10 tables show the real name
     }
     athletes.push(athlete);
   }
-  return { athletes, conflicts };
+
+  // Everyone else (never in a top 10), for the runner rankings: no page, so no id.
+  const otherRows = new Map();
+  for (const r of named) if (!r.athlete && !maskedFirst(r.runner)) push(otherRows, find(r.key), r);
+  const others = [...otherRows.values()].map(rs => {
+    const { name, nat, results } = record(rs);
+    return { name, gender: rs[0].gender, nat, results };
+  });
+  return { athletes, others, conflicts };
+}
+
+// One runner's rows → display name, nationality and one result per edition, newest first.
+function record(rs, conflicts = null) {
+  // One row per edition and source: a second one is a homonym in the same race.
+  const bySet = new Map();
+  for (const r of rs) {
+    const k = `${r.edition_id}|${r.source}`;
+    const cur = bySet.get(k);
+    if (!cur) bySet.set(k, r);
+    else {
+      conflicts?.push(`${r.edition_id} [${r.source}] ${r.runner} / ${cur.runner}`);
+      if ((r.gender_rank ?? 1e9) < (cur.gender_rank ?? 1e9)) bySet.set(k, r);
+    }
+  }
+  const byEdition = new Map();
+  for (const r of bySet.values()) push(byEdition, r.edition_id, r);
+
+  const results = [...byEdition.values()].map(set => {
+    set.sort((a, b) => SOURCE_PRIORITY.indexOf(a.source) - SOURCE_PRIORITY.indexOf(b.source));
+    const main = set[0];
+    const scale = s => set.find(r => (s === "itra" ? r.source !== "utmb" : r.source === "utmb"))?.index ?? null;
+    return {
+      race: main.race_id, year: main.year, edition: main.edition_id,
+      rank: main.gender_rank ?? null, time_s: main.time_s ?? null,
+      itra: scale("itra"), utmb: scale("utmb"),
+    };
+  }).sort((a, b) => b.year - a.year || a.race.localeCompare(b.race));
+
+  // Name: the most frequent spelling, ITRA's preferred on ties.
+  const counts = new Map();
+  for (const r of rs) if (!maskedFirst(r.runner)) counts.set(r.runner, (counts.get(r.runner) ?? 0) + (r.source === "itra" ? 1.1 : 1));
+  const name = displayName([...counts].sort((a, b) => b[1] - a[1])[0][0]);
+  const nats = new Map();
+  for (const r of rs) if (r.nationality?.trim()) nats.set(r.nationality.trim(), (nats.get(r.nationality.trim()) ?? 0) + 1);
+  const nat = [...nats].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  return { name, nat, results, homonyms: bySet.size < rs.length };
 }
 
 // The runners an athlete met most often (same edition, same gender), with how often each finished ahead.

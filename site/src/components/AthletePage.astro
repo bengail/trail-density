@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import RunnerRankings from "./RunnerRankings.astro";
 import "../styles/athletes.css";
 import { loadAthletes } from "../lib/data";
 import { mostTop10 } from "../lib/athletes";
@@ -14,6 +15,11 @@ const entries = loadAthletes();
   <div class="wrap runners athlete" data-lang={lang}>
     <section class="intro">
       <p class="eyebrow"><a href={athletePath(lang)}>{s.athletes_title}</a> · <a data-duel href={duelPath(lang)}>{s.duel_title}</a></p>
+    </section>
+
+    <RunnerRankings lang={lang} />
+
+    <section id="find">
       <div class="race-search find">
         <input type="search" placeholder={s.athlete_search} aria-label={s.athlete_search} autocomplete="off" />
         <ul class="matches search-matches" role="listbox" hidden></ul>
@@ -22,7 +28,7 @@ const entries = loadAthletes();
 
     <div data-view>
       <section>
-        <h1>{s.athletes_title}</h1>
+        <h2>{s.athletes_title}</h2>
         <p class="muted lede">{s.athletes_sub}</p>
       </section>
       <section class="pair">
@@ -42,8 +48,11 @@ const entries = loadAthletes();
 </Base>
 
 <script is:inline>
-  // Avoid showing the landing list for a moment when the URL names a runner.
-  if (new URLSearchParams(location.search).get("a")) document.querySelector(".athlete [data-view]").classList.add("loading");
+  // Avoid showing the landing page (ranking, list) for a moment when the URL names a runner.
+  if (new URLSearchParams(location.search).get("a")) {
+    document.querySelector(".athlete [data-view]").classList.add("loading");
+    document.querySelector(".athlete [data-ranking]").hidden = true;
+  }
 </script>
 
 <script>
@@ -61,6 +70,7 @@ const entries = loadAthletes();
 
   async function show(id: string, push = false) {
     view.classList.add("loading");
+    root.querySelector<HTMLElement>("[data-ranking]")!.hidden = true;
     const res = await fetch(`/data/athletes/${encodeURIComponent(id)}.json`);
     if (!res.ok) {
       view.innerHTML = `<p class="card muted">${esc(s.athlete_missing)}</p>`;
