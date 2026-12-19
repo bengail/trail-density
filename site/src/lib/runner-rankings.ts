@@ -1,22 +1,23 @@
-// Runner rankings (runners page): each runner's best race score, or the mean of their best three, filtered by
-// season, nationality, format and race country. Shared by the build (default view) and the browser (filters).
+// Runner rankings (runners page): each runner's best race score, the mean of their best three, or every performance
+// (a runner may then hold several lines), filtered by season, nationality, format and race country. Shared by the build (default view) and the browser (filters).
 // Data: data/performances/<year>.json, written by scripts/export.mjs.
 import { normalize, normalizationFor } from "../../../scripts/lib/stats.mjs";
 import { athletePath, countryName, flag, fmtNum, type Lang } from "./i18n";
 import { esc, place } from "./athletes";
 import type { Format, Gender, Performance, Performances, RaceSummary, Scale } from "./types";
 
-export type By = "best" | "mean3";
+export type By = "best" | "mean3" | "all";
 export interface Filters { season: number | "all"; nat: string; format: string; country: string; by: By }
 export const PAGE = 10, MORE = 40;
 
 export const TEXT = {
   fr: {
     title: "Classement des coureurs",
-    sub: "Qui a signé les meilleures courses de la saison ? Un coureur par ligne, avec son meilleur score de course.",
+    sub: "Qui a signé les meilleures courses de la saison ? Une ligne par coureur, ou toutes les performances, même plusieurs de la même personne.",
     nat: "Nationalité", country: "Course courue en", by: "Critère", every_season: "Toutes les saisons",
-    anyone: "Toutes", anywhere: "Tous les pays", best: "Meilleur score", mean3: "Moyenne des 3 meilleurs",
+    anyone: "Toutes", anywhere: "Tous les pays", best: "Meilleur score", mean3: "Moyenne des 3 meilleurs", all: "Toutes les performances",
     count: (n: string, g: Gender, min: number) => `${n} ${g === "F" ? "classée" : "classé"}${n === "0" || n === "1" ? "" : "s"} · scores de ${min} et plus`,
+    count_all: (n: string, min: number) => `${n} performance${n === "0" || n === "1" ? "" : "s"} · scores de ${min} et plus`,
     more: "Voir la suite", find: "Chercher un coureur ↓", none: "Personne avec ces critères. Élargissez la saison ou le format.",
     none3: "Personne n'a trois scores avec ces critères. Essayez le meilleur score ou toutes les saisons.",
     mapped: "ramené", failed: "Le classement n'a pas pu être chargé.",
@@ -24,10 +25,11 @@ export const TEXT = {
   },
   en: {
     title: "Runner rankings",
-    sub: "Who ran the best races of the season? One line per runner, with their best race score.",
+    sub: "Who ran the best races of the season? One line per runner, or every performance, even several by the same person.",
     nat: "Nationality", country: "Race held in", by: "Ranked by", every_season: "All seasons",
-    anyone: "All", anywhere: "All countries", best: "Best score", mean3: "Mean of best 3",
+    anyone: "All", anywhere: "All countries", best: "Best score", mean3: "Mean of best 3", all: "All performances",
     count: (n: string, _g: Gender, min: number) => `${n} ranked · scores of ${min} and up`,
+    count_all: (n: string, min: number) => `${n} performance${n === "1" ? "" : "s"} · scores of ${min} and up`,
     more: "Show more", find: "Find a runner ↓", none: "Nobody matches. Try a wider season or format.",
     none3: "Nobody has three scores here. Try the best score, or all seasons.",
     mapped: "mapped", failed: "The ranking could not be loaded.",
@@ -61,7 +63,8 @@ const keyOf = (r: Performance) => r[2] || `${r[0]}|${r[1]}`;
 export function rankRunners(data: Seasons, races: Map<string, RaceSummary>, g: Gender, scale: Scale, f: Filters): RunnerRow[] {
   const runners = new Map<string, { row: Performance; perfs: Perf[] }>();
   for (const { row, perf } of matching(data, races, g, scale, f)) {
-    const k = keyOf(row), cur = runners.get(k);
+    // Every performance: one line each, whoever ran it.
+    const k = f.by === "all" ? String(runners.size) : keyOf(row), cur = runners.get(k);
     if (cur) cur.perfs.push(perf); else runners.set(k, { row, perfs: [perf] });
   }
   const size = f.by === "mean3" ? 3 : 1;
@@ -75,7 +78,7 @@ export function rankRunners(data: Seasons, races: Map<string, RaceSummary>, g: G
       mapped: mean(top.map(p => normalize(p.score, normalizationFor(scale, g)))),
     });
   }
-  rows.sort((a, b) => b.value - a.value || a.name.localeCompare(b.name));
+  rows.sort((a, b) => b.value - a.value || a.name.localeCompare(b.name) || b.perfs[0].year - a.perfs[0].year);
   rows.forEach((r, i) => { r.pos = i && rows[i - 1].value === r.value ? rows[i - 1].pos : i + 1; });   // ties share a place
   return rows;
 }
@@ -101,7 +104,8 @@ export function runnerList(lang: Lang, rows: RunnerRow[], g: Gender, f: Filters,
   if (!rows.length) return `<p class="empty muted">${f.by === "mean3" ? s.none3 : s.none}</p>`;
   const fmt = (v: number) => (f.by === "mean3" ? fmtNum(lang, v, 1) : String(Math.round(v)));
   const meta = (p: Perf) => `${esc(p.race.name)}${f.season === "all" ? ` ${p.year}` : ""}${p.rank == null ? "" : ` (${place(lang, p.rank, g)})`}`;
-  return `<p class="muted sub">${s.count(rows.length.toLocaleString(lang === "fr" ? "fr-CA" : "en-US"), g, MIN[g])}</p>
+  const n = rows.length.toLocaleString(lang === "fr" ? "fr-CA" : "en-US");
+  return `<p class="muted sub">${f.by === "all" ? s.count_all(n, MIN[g]) : s.count(n, g, MIN[g])}</p>
   <ol class="ranking people ${g.toLowerCase()}">${rows.slice(0, limit).map(r => `
     <li>
       <span class="pos num">${r.pos}</span>
