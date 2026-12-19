@@ -1,0 +1,166 @@
+---
+import { loadIndex, loadPerformances } from "../lib/data";
+import { defaultSeason, seasons } from "../lib/rankings";
+import { DEFAULT_SCALE } from "../lib/scale";
+import { TEXT, rankRunners, runnerList, countryOptions, raceMap, type Filters } from "../lib/runner-rankings";
+import { t, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang), x = TEXT[lang];
+const races = loadIndex().races, byId = raceMap(races);
+const season = defaultSeason(races);
+const f: Filters = { season, nat: "", format: "all", country: "", by: "best" };
+const data = new Map([[season, loadPerformances(season)]]);
+const formats = ["vertical", "short", "medium", "long", "ultra"] as const;
+// As a string: Astro drops the closing tag of a <select set:html>, and the rest of the filters with it.
+const menu = (k: "nat" | "country") => `<select name="${k}">${countryOptions(lang, data, byId, DEFAULT_SCALE, f, k)}</select>`;
+---
+<div class="runner-ranking" data-ranking data-lang={lang}>
+  <section>
+    <h1>{x.title}</h1>
+    <p class="muted lede">{x.sub} <a href="#find">{x.find}</a></p>
+  </section>
+  <section class="filters">
+    <label class="filter"><span class="eyebrow">{s.season}</span>
+      <select name="season">
+        {seasons(races).map(y => <option value={y} selected={y === season}>{y}</option>)}
+        <option value="all">{x.every_season}</option>
+      </select>
+    </label>
+    <label class="filter"><span class="eyebrow">{x.nat}</span>
+      <Fragment set:html={menu("nat")} />
+    </label>
+    <label class="filter"><span class="eyebrow">{x.country}</span>
+      <Fragment set:html={menu("country")} />
+    </label>
+    <div class="filter"><span class="eyebrow">{s.format_filter}</span>
+      <div class="seg" role="group" aria-label={s.format_filter}>
+        <button type="button" data-format="all" aria-pressed="true">{s.all_formats}</button>
+        {formats.map(k => <button type="button" data-format={k} aria-pressed="false">{s.format_label[k]}</button>)}
+      </div>
+    </div>
+    <div class="filter"><span class="eyebrow">{x.by}</span>
+      <div class="seg" role="group" aria-label={x.by}>
+        <button type="button" data-by="best" aria-pressed="true">{x.best}</button>
+        <button type="button" data-by="mean3" aria-pressed="false">{x.mean3}</button>
+      </div>
+    </div>
+  </section>
+  <section class="pair" data-lists>
+    {(["F", "M"] as const).map(g => (
+      <div class="card">
+        <h2 class={`g-title ${g.toLowerCase()}`}>{g === "F" ? s.women : s.men}</h2>
+        <div data-list={g} aria-live="polite"><Fragment set:html={runnerList(lang, rankRunners(data, byId, g, DEFAULT_SCALE, f), g, f)} /></div>
+      </div>
+    ))}
+  </section>
+  <p class="muted note">{x.note}</p>
+</div>
+
+<style>
+  .runner-ranking { display: grid; gap: 22px; }
+  .runner-ranking[hidden] { display: none; }   /* a runner's page; display: grid would win otherwise */
+  .runner-ranking > * { min-width: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 14px 16px; align-items: flex-end; }
+  .filter { display: grid; gap: 6px; min-width: 0; }
+  .filter :global(select) {
+    font: 600 14px var(--font); color: var(--text); background: var(--surface); max-width: 210px;
+    border: 1px solid var(--border); border-radius: var(--radius-s); padding: 7px 10px;
+  }
+  [data-lists].loading { opacity: 0.4; }
+  /* Rows are injected in the browser too, hence :global. */
+  .runner-ranking :global(.people li) { grid-template-columns: 2em minmax(0, 1fr) auto; align-items: baseline; }
+  .runner-ranking :global(.people .name) { display: block; }
+  .runner-ranking :global(.people .name a) { text-decoration: none; }
+  .runner-ranking :global(.people .name a:hover) { text-decoration: underline; }
+  .runner-ranking :global(.people .value small) { display: block; font-size: 11px; font-weight: 500; color: var(--text-2); }
+  .runner-ranking :global(button.more) { background: none; border: 0; padding: 10px 0 0; cursor: pointer; font-family: var(--font); }
+  @media (max-width: 560px) {
+    .filters label.filter { flex: 1 1 40%; }
+    .filter :global(select) { width: 100%; max-width: none; }
+  }
+</style>
+
+<script>
+  import { defaultSeason } from "../lib/rankings";
+  import { currentScale, onScaleChange, withScale, DEFAULT_SCALE } from "../lib/scale";
+  import { TEXT, PAGE, MORE, rankRunners, runnerList, countryOptions, raceMap, type Filters, type Seasons } from "../lib/runner-rankings";
+  import type { Lang } from "../lib/i18n";
+  import type { Gender, Index, Performances } from "../lib/types";
+
+  // Filters re-rank in the browser; the state lives in the URL (?season=all&nat=CA&country=FR&format=ultra&by=mean3).
+  // A season's file is loaded when it is first needed, all of them for "all seasons".
+  const root = document.querySelector<HTMLElement>("[data-ranking]")!;
+  const lang = root.dataset.lang as Lang;
+  const lists = root.querySelector<HTMLElement>("[data-lists]")!;
+  const pick = (name: string) => root.querySelector<HTMLSelectElement>(`select[name=${name}]`)!;
+  const q = new URLSearchParams(location.search);
+  const known = [...pick("season").options].map(o => o.value);
+  let season = known.includes(q.get("season") ?? "") ? q.get("season") : null;        // null: the scale's default
+  const code = (v: string | null) => (/^[A-Z]{2}$/.test(v ?? "") ? v! : "");
+  const f: Filters = {
+    season: "all", nat: code(q.get("nat")), country: code(q.get("country")),
+    format: root.querySelector(`[data-format="${CSS.escape(q.get("format") ?? "")}"]`) ? q.get("format")! : "all",
+    by: q.get("by") === "mean3" ? "mean3" : "best",
+  };
+  const limit: Record<Gender, number> = { F: PAGE, M: PAGE };
+  const cache: Seasons = new Map();
+  let index: Index | null = null, turn = 0;
+
+  const getJson = async (url: string) => { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); };
+
+  async function render(push = true) {
+    const mine = ++turn;                       // a slower, older request must not overwrite a newer choice
+    lists.classList.add("loading");
+    try {
+      index ??= await getJson("/data/index.json") as Index;
+      const scale = currentScale();
+      const chosen = season === "all" ? "all" : season ? Number(season) : defaultSeason(index.races, scale);
+      const years = chosen === "all" ? known.filter(y => y !== "all").map(Number) : [chosen];
+      await Promise.all(years.filter(y => !cache.has(y)).map(async y => {
+        // A season may have no strong result at all, so no file.
+        const r = await fetch(`/data/performances/${y}.json`);
+        if (!r.ok && r.status !== 404) throw new Error(String(r.status));
+        cache.set(y, r.ok ? await r.json() as Performances : { M: [], F: [] });
+      }));
+      if (mine !== turn) return;
+      f.season = chosen;
+      const races = raceMap(index.races);
+      for (const g of ["F", "M"] as const) root.querySelector(`[data-list=${g}]`)!.innerHTML = runnerList(lang, rankRunners(cache, races, g, scale, f), g, f, limit[g]);
+      for (const k of ["nat", "country"] as const) pick(k).innerHTML = countryOptions(lang, cache, races, scale, f, k);
+      pick("season").value = String(chosen);
+      root.querySelectorAll<HTMLElement>("[data-format]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.format === f.format)));
+      root.querySelectorAll<HTMLElement>("[data-by]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.by === f.by)));
+      if (push) {
+        const p = new URLSearchParams();
+        if (season) p.set("season", season);
+        if (f.nat) p.set("nat", f.nat);
+        if (f.country) p.set("country", f.country);
+        if (f.format !== "all") p.set("format", f.format);
+        if (f.by !== "best") p.set("by", f.by);
+        withScale(p);
+        history.replaceState(null, "", p.size ? `?${p}` : location.pathname);
+      }
+    } catch {
+      if (mine === turn) for (const el of root.querySelectorAll("[data-list]")) el.innerHTML = `<p class="empty muted">${TEXT[lang].failed}</p>`;
+    } finally {
+      if (mine === turn) lists.classList.remove("loading");
+    }
+  }
+
+  const change = (set: () => void) => { set(); limit.F = limit.M = PAGE; render(); };
+  pick("season").addEventListener("change", e => change(() => { season = (e.target as HTMLSelectElement).value; }));
+  for (const k of ["nat", "country"] as const) pick(k).addEventListener("change", e => change(() => { f[k] = (e.target as HTMLSelectElement).value; }));
+  root.addEventListener("click", e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("button");
+    if (b?.dataset.format) change(() => { f.format = b.dataset.format!; });
+    else if (b?.dataset.by) change(() => { f.by = b.dataset.by as Filters["by"]; });
+    else if (b?.dataset.more) { limit[b.dataset.more as Gender] += MORE; render(false); }
+  });
+  // A runner's page (?a=) has no ranking.
+  if (!q.get("a")) {
+    onScaleChange(() => render());
+    if (season || f.nat || f.country || f.format !== "all" || f.by !== "best" || currentScale() !== DEFAULT_SCALE) render(false);
+  }
+</script>

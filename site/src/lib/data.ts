@@ -2,7 +2,7 @@
 // The same files are served to the browser under /data/.
 import fs from "node:fs";
 import path from "node:path";
-import type { Athlete, AthleteEntry, Gender, Index, PlacementRace, Podiums, Race, RaceSummary, Scale } from "./types";
+import type { Athlete, AthleteEntry, Gender, Index, Performances, PlacementRace, Podiums, Race, RaceSummary, Scale } from "./types";
 import { onScale } from "./rankings";
 
 const DATA_DIR = path.resolve("public/data");
@@ -18,6 +18,10 @@ export function loadRace(id: string): Race {
 
 export function loadPodiums(): Podiums {
   return JSON.parse(fs.readFileSync(path.join(DATA_DIR, "canada-podiums.json"), "utf8"));
+}
+
+export function loadPerformances(year: number): Performances {
+  return JSON.parse(fs.readFileSync(path.join(DATA_DIR, "performances", `${year}.json`), "utf8"));
 }
 
 export function loadPlacement(): PlacementRace[] {

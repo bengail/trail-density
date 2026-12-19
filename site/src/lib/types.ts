@@ -120,3 +120,6 @@ export interface Athlete {
 }
 // athletes.json: one row per athlete, most top 10s first.
 export type AthleteEntry = [id: string, name: string, gender: Gender, nat: string | null, starts: number, top10: number, wins: number];
+// performances/<year>.json: results from a minimum score up (see PERFORMANCE_MIN in scripts/export.mjs), best first.
+export type Performance = [name: string, nat: string | null, id: string, race: string, rank: number | null, itra: number | null, utmb: number | null];
+export type Performances = Record<Gender, Performance[]>;

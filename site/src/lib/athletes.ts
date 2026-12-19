@@ -7,7 +7,7 @@ export const esc = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;")
 const fold = (x: string) => x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 // Places agree with the runner: "1er" for a man, "1re" for a woman.
-function place(lang: Lang, n: number, g: Gender) {
+export function place(lang: Lang, n: number, g: Gender) {
   if (lang === "fr") return n === 1 ? (g === "F" ? "1re" : "1er") : `${n}e`;
   const s = ["th", "st", "nd", "rd"], v = n % 100;
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
