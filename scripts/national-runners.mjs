@@ -1,12 +1,15 @@
 // Best runners of a country on UTMB (official ranking by UTMB Index), with every scored race of each.
-//   node scripts/national-runners.mjs CA [--top 150] --out file.json
+//   node scripts/national-runners.mjs CA [--top 150] [--out file.json]      default: data/national/CA.json, which the
+//   export turns into the Canada page's runner list (then: pnpm run export)
 // Cached per day in data/raw/utmb-runners/.
 import { parseArgs } from "node:util";
 import fs from "node:fs/promises";
+import path from "node:path";
 import { openSession, getUtmbToken } from "./lib/session.mjs";
 import { cached } from "./lib/cache.mjs";
 const { values: o, positionals: [nat] } = parseArgs({ allowPositionals: true, options: { top: { type: "string", default: "150" }, out: { type: "string" } } });
-if (!/^[A-Z]{2}$/.test(nat ?? "") || !o.out) { console.error("Usage: node scripts/national-runners.mjs CA [--top 150] --out file.json"); process.exit(1); }
+if (!/^[A-Z]{2}$/.test(nat ?? "")) { console.error("Usage: node scripts/national-runners.mjs CA [--top 150] [--out file.json]"); process.exit(1); }
+o.out ??= `data/national/${nat}.json`;
 const day = new Date().toISOString().slice(0, 10), top = Number(o.top), t0 = Date.now();
 const ctx = await openSession({ headless: true });
 let token; try { token = await getUtmbToken(ctx); } finally { await ctx.close(); }
@@ -46,5 +49,6 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       .sort((a, b) => b.score - a.score);
   }
 }));
-await fs.writeFile(o.out, JSON.stringify({ nat, day, runners }, null, 1));
+await fs.mkdir(path.dirname(o.out), { recursive: true });
+await fs.writeFile(o.out, JSON.stringify({ nat, day, runners }).replaceAll('{"rank":', '\n{"rank":'));   // one runner per line, for readable diffs
 console.log(`${runners.length} runners, ${runners.reduce((s, r) => s + r.races.length, 0)} scored races, ${Math.round((Date.now() - t0) / 1000)} s`);

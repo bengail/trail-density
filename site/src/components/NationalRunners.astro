@@ -1,0 +1,92 @@
+---
+import fs from "node:fs";
+import { loadAthletes } from "../lib/data";
+import { TEXT, linkRunners, nationalList, type National } from "../lib/national-runners";
+import { t, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang), x = TEXT[lang];
+const FILE = "public/data/canada-runners.json";
+const data: National | null = fs.existsSync(FILE) ? linkRunners(JSON.parse(fs.readFileSync(FILE, "utf8")), loadAthletes(), "CA") : null;
+const day = data && new Date(`${data.day}T12:00:00Z`).toLocaleDateString(lang === "fr" ? "fr-CA" : "en-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const sorts = ["index", "mean3", "best"] as const;
+---
+{data && (
+  <section class="national" id="coureurs" data-national data-lang={lang}>
+    <div class="head">
+      <h2>{x.title}</h2>
+      <p class="muted sub">{x.sub(data.runners.filter(r => r.sex === "F").length, day!)}</p>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label={x.by}>
+        {sorts.map(k => <button type="button" data-sort-by={k} aria-pressed={String(k === "index")}>{x[k]}</button>)}
+      </div>
+      <a class="csv" href="/data/canada-runners.csv" download="canadiens-utmb.csv">{x.csv} ↓</a>
+    </div>
+    <div class="pair">
+      {(["F", "M"] as const).map(g => (
+        <div class="card">
+          <h3 class={`g-title ${g.toLowerCase()}`}>{g === "F" ? s.women : s.men}</h3>
+          <div data-people={g}><Fragment set:html={nationalList(lang, data, g, "index")} /></div>
+        </div>
+      ))}
+    </div>
+    <p class="muted note">{x.note}</p>
+    <script type="application/json" data-links set:html={JSON.stringify(Object.fromEntries(data.runners.filter(r => r.id).map(r => [r.uri, r.id])))} is:inline></script>
+  </section>
+)}
+
+<style>
+  .national { display: grid; gap: 16px; margin-top: 40px; }
+  .national > * { min-width: 0; }
+  .national h2, .national .sub { margin: 0; }
+  .national .sub { margin-top: 6px; max-width: 70ch; }
+  .tools { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; }
+  .csv { font-weight: 600; font-size: 14px; }
+  /* Rows are injected in the browser too, hence :global. */
+  .national :global(.people > li) { grid-template-columns: 2em minmax(0, 1fr) auto; align-items: baseline; }
+  .national :global(.people .name a) { text-decoration: none; }
+  .national :global(.people .name a:hover) { text-decoration: underline; }
+  .national :global(summary) { font: 500 11.5px var(--mono); color: var(--text-2); cursor: pointer; padding: 3px 0; }
+  .national :global(details .eyebrow) { margin: 8px 0 4px; }
+  .national :global(.best) { list-style: none; margin: 0 0 6px; padding: 0; font-size: 13px; }
+  .national :global(.best li) { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); padding: 3px 0; }
+  .national :global(.ext) { font-size: 12.5px; }
+  .national :global(button.more) { background: none; border: 0; padding: 10px 0 0; cursor: pointer; font-family: var(--font); }
+  @media print { .tools, .national :global(button.more) { display: none; } }
+</style>
+
+<script>
+  import { TEXT, PAGE, MORE, nationalList, type National, type RunnerSort } from "../lib/national-runners";
+  import type { Lang } from "../lib/i18n";
+  import type { Gender } from "../lib/types";
+
+  const root = document.querySelector<HTMLElement>("[data-national]");
+  if (root) {
+    const lang = root.dataset.lang as Lang;
+    const limit: Record<Gender, number> = { F: PAGE, M: PAGE };
+    let by: RunnerSort = "index", data: Promise<National> | null = null;
+    // The full list is loaded on the first click; links to runner pages were worked out at build time.
+    const load = () => (data ??= fetch("/data/canada-runners.json").then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((d: National) => {
+      const links = JSON.parse(root.querySelector("[data-links]")!.textContent!);
+      for (const r of d.runners) r.id = links[r.uri];
+      return d;
+    }));
+    async function render() {
+      try {
+        const d = await load();
+        for (const g of ["F", "M"] as const) root!.querySelector(`[data-people=${g}]`)!.innerHTML = nationalList(lang, d, g, by, limit[g]);
+        root!.querySelectorAll<HTMLElement>("[data-sort-by]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sortBy === by)));
+      } catch {
+        data = null;
+        for (const el of root!.querySelectorAll("[data-people]")) el.innerHTML = `<p class="empty muted">${TEXT[lang].failed}</p>`;
+      }
+    }
+    root.addEventListener("click", e => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>("button");
+      if (b?.dataset.sortBy) { by = b.dataset.sortBy as RunnerSort; limit.F = limit.M = PAGE; render(); }
+      else if (b?.dataset.more) { limit[b.dataset.more as Gender] += MORE; render(); }
+    });
+  }
+</script>

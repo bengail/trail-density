@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import { loadIndex, loadRace, loadPodiums } from "../lib/data";
 import { canadaView, canadaSeasons, curveTargets, curvesOf, provinces, provName, METRICS, DEFAULT_STATE } from "../lib/canada";
 import { t, canadaPath, type Lang } from "../lib/i18n";
+import NationalRunners from "./NationalRunners.astro";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -52,6 +53,7 @@ const L = lang === "fr"
     </div>
     <p class="print-only print-state" data-print-state></p>
     <div class="view" data-view><Fragment set:html={canadaView(lang, races, DEFAULT_STATE, curves, loadPodiums())} /></div>
+    <NationalRunners lang={lang} />
     <p class="print-only muted small">{L.source}</p>
   </div>
 </Base>

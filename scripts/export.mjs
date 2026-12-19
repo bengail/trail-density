@@ -140,6 +140,7 @@ try {
   })));
   bytes += await writePerformances([...athletes, ...others], races);
   bytes += await writeAthletes(athletes, races);
+  bytes += await writeNational("CA", "canada-runners");
   console.log(`${races.size} races, ${editions.length} editions, ${athletes.length} athletes → site/public/data (${Math.round(bytes / 1024)} KB)`);
   if (conflicts.length) console.log(`  ${conflicts.length} result rows share an athlete's name in the same race (homonyms, flagged on their page)`);
 } finally {
@@ -195,6 +196,27 @@ async function writePerformances(people, races) {
     bytes += await write(`performances/${year}.json`, y);
   }
   return bytes;
+}
+
+// Best runners of a country, from scripts/national-runners.mjs (UTMB, every scored race in the world, not only the
+// catalog's): <name>.json for the page, <name>.csv for download with one line per race.
+async function writeNational(nat, name) {
+  let src;
+  try { src = JSON.parse(await fs.readFile(`data/national/${nat}.json`, "utf8")); } catch (e) { if (e.code === "ENOENT") return 0; throw e; }
+  const since = `${Number(src.day.slice(0, 4)) - 3}${src.day.slice(4)}`;                 // 36 months, as the UTMB Index
+  const label = x => {
+    const [e, r] = [x.event, x.race].map(v => v.replace(/[®™]/g, "").replace(/\s+/g, " ").trim());
+    return r.toLowerCase().includes(e.toLowerCase()) ? r : `${e} – ${r}`;
+  };
+  const runners = src.runners.map(r => ({
+    name: r.name, sex: r.sex === "F" ? "F" : "M", uri: r.uri, index: r.index,
+    races: r.races.filter(x => x.date >= since).slice(0, 5).map(x => [x.score, label(x), Number(x.date.slice(0, 4)), x.place, x.of]),
+  }));
+  const cell = v => (/[",\n]/.test(String(v ?? "")) ? `"${String(v).replaceAll('"', '""')}"` : v ?? "");
+  const lines = [["rank", "name", "gender", "age_group", "utmb_index", "score", "date", "event", "race", "country", "distance_km", "elevation_gain", "time", "place", "ranked"]];
+  for (const r of src.runners) for (const x of r.races) lines.push([r.rank, r.name, r.sex === "F" ? "F" : "M", r.age, r.index, x.score, x.date, x.event, x.race, x.country, x.km, x.dplus, x.time, x.place, x.of]);
+  await fs.writeFile(path.join(OUT, `${name}.csv`), "\ufeff" + lines.map(l => l.map(cell).join(",")).join("\n"));   // BOM: Excel reads the accents
+  return write(`${name}.json`, { day: src.day, since, runners });
 }
 
 function isPartial(set) {
