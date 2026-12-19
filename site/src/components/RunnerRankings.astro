@@ -44,6 +44,7 @@ const menu = (k: "nat" | "country") => `<select name="${k}">${countryOptions(lan
       <div class="seg" role="group" aria-label={x.by}>
         <button type="button" data-by="best" aria-pressed="true">{x.best}</button>
         <button type="button" data-by="mean3" aria-pressed="false">{x.mean3}</button>
+        <button type="button" data-by="all" aria-pressed="false">{x.all}</button>
       </div>
     </div>
   </section>
@@ -102,7 +103,7 @@ const menu = (k: "nat" | "country") => `<select name="${k}">${countryOptions(lan
   const f: Filters = {
     season: "all", nat: code(q.get("nat")), country: code(q.get("country")),
     format: root.querySelector(`[data-format="${CSS.escape(q.get("format") ?? "")}"]`) ? q.get("format")! : "all",
-    by: q.get("by") === "mean3" ? "mean3" : "best",
+    by: (["mean3", "all"] as const).find(b => b === q.get("by")) ?? "best",
   };
   const limit: Record<Gender, number> = { F: PAGE, M: PAGE };
   const cache: Seasons = new Map();
