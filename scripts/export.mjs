@@ -209,7 +209,7 @@ async function writeNational(nat, name) {
     return r.toLowerCase().includes(e.toLowerCase()) ? r : `${e} – ${r}`;
   };
   const runners = src.runners.map(r => ({
-    name: r.name, sex: r.sex === "F" ? "F" : "M", uri: r.uri, index: r.index,
+    name: r.name, sex: r.sex === "F" ? "F" : "M", uri: r.uri, index: r.rank ? r.index : null,      // null: outside the UTMB ranking (see national-runners.mjs)
     races: r.races.filter(x => x.date >= since).slice(0, 5).map(x => [x.score, label(x), Number(x.date.slice(0, 4)), x.place, x.of]),
   }));
   const cell = v => (/[",\n]/.test(String(v ?? "")) ? `"${String(v).replaceAll('"', '""')}"` : v ?? "");

@@ -56,7 +56,7 @@ const { kpis } = views.find(v => v.scale === DEFAULT_SCALE)!;
 const km = race.distance_km ?? latest.distance_km;
 const dplus = race.elevation_gain ?? latest.elevation_gain;
 const meta = [
-  `${flag(race.country)} ${countryName(lang, race.country)}`,
+  race.country ? `${flag(race.country)} ${countryName(lang, race.country)}` : null,
   race.format ? s.format_label[race.format] : null,
   km ? `${fmtNum(lang, km, km % 1 ? 1 : 0)} km` : null,
   dplus ? `${fmtNum(lang, dplus)} m D+` : null,

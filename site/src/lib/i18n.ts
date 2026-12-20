@@ -370,6 +370,7 @@ export const SERIES: Record<string, string> = {
   "utmb-world-series": "UTMB World Series",
   "wmra-world-cup": "WMRA World Cup",
   "canadian-trail-championships": "Championnats canadiens",
+  "world-championships": "Championnats du monde",
 };
 
 // The article that introduced RCI.
