@@ -1,0 +1,10 @@
+name: "Twisted Fork Trail Festival"
+country: US
+races:
+  twisted-fork-30k:
+    name: "Twisted Fork 30K"
+    distance_km: 30
+    elevation_gain: 639
+    editions:
+      2025:
+        utmb: 50176.twistedforktrailfestivaltwistedfork30k.2025

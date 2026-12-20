@@ -1,0 +1,16 @@
+name: "Cursa Entreparets de Vilafranca"
+country: ES
+races:
+  cursa-entreparets:
+    name: "Cursa Entreparets de Vilafranca"
+    distance_km: 25.3
+    elevation_gain: 890
+    editions:
+      2026:
+        utmb: 37686.cursaentreparetsdevilafrancacursaentreparetsdevilafranca.2026
+      2025:
+        utmb: 37686.cursaentreparetsdevilafrancacursaentreparetsdevilafranca.2025
+      2024:
+        utmb: 37686.cursaentreparetsdevilafrancacursaentreparetsdevilafranca.2024
+      2023:
+        utmb: 37686.cursaentreparetsdevilafrancacursaentreparetsdevilafranca.2023

@@ -1,0 +1,17 @@
+name: "Grand Wuyi Trail Race"
+country: CN
+races:
+  grand-wuyi-100k:
+    name: "Grand Wuyi Trail Race 100K"
+    distance_km: 99.69
+    elevation_gain: 4192
+    editions:
+      2026:
+        utmb: 39028.grandwuyitrailrace100km.2026
+      2024:
+        utmb: 39028.grandwuyitrailrace110km.2024
+        distance_km: 108
+        elevation_gain: 4760
+      2023:
+        utmb: 39028.mt-wuyitrailrace100km.2023
+        elevation_gain: 5270

@@ -1,0 +1,12 @@
+name: "Desafío Urbión"
+country: ES
+races:
+  desafio-urbion-sky:
+    name: "Desafío Urbión Sky"
+    distance_km: 37.7
+    elevation_gain: 2700
+    editions:
+      2026:
+        utmb: 20087.desafiourbiondesafiourbionsky37k.2026
+      2021:
+        utmb: 20087.desafiourbionviidesafiourbion.2021

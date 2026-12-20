@@ -1,0 +1,16 @@
+name: "Sciacchetrail Cinque Terre"
+country: IT
+races:
+  sciacchetrail-47k:
+    name: "Sciacchetrail 47K"
+    distance_km: 46.62
+    elevation_gain: 2300
+    editions:
+      2026:
+        utmb: 49624.sciacchetrailcinqueterreultratrailsciacchetrail47km.2026
+      2025:
+        utmb: 49624.sciacchetrailcinqueterreultratrailsciacchetrail47km.2025
+        elevation_gain: 2600
+      2024:
+        utmb: 49624.sciacchetrailcinqueterreultratrailsciacchetrail47km.2024
+        elevation_gain: 2600

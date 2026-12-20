@@ -1,0 +1,10 @@
+name: "Nafarroa Xtrem"
+country: ES
+races:
+  nafarroa-xtrem-68k:
+    name: "Nafarroa Xtrem 68K"
+    distance_km: 68
+    elevation_gain: 4000
+    editions:
+      2025:
+        utmb: 48178.nafarroaxtremnafarroaxtrem68k.2025

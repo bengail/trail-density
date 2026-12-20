@@ -1,0 +1,38 @@
+name: "Penyagolosa Trails"
+country: ES
+races:
+  penyagolosa-mim:
+    name: "Penyagolosa MiM"
+    distance_km: 60
+    elevation_gain: 3300
+    editions:
+      2026:
+        utmb: 48.penyagolosatrailsmim.2026
+      2025:
+        utmb: 48.asicspenyagolosatrailsmim.2025
+      2024:
+        utmb: 48.asicspenyagolosatrailsmim.2024
+      2023:
+        utmb: 48.asicspenyagolosatrailsmim.2023
+      2022:
+        utmb: 48.penyagolosatrailsmim.2022
+      2021:
+        utmb: 48.penyagolosatrailsmim.2021
+  penyagolosa-csp:
+    name: "Penyagolosa CSP"
+    distance_km: 106
+    elevation_gain: 5600
+    editions:
+      2026:
+        utmb: 1229.penyagolosatrailscsp.2026
+      2025:
+        utmb: 1229.asicspenyagolosatrailscsp.2025
+      2024:
+        utmb: 1229.asicspenyagolosatrailscsp.2024
+      2023:
+        utmb: 1229.asicspenyagolosatrailscsp.2023
+      2022:
+        utmb: 1229.penyagolosatrailscsp.2022
+      2021:
+        utmb: 1229.penyagolosatrailscsp.2021
+        distance_km: 110.1

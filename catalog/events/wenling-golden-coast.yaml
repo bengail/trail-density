@@ -1,0 +1,27 @@
+name: "Wenling Golden Coast Run"
+country: CN
+races:
+  wenling-golden-coast-75k:
+    name: "Wenling Golden Coast 75K"
+    distance_km: 76
+    elevation_gain: 3620
+    editions:
+      2025:
+        utmb: 38168.wenlinggodencoastrun2025wenlinggoldencoasttrail75km.2025
+      2023:
+        utmb: 38168.wenlinggodencoastrunmountainrunexperiencegroup.2023
+        distance_km: 70
+        elevation_gain: 3200
+  wenling-golden-coast-55k:
+    name: "Wenling Golden Coast 55K"
+    distance_km: 56
+    elevation_gain: 2661
+    editions:
+      2025:
+        utmb: 38170.wenlinggodencoastrun2024wenlinggoldencoasttrail55km.2025
+      2023:
+        utmb: 38170.wenlinggodencoastrunwelniggoldencoasthalf.2023
+      2021:
+        utmb: 38170.wenlinggodencoastrun2024wenlinggoldencoasttrail55km.2021
+        distance_km: 53.7
+        elevation_gain: 2080

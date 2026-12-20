@@ -1,0 +1,10 @@
+name: "Cursa Tomir"
+country: ES
+races:
+  cursa-tomir:
+    name: "Cursa Tomir"
+    distance_km: 22
+    elevation_gain: 1000
+    editions:
+      2026:
+        utmb: 60584.cursatomircursatomir.2026

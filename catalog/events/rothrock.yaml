@@ -1,0 +1,10 @@
+name: "Rothrock by UTMB"
+country: US
+races:
+  rothrock-50k:
+    name: "Rothrock 50K"
+    distance_km: 53.3
+    elevation_gain: 1550
+    editions:
+      2026:
+        utmb: 58026.rothrockbyutmb50k.2026

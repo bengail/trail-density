@@ -1,0 +1,10 @@
+name: "FlettaTrail"
+country: IT
+races:
+  flettatrail:
+    name: "FlettaTrail"
+    distance_km: 20.79
+    elevation_gain: 1100
+    editions:
+      2026:
+        utmb: 63964.flettatrailflettatrail.2026

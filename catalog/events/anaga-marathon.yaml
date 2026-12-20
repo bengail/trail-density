@@ -1,0 +1,49 @@
+name: "K42 Canarias Anaga Marathon"
+country: ES
+races:
+  anaga-k42:
+    name: "K42 Canarias Anaga Marathon"
+    distance_km: 42.2
+    elevation_gain: 2365
+    editions:
+      2026:
+        utmb: 41370.k42canariasanagamarathonk42.2026
+      2025:
+        utmb: 41370.k42canariasanagamarathonk42.2025
+      2024:
+        utmb: 41370.k42canariasanagamarathonk42.2024
+      2023:
+        utmb: 41370.k42canariasanagamarathonk42.2023
+      2022:
+        utmb: 41370.k42canariasanagamarathonk42.2022
+      2021:
+        utmb: 41370.k42canariasanagamarathonk42.2021
+        distance_km: 44.6
+        elevation_gain: 2040
+  anaga-k30:
+    name: "Anaga K30"
+    distance_km: 29.5
+    elevation_gain: 2055
+    editions:
+      2026:
+        utmb: 59656.k42canariasanagamarathonk30.2026
+      2025:
+        utmb: 59656.k42canariasanagamarathonk30.2025
+  anaga-k21:
+    name: "Anaga K21"
+    distance_km: 21
+    elevation_gain: 955
+    editions:
+      2026:
+        utmb: 41372.k42canariasanagamarathonk21.2026
+      2025:
+        utmb: 41372.k42canariasanagamarathonk21.2025
+      2024:
+        utmb: 41372.k42canariasanagamarathonk21.2024
+      2023:
+        utmb: 41372.k42canariasanagamarathonk21.2023
+      2022:
+        utmb: 41372.k42canariasanagamarathonk21.2022
+      2021:
+        utmb: 41372.k42canariasanagamarathonk21.2021
+        distance_km: 20.3

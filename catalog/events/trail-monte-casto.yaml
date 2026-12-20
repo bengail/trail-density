@@ -1,0 +1,18 @@
+name: "Trail Monte Casto"
+country: IT
+races:
+  trail-monte-casto-20k:
+    name: "Trail Monte Casto 20K"
+    distance_km: 19.6
+    elevation_gain: 850
+    editions:
+      2026:
+        utmb: 2518.trailmontecasto20km.2026
+      2025:
+        utmb: 2518.trailmontecasto20km.2025
+      2023:
+        utmb: 2518.trailmontecasto20km.2023
+      2022:
+        utmb: 2518.trailmontecasto20km.2022
+      2021:
+        utmb: 2518.trailmontecasto20km.2021

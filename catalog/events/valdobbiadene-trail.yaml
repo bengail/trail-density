@@ -1,0 +1,10 @@
+name: "Valdobbiadene Trail"
+country: IT
+races:
+  valdobbiadene-trail-25k:
+    name: "Valdobbiadene Trail 25K"
+    distance_km: 24.7
+    elevation_gain: 1640
+    editions:
+      2026:
+        utmb: 55604.valdobbiadenetrailtrail25k.2026

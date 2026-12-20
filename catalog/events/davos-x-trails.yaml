@@ -1,0 +1,42 @@
+name: "Davos X-Trails"
+country: CH
+races:
+  davos-gold-run:
+    name: "Davos X-Trails Gold Run"
+    distance_km: 42.93
+    elevation_gain: 1711
+    editions:
+      2026:
+        utmb: 32140.davosx-trailsgoldrun43km.2026
+      2025:
+        utmb: 32140.davosx-trailsgoldrace43km.2025
+        elevation_gain: 1424
+      2024:
+        utmb: 32140.davosx-trailsgoldrace43km.2024
+        elevation_gain: 1424
+      2023:
+        utmb: 32140.davosx-trailsgoldrace43km.2023
+        elevation_gain: 1424
+      2022:
+        utmb: 32140.davosx-trailsgoldrace43km.2022
+        elevation_gain: 1424
+  davos-silver-run:
+    name: "Davos X-Trails Silver Run"
+    distance_km: 23.76
+    elevation_gain: 870
+    editions:
+      2026:
+        utmb: 32142.davosx-trailssilverrun23km.2026
+      2025:
+        utmb: 32142.davosx-trailssilverrun23km.2025
+        elevation_gain: 631
+      2024:
+        utmb: 32142.davosx-trailssilverrun23km.2024
+        elevation_gain: 631
+      2023:
+        utmb: 32142.davosx-trailssilverrun23km.2023
+        elevation_gain: 631
+      2022:
+        utmb: 32142.davosx-trailssilverrun23km.2022
+        distance_km: 23
+        elevation_gain: 631

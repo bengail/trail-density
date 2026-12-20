@@ -1,0 +1,57 @@
+name: "Abeduriu Trail Race"
+country: ES
+races:
+  abeduriu-30k:
+    name: "Abeduriu Trail Race 30K"
+    distance_km: 29.5
+    elevation_gain: 2300
+    editions:
+      2026:
+        utmb: 38602.abeduriutrailraceabeduriutrailrace.2026
+      2025:
+        utmb: 38602.abeduriutrailraceabeduriutrailrace.2025
+        distance_km: 22.8
+        elevation_gain: 1800
+      2024:
+        utmb: 38602.abeduriutrailraceabeduriutrailrace.2024
+        distance_km: 22.8
+        elevation_gain: 1800
+      2023:
+        utmb: 38602.abeduriutrailraceabeduriutrailrace.2023
+        distance_km: 22.8
+        elevation_gain: 1800
+      2022:
+        utmb: 38602.abeduriutrailraceabeduriutrailrace.2022
+        distance_km: 22.8
+        elevation_gain: 1800
+  abeduriu-12k:
+    name: "Abeduriu Trail Race 12K"
+    distance_km: 11.8
+    elevation_gain: 850
+    editions:
+      2026:
+        utmb: 38596.abeduriutrailraceabeduriutrailrace.2026
+      2025:
+        utmb: 38596.abeduriutrailraceabeduriutrailrace.2025
+      2024:
+        utmb: 38596.abeduriutrailraceabeduriutrailrace.2024
+      2023:
+        utmb: 38596.abeduriutrailraceabeduriutrailrace.2023
+      2022:
+        utmb: 38596.abeduriutrailraceabeduriutrailrace.2022
+  abeduriu-18k:
+    name: "Abeduriu Trail Race 18K"
+    distance_km: 18
+    elevation_gain: 1200
+    editions:
+      2026:
+        utmb: 57000.abeduriutrailraceabeduriutrailrace.2026
+  abeduriu-14k:
+    name: "Abeduriu Trail Race 14K"
+    distance_km: 14
+    elevation_gain: 1000
+    editions:
+      2026:
+        utmb: 57002.abeduriutrailraceabeduriutrailrace.2026
+      2025:
+        utmb: 57002.abeduriutrailraceabeduriutrailrace.2025

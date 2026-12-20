@@ -1,0 +1,22 @@
+name: "Ultra Trail Lago d'Orta"
+country: IT
+races:
+  utlo-34k:
+    name: "UTLO 34K (Lago d'Orta)"
+    distance_km: 34
+    elevation_gain: 1720
+    editions:
+      2026:
+        utmb: 4701.ultratraillagod-ortautlo34km.2026
+      2024:
+        utmb: 4701.vibramultratraillagod-ortavibram-utlo34km.2024
+        elevation_gain: 2000
+      2023:
+        utmb: 4701.vibramultratraillagod-ortavibram-utlo34km.2023
+        elevation_gain: 2000
+      2022:
+        utmb: 4701.vibramultratraillagod-ortavibram-utlo31km.2022
+        distance_km: 30.6
+      2021:
+        utmb: 4701.vibramultratraillagod-ortavibram-utlo31km.2021
+        distance_km: 30.7

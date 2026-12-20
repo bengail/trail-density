@@ -1,0 +1,25 @@
+name: "Ultra Guara Somontano"
+country: ES
+races:
+  vuelta-a-sevil:
+    name: "Vuelta a Sevil (Guara Somontano)"
+    distance_km: 48
+    elevation_gain: 2500
+    editions:
+      2026:
+        utmb: 1892.ultraguarasomontanovueltaasevil.2026
+      2025:
+        utmb: 1892.ultra-trailguarasomontanovueltaasevil.2025
+      2024:
+        utmb: 1892.ultra-trailguarasomontanovueltaasevil.2024
+        distance_km: 50
+      2023:
+        utmb: 1892.ultra-trailguarasomontanovueltaasevil.2023
+        distance_km: 50
+      2022:
+        utmb: 1892.ultra-trailguarasomontanovueltaasevil.2022
+        distance_km: 50
+      2021:
+        utmb: 1892.ultraguarasomontanovueltaasevil.2021
+        distance_km: 52.1
+        elevation_gain: 3050

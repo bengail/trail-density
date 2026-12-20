@@ -1,0 +1,20 @@
+name: "Trail Zoquetes"
+country: ES
+races:
+  trail-zoquetes-22k:
+    name: "Trail Zoquetes 22K"
+    distance_km: 22.5
+    elevation_gain: 1100
+    editions:
+      2026:
+        utmb: 43848.trailzoquetestrailzoquetes22k-trailbarrancodelagua.2026
+      2025:
+        utmb: 43848.trailzoquetestrailzoquets22k-trailbarrancodelagua.2025
+      2024:
+        utmb: 43848.trailzoqueteszoquetes-trailbarrancodelagua19k.2024
+        distance_km: 19.24
+        elevation_gain: 758
+      2023:
+        utmb: 43848.trailzoqueteszoquetes-trailbarrancodelagua19k.2023
+        distance_km: 19.24
+        elevation_gain: 758

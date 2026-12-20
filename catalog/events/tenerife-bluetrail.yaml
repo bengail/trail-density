@@ -1,0 +1,75 @@
+name: "Tenerife Bluetrail by UTMB"
+country: ES
+races:
+  tenerife-bluetrail-47k:
+    name: "Tenerife Bluetrail 47K"
+    distance_km: 47
+    elevation_gain: 2600
+    editions:
+      2025:
+        utmb: 6081.tenerifebluetrailbyutmbtenerifebluetrail47k.2025
+      2024:
+        utmb: 6081.tenerifebluetrailbyutmbtenerifebluetrail47k.2024
+      2023:
+        utmb: 6081.tenerifebluetrailmaraton.2023
+        distance_km: 43.85
+      2022:
+        utmb: 6081.tenerifebluetrailmaraton.2022
+        distance_km: 43.85
+      2021:
+        utmb: 6081.tenerifebluetrailmaraton.2021
+        distance_km: 42.4
+        elevation_gain: 2110
+  tenerife-bluetrail-73k:
+    name: "Tenerife Bluetrail 73K"
+    distance_km: 73
+    elevation_gain: 3024
+    editions:
+      2025:
+        utmb: 945.tenerifebluetrailbyutmbtenerifebluetrail73k.2025
+      2024:
+        utmb: 945.tenerifebluetrailbyutmbtenerifebluetrail73k.2024
+      2023:
+        utmb: 945.tenerifebluetrailtrail.2023
+      2022:
+        utmb: 945.tenerifebluetrailtrail.2022
+      2021:
+        utmb: 945.tenerifebluetrailtrail.2021
+  tenerife-bluetrail-24k:
+    name: "Tenerife Bluetrail 24K"
+    distance_km: 24
+    elevation_gain: 1300
+    editions:
+      2025:
+        utmb: 1953.tenerifebluetrailbyutmbtenerifebluetrail24k.2025
+      2024:
+        utmb: 1953.tenerifebluetrailbyutmbtenerifebluetrail24k.2024
+      2023:
+        utmb: 1953.tenerifebluetrailmediatrail.2023
+        elevation_gain: 1107
+      2022:
+        utmb: 1953.tenerifebluetrailmediatrail.2022
+        elevation_gain: 1106
+      2021:
+        utmb: 1953.tenerifebluetrailmediatrail.2021
+        distance_km: 19.6
+        elevation_gain: 1080
+  tenerife-bluetrail-110k:
+    name: "Tenerife Bluetrail 110K"
+    distance_km: 110
+    elevation_gain: 6250
+    editions:
+      2025:
+        utmb: 946.tenerifebluetrailbyutmbtenerifebluetrail110k.2025
+      2024:
+        utmb: 946.tenerifebluetrailbyutmbtenerifebluetrail110k.2024
+      2023:
+        utmb: 946.tenerifebluetrailultra.2023
+        distance_km: 102
+        elevation_gain: 5440
+      2022:
+        utmb: 946.tenerifebluetrailultra.2022
+        distance_km: 104
+      2021:
+        utmb: 946.tenerifebluetrailultra.2021
+        distance_km: 105.6

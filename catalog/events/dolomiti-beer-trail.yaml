@@ -1,0 +1,16 @@
+name: "Dolomiti Beer Trail"
+country: IT
+races:
+  dolomiti-beer-trail:
+    name: "Dolomiti Beer Trail"
+    distance_km: 24
+    elevation_gain: 1400
+    editions:
+      2026:
+        utmb: 37644.dolomitibeertraildbt-trail.2026
+      2025:
+        utmb: 37644.dolomitibeertraildbt-trail.2025
+      2024:
+        utmb: 37644.dolomitibeertraildbt-trail.2024
+      2023:
+        utmb: 37644.dolomitibeertraildbt-trail.2023

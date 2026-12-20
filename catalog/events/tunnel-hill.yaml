@@ -1,0 +1,24 @@
+name: "Tunnel Hill"
+country: US
+races:
+  tunnel-hill-50m:
+    name: "Tunnel Hill 50 Mile"
+    distance_km: 80.46
+    elevation_gain: 152
+    editions:
+      2026:
+        utmb: 30567.tunnelhill100-50milerunstunnelhill50milerun.2026
+      2025:
+        utmb: 30567.tunnelhill100-50milerunstunnelhill50milerun.2025
+      2024:
+        utmb: 30567.tunnelhill100-50milerunstunnelhill50milerun.2024
+        elevation_gain: 770
+      2023:
+        utmb: 30567.tunnelhill100-50milerunstunnelhill50milerun.2023
+        elevation_gain: 770
+      2022:
+        utmb: 30567.tunnelhill100-50milerunstunnelhill50milerun.2022
+        elevation_gain: 770
+      2021:
+        utmb: 30567.tunnelhill100-50mileruns50milerun.2021
+        elevation_gain: 520

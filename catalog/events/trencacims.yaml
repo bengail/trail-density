@@ -1,0 +1,15 @@
+name: "Trencacims Paüls"
+country: ES
+races:
+  trencacims-skyrace:
+    name: "Trencacims Skyrace"
+    distance_km: 36
+    elevation_gain: 2600
+    editions:
+      2026:
+        utmb: 43194.trencacimspaulstrencacimsskyrace.2026
+      2025:
+        utmb: 43194.trencacimspaulstrencacimsskyrace.2025
+      2024:
+        utmb: 43194.trencacimspaulsskyracetrencacims.2024
+        distance_km: 34

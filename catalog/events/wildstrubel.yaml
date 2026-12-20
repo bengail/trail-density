@@ -1,0 +1,66 @@
+name: "Wildstrubel by UTMB"
+country: CH
+races:
+  wildstrubel-70k:
+    name: "Wildstrubel Wild 70"
+    distance_km: 72
+    elevation_gain: 4600
+    editions:
+      2026:
+        utmb: 36638.wildstrubelbyutmbwild70kandersteg.2026
+      2025:
+        utmb: 36638.wildstrubelbyutmbwild70.2025
+      2024:
+        utmb: 36638.wildstrubelbyutmbwild70.2024
+        elevation_gain: 3700
+      2023:
+        utmb: 36638.wildstrubelbyutmbwild70.2023
+  wildstrubel-55k:
+    name: "Wildstrubel Wild 55"
+    distance_km: 55
+    elevation_gain: 3300
+    editions:
+      2026:
+        utmb: 32450.wildstrubelbyutmbwild55adelboden.2026
+      2025:
+        utmb: 32450.wildstrubelbyutmbwild50.2025
+        distance_km: 53
+      2023:
+        utmb: 32450.wildstrubelbyutmbwild50.2023
+        distance_km: 53
+      2022:
+        utmb: 32450.wildstrubelbyutmbwild50.2022
+        distance_km: 50
+        elevation_gain: 2500
+  wildstrubel-25k:
+    name: "Wildstrubel Wild 25"
+    distance_km: 26
+    elevation_gain: 1200
+    editions:
+      2026:
+        utmb: 32452.wildstrubelbyutmbwild25leukerbad.2026
+      2025:
+        utmb: 32452.wildstrubelbyutmbwild25.2025
+      2024:
+        utmb: 32452.wildstrubelbyutmbwild25.2024
+        distance_km: 29.1
+        elevation_gain: 1476
+      2023:
+        utmb: 32452.wildstrubelbyutmbwild25.2023
+      2022:
+        utmb: 32452.wildstrubelbyutmbwild25.2022
+        distance_km: 25
+  wildstrubel-110k:
+    name: "Wildstrubel Wild 110"
+    distance_km: 113
+    elevation_gain: 6600
+    editions:
+      2026:
+        utmb: 31123.wildstrubelbyutmbwild110crans-montana.2026
+      2025:
+        utmb: 31123.wildstrubelbyutmbwild110.2025
+      2023:
+        utmb: 31123.wildstrubelbyutmbwild110.2023
+      2022:
+        utmb: 31123.wildstrubelbyutmbwild108.2022
+        distance_km: 108

@@ -1,0 +1,10 @@
+name: "Trail De Le Longane"
+country: IT
+races:
+  trail-de-le-longane:
+    name: "Trail De Le Longane"
+    distance_km: 15
+    elevation_gain: 968
+    editions:
+      2026:
+        utmb: 54052.traildelelonganetraildelelongane.2026

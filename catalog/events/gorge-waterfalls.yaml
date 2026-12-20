@@ -1,0 +1,46 @@
+name: "Gorge Waterfalls"
+country: US
+races:
+  gorge-waterfalls-30k:
+    name: "Gorge Waterfalls 30K"
+    distance_km: 30
+    elevation_gain: 820
+    editions:
+      2026:
+        utmb: 33956.gorgewaterfalls30k.2026
+      2025:
+        utmb: 33956.gorgewaterfalls30k.2025
+      2024:
+        utmb: 33956.gorgewaterfalls30k.2024
+      2023:
+        utmb: 33956.gorgewaterfalls30k.2023
+  gorge-waterfalls-50k:
+    name: "Gorge Waterfalls 50K"
+    distance_km: 49.9
+    elevation_gain: 1710
+    editions:
+      2026:
+        utmb: 1295.gorgewaterfalls50k.2026
+      2025:
+        utmb: 1295.gorgewaterfalls50k.2025
+      2024:
+        utmb: 1295.gorgewaterfalls50k.2024
+      2023:
+        utmb: 1295.gorgewaterfalls50k.2023
+      2022:
+        utmb: 1295.gorgewaterfalls50k.2022
+  gorge-waterfalls-100k:
+    name: "Gorge Waterfalls 100K"
+    distance_km: 98.9
+    elevation_gain: 3312
+    editions:
+      2026:
+        utmb: 2701.gorgewaterfalls100k.2026
+      2025:
+        utmb: 2701.gorgewaterfalls100k.2025
+      2024:
+        utmb: 2701.gorgewaterfalls100k.2024
+      2023:
+        utmb: 2701.gorgewaterfalls100k.2023
+      2022:
+        utmb: 2701.gorgewaterfalls100k.2022

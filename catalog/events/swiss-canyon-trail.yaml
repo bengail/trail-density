@@ -1,0 +1,22 @@
+name: "Swiss Canyon Trail"
+country: CH
+races:
+  swiss-canyon-trail-53k:
+    name: "Swiss Canyon Trail 53K"
+    distance_km: 53
+    elevation_gain: 2632
+    editions:
+      2026:
+        utmb: 11201.swisscanyontrailswisscanyontrail.2026
+      2025:
+        utmb: 11201.swisscanyontrailswisscanyontrail.2025
+      2024:
+        utmb: 11201.swisscanyontrailswisscanyontrail.2024
+      2023:
+        utmb: 11201.swisscanyontrailk51swisscanyontrail.2023
+        distance_km: 51
+      2022:
+        utmb: 11201.swisscanyontrailswisscanyontrail.2022
+        distance_km: 51
+      2021:
+        utmb: 11201.swisscanyontrailswisscanyontrail.2021

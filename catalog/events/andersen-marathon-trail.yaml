@@ -1,0 +1,16 @@
+name: "Andersen Marathon Trail"
+country: IT
+races:
+  andersen-marathon-trail:
+    name: "Andersen Marathon Trail"
+    distance_km: 46
+    elevation_gain: 2400
+    editions:
+      2026:
+        utmb: 35740.andersenmarathontrailandersenmarathontrail.2026
+      2025:
+        utmb: 35740.andersenmarathontrailandersenmarathontrail.2025
+      2024:
+        utmb: 35740.andersenmarathontrailandersenmarathontrail.2024
+      2023:
+        utmb: 35740.andersenmarathontrailandersenmarathontrail.2023

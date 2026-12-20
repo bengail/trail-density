@@ -1,0 +1,24 @@
+name: "Ultrabericus Trail"
+country: IT
+races:
+  ultrabericus-urban:
+    name: "Ultrabericus Urban"
+    distance_km: 20.8
+    elevation_gain: 604
+    editions:
+      2026:
+        utmb: 8061.ultrabericustrailurban.2026
+      2025:
+        utmb: 8061.ultrabericustrailurban.2025
+        distance_km: 23.92
+        elevation_gain: 783
+      2024:
+        utmb: 8061.ultrabericustrailurban.2024
+      2023:
+        utmb: 8061.ultrabericustrailurban.2023
+      2022:
+        utmb: 8061.ultrabericustrailurban.2022
+        elevation_gain: 680
+      2021:
+        utmb: 8061.ultrabericustrailurban.2021
+        elevation_gain: 680

@@ -1,0 +1,44 @@
+name: "The Canyons Endurance Runs by UTMB"
+country: US
+races:
+  canyons-100k:
+    name: "Canyons 100K"
+    distance_km: 100
+    elevation_gain: 3750
+    editions:
+      2026:
+        utmb: 3753.thecanyonsendurancerunsbyutmb-r-100k.2026
+      2025:
+        utmb: 3753.thecanyonsendurancerunsbyutmb-r-100k.2025
+      2024:
+        utmb: 3753.hokacanyonsendurancerunsbyutmb-r-100k.2024
+      2023:
+        utmb: 3753.thecanyonsendurancerunsbyutmb-r-100km.2023
+        elevation_gain: 5095
+      2022:
+        utmb: 3753.thecanyonsendurancerunsbyutmb-r-100km.2022
+        distance_km: 95.9
+        elevation_gain: 4610
+      2021:
+        utmb: 3753.thecanyonsendurancerunsbyutmb-r-100k.2021
+        distance_km: 95.9
+        elevation_gain: 4610
+  canyons-50k:
+    name: "Canyons 50K"
+    distance_km: 50
+    elevation_gain: 1700
+    editions:
+      2026:
+        utmb: 2983.thecanyonsendurancerunsbyutmb-r-50k.2026
+      2025:
+        utmb: 2983.thecanyonsendurancerunsbyutmb-r-50k.2025
+      2024:
+        utmb: 2983.hokacanyonsendurancerunsbyutmb-r-50k.2024
+        elevation_gain: 1508
+      2023:
+        utmb: 2983.thecanyonsendurancerunsbyutmb-r-50km.2023
+        elevation_gain: 1448
+      2022:
+        utmb: 2983.thecanyonsendurancerunsbyutmb-r-50km.2022
+        distance_km: 52.8
+        elevation_gain: 2800

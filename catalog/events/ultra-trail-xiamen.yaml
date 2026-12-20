@@ -1,0 +1,12 @@
+name: "Ultra-Trail Xiamen by UTMB"
+country: CN
+races:
+  xiamen-50k:
+    name: "Ultra-Trail Xiamen 50K"
+    distance_km: 53
+    elevation_gain: 2460
+    editions:
+      2026:
+        utmb: 48228.ultra-trailxiamenbyutmbmxm50k.2026
+      2025:
+        utmb: 48228.ultra-trailxiamenbyutmbmxm50k.2025

@@ -1,0 +1,14 @@
+name: "Scenic Trail"
+country: CH
+races:
+  scenic-trail-k54:
+    name: "Scenic Trail K54"
+    distance_km: 54
+    elevation_gain: 3799
+    editions:
+      2025:
+        utmb: 4226.scenictrailk54trail.2025
+      2024:
+        utmb: 4226.scenictrailk54trail.2024
+      2023:
+        utmb: 4226.scenictrailk54trail.2023

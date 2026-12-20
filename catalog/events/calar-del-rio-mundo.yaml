@@ -1,0 +1,25 @@
+name: "Desafío Calar del Río Mundo"
+country: ES
+races:
+  calar-del-rio-mundo-70k:
+    name: "Desafío Calar del Río Mundo 70K"
+    distance_km: 68
+    elevation_gain: 4400
+    editions:
+      2026:
+        utmb: 4514.xiiidesafiocalardelriomundo202670kcampeonatodeespanaultra.2026
+      2024:
+        utmb: 4514.xidesafiocalardelriomundo65kdesafiocalardelriomundo2024.2024
+        distance_km: 65
+        elevation_gain: 3400
+      2023:
+        utmb: 4514.xdesafiocalardelriomundo65k.2023
+        distance_km: 65
+        elevation_gain: 3400
+      2022:
+        utmb: 4514.xiiidesafiocalardelriomundo202670kcampeonatodeespanaultra.2022
+        distance_km: 54
+        elevation_gain: 2340
+      2021:
+        utmb: 4514.xiiidesafiocalardelriomundo202670kcampeonatodeespanaultra.2021
+        distance_km: 71.8

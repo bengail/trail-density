@@ -1,0 +1,20 @@
+name: "Gran Trail Aneto-Posets"
+country: ES
+races:
+  maraton-de-las-tucas:
+    name: "Maratón de las Tucas"
+    distance_km: 42.1
+    elevation_gain: 2610
+    editions:
+      2026:
+        utmb: 4217.grantrailtrangoworldaneto-posetsmaratondelastucas.2026
+      2025:
+        utmb: 4217.grantrailtrangoworldaneto-posetsmaratondelastucas.2025
+      2024:
+        utmb: 4217.grantrailtrangoworldaneto-posetsmaratondelastucas.2024
+      2023:
+        utmb: 4217.grantrailtrangoworldaneto-posetsmaratondelastucas.2023
+      2022:
+        utmb: 4217.grantrailtrangoworldaneto-posetsmaratondelastucas.2022
+      2021:
+        utmb: 4217.grantrailtrangoworldaneto-posetsmaratondelastucas.2021

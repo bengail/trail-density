@@ -1,0 +1,25 @@
+name: "Valtellina Wine Trail"
+country: IT
+races:
+  valtellina-wine-trail-21k:
+    name: "Valtellina Wine Trail 21K"
+    distance_km: 21
+    elevation_gain: 900
+    editions:
+      2026:
+        utmb: 48638.valtellinawinetrailvaltellinawinetrail21km.2026
+      2025:
+        utmb: 48638.valtellinawinetrailvaltellinawinetrail21km.2025
+      2024:
+        utmb: 48638.valtellinawinetrailvaltellinawinetrail21km.2024
+  valtellina-wine-trail-42k:
+    name: "Valtellina Wine Trail 42K"
+    distance_km: 42
+    elevation_gain: 1750
+    editions:
+      2026:
+        utmb: 48636.valtellinawinetrailvaltellinawinetrail42km.2026
+      2025:
+        utmb: 48636.valtellinawinetrailvaltellinawinetrail42km.2025
+      2024:
+        utmb: 48636.valtellinawinetrailvaltellinawinetrail42km.2024

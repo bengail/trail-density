@@ -1,0 +1,10 @@
+name: "Trail Donghai"
+country: CN
+races:
+  donghai-30k:
+    name: "Trail Donghai 30K"
+    distance_km: 29.6
+    elevation_gain: 1412
+    editions:
+      2026:
+        utmb: 61452.traildonghaivdh30k.2026

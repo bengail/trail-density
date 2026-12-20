@@ -1,0 +1,32 @@
+name: "The Big Alta"
+country: US
+races:
+  big-alta-50k:
+    name: "The Big Alta 50K"
+    distance_km: 50
+    elevation_gain: 2050
+    editions:
+      2026:
+        utmb: 50304.thebigalta50k.2026
+      2025:
+        utmb: 50304.thebigalta50k.2025
+      2024:
+        utmb: 50304.thebigalta50k.2024
+  big-alta-100k:
+    name: "The Big Alta 100K"
+    distance_km: 100
+    elevation_gain: 3885
+    editions:
+      2026:
+        utmb: 61830.thebigalta100k.2026
+  big-alta-28k:
+    name: "The Big Alta 28K"
+    distance_km: 28
+    elevation_gain: 1190
+    editions:
+      2026:
+        utmb: 50306.thebigalta28k.2026
+      2025:
+        utmb: 50306.thebigalta28k.2025
+      2024:
+        utmb: 50306.thebigalta28k.2024

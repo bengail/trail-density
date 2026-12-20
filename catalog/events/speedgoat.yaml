@@ -1,0 +1,23 @@
+name: "Speedgoat Mountain Races by UTMB"
+country: US
+races:
+  speedgoat-50k:
+    name: "Speedgoat 50K"
+    distance_km: 50
+    elevation_gain: 3450
+    editions:
+      2026:
+        utmb: 1195.speedgoatmountainracesbyutmb50k.2026
+      2025:
+        utmb: 1195.speedgoatmountainracesbyutmb50k.2025
+      2024:
+        utmb: 1195.speedgoatmountainracesbyutmb50k.2024
+      2023:
+        utmb: 1195.speedgoatmountainracesbyutmb50k.2023
+        distance_km: 52.8
+      2022:
+        utmb: 1195.speedgoatmountainracesbyutmb50k.2022
+        distance_km: 52.5
+      2021:
+        utmb: 1195.speedgoatmountainracesbyutmb50k.2021
+        distance_km: 53.3

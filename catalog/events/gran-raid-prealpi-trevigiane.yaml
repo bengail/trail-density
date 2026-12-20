@@ -1,0 +1,12 @@
+name: "Gran Raid delle Prealpi Trevigiane"
+country: IT
+races:
+  prealpi-trevigiane-gr20:
+    name: "Gran Raid delle Prealpi Trevigiane GR20"
+    distance_km: 22
+    elevation_gain: 1222
+    editions:
+      2026:
+        utmb: 47898.granraiddelleprealpitrevigianegr20.2026
+      2025:
+        utmb: 47898.granraiddelleprealpitrevigianegr20.2025

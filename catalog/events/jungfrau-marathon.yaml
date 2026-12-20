@@ -1,0 +1,20 @@
+name: "Jungfrau-Marathon"
+country: CH
+races:
+  jungfrau-marathon:
+    name: "Jungfrau-Marathon"
+    distance_km: 42.2
+    elevation_gain: 1953
+    editions:
+      2026:
+        utmb: 49152.33-jungfrau-marathonjungfrau-marathon.2026
+      2025:
+        utmb: 49152.32-jungfrau-marathonjungfrau-marathon.2025
+      2024:
+        utmb: 49152.31-jungfrau-marathonjungfrau-marathon.2024
+      2023:
+        utmb: 49152.30-jungfrau-marathon30-jungfrau-marathon.2023
+      2022:
+        utmb: 49152.29-jungfrau-marathon29-jungfrau-marathon.2022
+      2021:
+        utmb: 49152.28-jungfrau-marathon28-jungfrau-marathon.2021

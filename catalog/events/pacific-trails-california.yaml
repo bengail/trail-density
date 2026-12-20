@@ -1,0 +1,10 @@
+name: "Pacific Trails California by UTMB"
+country: US
+races:
+  pacific-trails-california-50k:
+    name: "Pacific Trails California 50K"
+    distance_km: 51
+    elevation_gain: 1550
+    editions:
+      2026:
+        utmb: 54684.hokapacifictrailscaliforniabyutmb50k.2026

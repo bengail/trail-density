@@ -1,0 +1,10 @@
+name: "Trail Peña Cabarga"
+country: ES
+races:
+  pena-cabarga-28k:
+    name: "Trail Peña Cabarga 28K"
+    distance_km: 28
+    elevation_gain: 1900
+    editions:
+      2026:
+        utmb: 58288.trailpenacabarga2026trailpenacabarga28k.2026

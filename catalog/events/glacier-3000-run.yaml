@@ -1,0 +1,10 @@
+name: "Glacier 3000 Run"
+country: CH
+races:
+  glacier-3000-run:
+    name: "Glacier 3000 Run"
+    distance_km: 26.2
+    elevation_gain: 2015
+    editions:
+      2026:
+        utmb: 2207.glacier3000runglacier3000run.2026

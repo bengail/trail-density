@@ -1,0 +1,10 @@
+name: "Jiuzhaigou 100 Trail"
+country: CN
+races:
+  jiuzhaigou-21k:
+    name: "Jiuzhaigou Trail 21K"
+    distance_km: 22
+    elevation_gain: 1348
+    editions:
+      2026:
+        utmb: 66958.jiuzhaigou100trail21k.2026

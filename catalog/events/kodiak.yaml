@@ -1,0 +1,42 @@
+name: "Kodiak Ultra Marathons by UTMB"
+country: US
+races:
+  kodiak-50k:
+    name: "Kodiak 50K"
+    distance_km: 49
+    elevation_gain: 1364
+    editions:
+      2026:
+        utmb: 33800.kodiakultramarathonsbyutmb50k.2026
+      2025:
+        utmb: 33800.kodiakultramarathonsbyutmb50k.2025
+      2024:
+        utmb: 33800.kodiakultramarathonsbyutmb50k.2024
+        elevation_gain: 1200
+      2023:
+        utmb: 33800.kodiakultramarathonsbyutmb50k.2023
+        elevation_gain: 1524
+      2022:
+        utmb: 33800.kodiakultramarathonskodiak50k.2022
+        distance_km: 52.5
+        elevation_gain: 1828
+  kodiak-100k:
+    name: "Kodiak 100K"
+    distance_km: 101.1
+    elevation_gain: 3143
+    editions:
+      2026:
+        utmb: 29667.kodiakultramarathonsbyutmb100k.2026
+      2025:
+        utmb: 29667.kodiakultramarathonsbyutmb100k.2025
+      2024:
+        utmb: 29667.kodiakultramarathonsbyutmb100k.2024
+        elevation_gain: 2350
+      2023:
+        utmb: 29667.kodiakultramarathonsbyutmb100k.2023
+      2022:
+        utmb: 29667.kodiakultramarathonskodiak100k.2022
+        elevation_gain: 3683
+      2021:
+        utmb: 29667.kodiakultramarathonskodiak100k.2021
+        elevation_gain: 3683

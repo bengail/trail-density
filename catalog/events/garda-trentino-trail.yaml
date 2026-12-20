@@ -1,0 +1,22 @@
+name: "Garda Trentino Trail"
+country: IT
+races:
+  tenno-trail:
+    name: "Tenno Trail (Garda Trentino)"
+    distance_km: 30
+    elevation_gain: 1600
+    editions:
+      2026:
+        utmb: 28207.gardatrentinotrailtennotrail.2026
+      2025:
+        utmb: 28207.gardatrentinotrailtennotrail.2025
+      2024:
+        utmb: 28207.gardatrentinotrailtennotrail.2024
+      2023:
+        utmb: 28207.gardatrentinotrailtennotrail.2023
+      2022:
+        utmb: 28207.gardatrentinotrailtennotrail.2022
+        distance_km: 28.6
+      2021:
+        utmb: 28207.gardatrentinotrailtennotrail.2021
+        distance_km: 28.2

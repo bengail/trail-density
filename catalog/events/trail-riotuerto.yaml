@@ -1,0 +1,10 @@
+name: "Trail Riotuerto"
+country: ES
+races:
+  trail-riotuerto:
+    name: "Trail Riotuerto"
+    distance_km: 24
+    elevation_gain: 1400
+    editions:
+      2026:
+        utmb: 58398.trailriotuertotrailriotuerto.2026
