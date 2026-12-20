@@ -145,6 +145,7 @@ try {
       report.push({ label, status: "✗", note: msg });
       console.log(`✗ ${label} ${msg}`);
       if (msg.includes("pnpm run login")) break;
+      if (msg === "ITRA_CAPTCHA") { console.log("ITRA asks for a human check: wait, or pass it by hand, then run the same command again."); break; }
       if (msg === "UTMB_RATE_LIMITED") { console.log("UTMB asks to slow down: run the same command again later, what was fetched is kept."); break; }
     }
   }

@@ -1,0 +1,77 @@
+name: "mozart 100 by UTMB"
+country: AT
+races:
+  mozart-100:
+    name: "mozart 100"
+    distance_km: 119
+    elevation_gain: 5700
+    editions:
+      2026:
+        utmb: 1604.mozart100byutmbmozart100.2026
+      2025:
+        utmb: 1604.mozart100byutmbmozart100.2025
+      2024:
+        utmb: 1604.mozart100byutmbmozart100.2024
+        distance_km: 105
+      2023:
+        utmb: 1604.mozart100byutmbmozart100.2023
+        distance_km: 105
+      2022:
+        utmb: 1604.mozart100byutmbmozart100.2022
+        distance_km: 105.5
+        elevation_gain: 4510
+      2021:
+        utmb: 1604.mozart100byutmbmozart100.2021
+        distance_km: 106.8
+        elevation_gain: 4750
+  mozart-ultra:
+    name: "mozart Ultra"
+    distance_km: 72
+    elevation_gain: 3300
+    editions:
+      2026:
+        utmb: 1682.mozart100byutmbmozartultra.2026
+      2025:
+        utmb: 1682.mozart100byutmbmozartultra.2025
+        distance_km: 92
+        elevation_gain: 4700
+      2024:
+        utmb: 1682.mozart100byutmbmozartultra.2024
+        distance_km: 81
+        elevation_gain: 4300
+      2023:
+        utmb: 1682.mozart100byutmbmozartultra.2023
+        distance_km: 83.1
+        elevation_gain: 5034
+      2022:
+        utmb: 1682.mozart100byutmbmozartultra.2022
+        distance_km: 75.6
+        elevation_gain: 3950
+      2021:
+        utmb: 1682.mozart100-r-mozartultra.2021
+        distance_km: 77.5
+        elevation_gain: 3990
+  mozart-marathon:
+    name: "mozart Marathon"
+    distance_km: 44
+    elevation_gain: 1600
+    editions:
+      2026:
+        utmb: 8817.mozart100byutmbmozartmarathon.2026
+      2025:
+        utmb: 8817.mozart100byutmbmozartmarathon.2025
+        elevation_gain: 1900
+      2024:
+        utmb: 8817.mozart100byutmbmozartmarathon.2024
+        distance_km: 39
+      2023:
+        utmb: 8817.mozart100byutmbmozartmarathon.2023
+        distance_km: 39.2
+        elevation_gain: 1964
+      2022:
+        utmb: 8817.mozart100byutmbmozartmarathon.2022
+        distance_km: 40.9
+        elevation_gain: 1900
+      2021:
+        utmb: 8817.mozart100byutmbmozartmarathon.2021
+        distance_km: 41.6

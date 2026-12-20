@@ -1,0 +1,21 @@
+name: "Three Peaks Race"
+country: GB
+races:
+  three-peaks-race:
+    name: "Three Peaks Race"
+    distance_km: 39
+    elevation_gain: 1596
+    editions:
+      2026:
+        utmb: 33016.threepeaksracethreepeaksrace.2026
+      2025:
+        utmb: 33016.threepeaksracethreepeaksrace.2025
+      2024:
+        utmb: 33016.threepeaksracethreepeaksrace.2024
+        distance_km: 37.4
+      2023:
+        utmb: 33016.threepeaksracethreepeaksrace.2023
+        distance_km: 37.4
+      2022:
+        utmb: 33016.threepeaksracethreepeaksrace.2022
+        distance_km: 37.4

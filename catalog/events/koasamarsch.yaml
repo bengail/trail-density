@@ -1,0 +1,17 @@
+name: "Koasamarsch"
+country: AT
+races:
+  koasa-marathon:
+    name: "Koasa Marathon"
+    distance_km: 44
+    elevation_gain: 2100
+    editions:
+      2025:
+        utmb: 10865.koasamarschkoasamarathon.2025
+      2024:
+        utmb: 10865.koasamarschkoasamarathon.2024
+      2023:
+        utmb: 10865.koasamarschkoasamarathon.2023
+        elevation_gain: 2515
+      2022:
+        utmb: 10865.koasamarschkoasamarathon.2022

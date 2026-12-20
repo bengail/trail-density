@@ -4,7 +4,7 @@
 // Race lists and tops are cached in data/raw/utmb-screen/, so a second run (or another --min) is instant.
 import { parseArgs } from "node:util";
 import fs from "node:fs/promises";
-import { openSession, getUtmbToken } from "./lib/session.mjs";
+import { openSession, getUtmbToken, tokenExpiry } from "./lib/session.mjs";
 import { cached } from "./lib/cache.mjs";
 import { parseUtmbResults } from "./lib/utmb.mjs";
 import { assignGenderRanks, computeEditionStats } from "./lib/stats.mjs";
@@ -56,9 +56,13 @@ for (const r of solo) {
 }
 console.log(`${country} ${from} → ${to}: ${listed.length} listed, ${solo.length} solo with results, ${latest.size} distinct races`);
 
-const ctx = await openSession({ headless: true });
-try { token = await getUtmbToken(ctx); } finally { await ctx.close(); }
-const tokenAt = Date.now();
+// UTMB_TOKEN lets another script that already holds the Chrome profile (ITRA import) share its session.
+token = process.env.UTMB_TOKEN || null;
+if (!token) {
+  const ctx = await openSession({ headless: true });
+  try { token = await getUtmbToken(ctx); } finally { await ctx.close(); }
+}
+const tokenEnd = token ? Math.min(tokenExpiry(token), Date.now() + 30 * 60e3) : 0;
 
 // The search misses some published editions (UTMB 2026, Vauban 2026): ask for this year's one directly.
 if (to >= `${year}-01-01`) {
@@ -96,7 +100,7 @@ const queue = [...latest.values()], rows = [], failed = [];
 let stop = null;
 await Promise.all(Array.from({ length: PARALLEL }, async () => {
   for (let r; !stop && (r = queue.shift()); ) {
-    if (Date.now() - tokenAt > 25 * 60e3) { stop = "token about to expire, run again to resume"; break; }
+    if (token && Date.now() > tokenEnd - 60e3) { stop = "token about to expire, run again to resume"; break; }
     try {
       const data = await top(r.uriResults);
       const st = Object.fromEntries(computeEditionStats(assignGenderRanks(parseUtmbResults(data.body)), "utmb").map(s => [s.gender, s]));

@@ -1,0 +1,107 @@
+name: "Innsbruck Alpine Trailrun Festival"
+country: AT
+races:
+  innsbruck-vtc:
+    name: "Innsbruck Alpine Vertical (VTC)"
+    distance_km: 7.3
+    elevation_gain: 1330
+    editions:
+      2026:
+        utmb: 50116.adidasinnsbruckalpinetrailrunfestivalvtc-vertical.2026
+      2025:
+        utmb: 50116.innsbruckalpinetrailrunfestivalvtc-vertical.2025
+  innsbruck-trail-hunt:
+    name: "Innsbruck Alpine Trail Hunt"
+    distance_km: 24.1
+    elevation_gain: 1480
+    editions:
+      2026:
+        utmb: 61944.adidasinnsbruckalpinetrailrunfestivaltrailhunt.2026
+  innsbruck-k25:
+    name: "Innsbruck Alpine K25"
+    distance_km: 27.05
+    elevation_gain: 800
+    editions:
+      2026:
+        utmb: 4213.adidasinnsbruckalpinetrailrunfestivalk25-trailhalfmarathon.2026
+      2025:
+        utmb: 4213.innsbruckalpinetrailrunfestivalk25-trailhalfmarathon.2025
+        distance_km: 26.2
+      2024:
+        utmb: 4213.innsbruckalpinetrailrunfestivalk25-trailhalfmarathon.2024
+        distance_km: 25.7
+      2023:
+        utmb: 4213.innsbruckalpinetrailrunfestivalk25-trailhalfmarathon.2023
+        distance_km: 25
+        elevation_gain: 520
+      2022:
+        utmb: 4213.innsbruckalpinetrailrunfestivalk25-trailhalfmarathon.2022
+        distance_km: 25.1
+      2021:
+        utmb: 4213.innsbruckalpinetrailrunfestivalk25.2021
+        distance_km: 25.3
+        elevation_gain: 1020
+  innsbruck-k35:
+    name: "Innsbruck Alpine K35"
+    distance_km: 38
+    elevation_gain: 2130
+    editions:
+      2026:
+        utmb: 32304.adidasinnsbruckalpinetrailrunfestivalk35-discoveryrace.2026
+      2025:
+        utmb: 32304.innsbruckalpinetrailrunfestivalk35-discoveryrace.2025
+      2024:
+        utmb: 32304.innsbruckalpinetrailrunfestivalk35-discoveryrace.2024
+        distance_km: 35.7
+        elevation_gain: 1900
+      2023:
+        utmb: 32304.innsbruckalpinetrailrunfestivalk35-discoveryrace.2023
+        distance_km: 35
+        elevation_gain: 1600
+      2022:
+        utmb: 32304.innsbruckalpinetrailrunfestivalk35-discoveryrace.2022
+        distance_km: 32
+        elevation_gain: 1700
+  innsbruck-k42:
+    name: "Innsbruck Alpine K42"
+    distance_km: 43.6
+    elevation_gain: 2500
+    editions:
+      2026:
+        utmb: 4242.adidasinnsbruckalpinetrailrunfestivalk42-trailmarathon.2026
+      2025:
+        utmb: 4242.innsbruckalpinetrailrunfestivalk42-trailmarathon.2025
+      2024:
+        utmb: 4242.innsbruckalpinetrailrunfestivalk42-trailmarathon.2024
+      2023:
+        utmb: 4242.innsbruckalpinetrailrunfestivalk42-trailmarathon.2023
+        distance_km: 46
+      2022:
+        utmb: 4242.innsbruckalpinetrailrunfestivalk42-trailmarathon.2022
+        elevation_gain: 1600
+      2021:
+        utmb: 4242.innsbruckalpinetrailrunfestivalk42.2021
+        elevation_gain: 2020
+  innsbruck-k65:
+    name: "Innsbruck Alpine K65"
+    distance_km: 68.95
+    elevation_gain: 2450
+    editions:
+      2026:
+        utmb: 4212.adidasinnsbruckalpinetrailrunfestivalk65-panoramaultra.2026
+      2025:
+        utmb: 4212.innsbruckalpinetrailrunfestivalk65-panoramaultra.2025
+        distance_km: 63.9
+      2024:
+        utmb: 4212.innsbruckalpinetrailrunfestivalk65-panoramaultra.2024
+      2023:
+        utmb: 4212.innsbruckalpinetrailrunfestivalk65-panoramaultratrail.2023
+        elevation_gain: 1790
+      2022:
+        utmb: 4212.innsbruckalpinetrailrunfestivalk65-panoramaultratrail.2022
+        distance_km: 61.2
+        elevation_gain: 1910
+      2021:
+        utmb: 4212.innsbruckalpinetrailrunfestivalk65.2021
+        distance_km: 61.4
+        elevation_gain: 2140

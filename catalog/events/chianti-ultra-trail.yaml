@@ -8,14 +8,19 @@ races:
     editions:
       2026:
         utmb: 29670.chiantiultratrailbyutmb-r-chiantiultratrail.2026
+        itra: https://itra.run/Races/RaceResults/Chianti.Ultra.Trail.by.UTMB.Chianti.Ultra.Trail.73K/2026/118225
       2025:
         utmb: 29670.chiantiultratrailbyutmb-r-chiantiultratrail.2025
+        itra: https://itra.run/Races/RaceResults/Chianti.Ultra.Trail.by.UTMB.CUT.73K/2025/103766
       2024:
         utmb: 29670.chiantiultratrailbyutmb-r-chiantiultratrail.2024
+        itra: https://itra.run/Races/RaceResults/Chianti.Ultra.Trail.by.UTMB.CUT.73K/2024/89892
       2023:
         utmb: 29670.chiantiultratrailcut73k.2023
+        itra: https://itra.run/Races/RaceResults/CHIANTI.ULTRA.TRAIL.CUT.73K/2023/77337
       2022:
         utmb: 29670.chiantiultratrailcut73k.2022
+        itra: https://itra.run/Races/RaceResults/CHIANTI.ULTRA.TRAIL.73K/2022/72117
   chianti-half-trail:
     name: "Chianti Half Trail"
     distance_km: 21
@@ -23,21 +28,26 @@ races:
     editions:
       2026:
         utmb: 29672.chiantiultratrailbyutmb-r-chiantihalftrail.2026
+        itra: https://itra.run/Races/RaceResults/Chianti.Ultra.Trail.by.UTMB.Chianti.Half.Trail.20km/2026/118222
       2025:
         utmb: 29672.chiantiultratrailbyutmb-r-chiantihalftrail.2025
         distance_km: 20
         elevation_gain: 800
+        itra: https://itra.run/Races/RaceResults/Chianti.Ultra.Trail.by.UTMB.20K/2025/103764
       2024:
         utmb: 29672.chiantiultratrailbyutmb-r-chiantihalftrail.2024
         distance_km: 20
+        itra: https://itra.run/Races/RaceResults/Chianti.Ultra.Trail.by.UTMB.CHIANTI.TRAIL.20K/2024/89891
       2023:
         utmb: 29672.chiantiultratrailchiantitrail20k.2023
         distance_km: 20
         elevation_gain: 800
+        itra: https://itra.run/Races/RaceResults/CHIANTI.ULTRA.TRAIL.CHIANTI.TRAIL.20K/2023/77340
       2022:
         utmb: 29672.chiantiultratrailchiantitrail20k.2022
         distance_km: 20
         elevation_gain: 800
+        itra: https://itra.run/Races/RaceResults/CHIANTI.ULTRA.TRAIL.CHIANTI.TRAIL.20K/2022/72119
   chianti-castles:
     name: "Ultra Trail Chianti Castles"
     distance_km: 118.9
@@ -45,18 +55,23 @@ races:
     editions:
       2026:
         utmb: 29669.chiantiultratrailbyutmb-r-ultratrailchianticastles.2026
+        itra: https://itra.run/Races/RaceResults/Chianti.Ultra.Trail.by.UTMB.Ultra.Trail.Chianti.Castles/2026/118226
       2025:
         utmb: 29669.chiantiultratrailbyutmb-r-ultratrailchianticastles.2025
         distance_km: 122.9
+        itra: https://itra.run/Races/RaceResults/Chianti.Ultra.Trail.by.UTMB.ULTRA.TRAIL.CHIANTI.CASTLES/2025/103767
       2024:
         utmb: 29669.chiantiultratrailbyutmb-r-ultratrailchianticastles.2024
         distance_km: 102.5
         elevation_gain: 4220
+        itra: https://itra.run/Races/RaceResults/Chianti.Ultra.Trail.by.UTMB.ULTRA.TRAIL.CHIANTI.CASTLES/2024/89893
       2023:
         utmb: 29669.chiantiultratrailultratrailchianticastles100k.2023
         distance_km: 103
         elevation_gain: 4200
+        itra: https://itra.run/Races/RaceResults/CHIANTI.ULTRA.TRAIL.ULTRA.TRAIL.CHIANTI.CASTLES/2023/77339
       2022:
         utmb: 29669.chiantiultratrailultratrailchianticastles100k.2022
         distance_km: 103
         elevation_gain: 4200
+        itra: https://itra.run/Races/RaceResults/CHIANTI.ULTRA.TRAIL.ULTRA.TRAIL.CHIANTI.CASTLES/2022/72116

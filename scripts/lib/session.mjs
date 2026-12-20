@@ -46,6 +46,7 @@ export async function fetchItraResultsHtml(context, url) {
     return await fetchItraResultsHtmlOnce(context, url);
   } catch (e) {
     if (e.message === "ITRA_NO_RESULTS") throw new Error("no published results on ITRA");
+    if (e.message === "ITRA_CAPTCHA") throw e;
     if (e.message !== "ITRA_LOGIN_REQUIRED") return fetchItraResultsHtmlOnce(context, url);  // big pages occasionally time out — retry once
     if (!(await loginItra(context))) throw e;
     return fetchItraResultsHtmlOnce(context, url);
@@ -53,8 +54,8 @@ export async function fetchItraResultsHtml(context, url) {
 }
 
 // Pause between two ITRA pages that are not in the cache. 6 s was the cautious value after a captcha;
-// that captcha came with many Chrome launches and logins in a row, which batch / refresh now avoid.
-export const ITRA_DELAY_MS = 1500;
+// it came back on 2026-12-20 after ~180 pages in 40 min at 1.5 s, so 6 s again.
+export const ITRA_DELAY_MS = 6000;
 
 // ITRA's auth cookie: ".AspNetCore.Identity.Application", renamed "….v2" in late 2026 (and chunked "…C1" when large).
 export const isItraAuthCookie = c => c.name.startsWith(".AspNetCore.Identity.Application");
@@ -64,12 +65,14 @@ async function fetchItraResultsHtmlOnce(context, url) {
   // Falls back to a real tab when the anti-bot check answers instead of the page.
   try {
     const resp = await context.request.get(url, { timeout: 30000 });
+    // 405 "Human Verification": ITRA wants a person. Stop there, every caller must give up, not retry.
+    if (resp.status() === 405) throw new Error("ITRA_CAPTCHA");
     const html = await resp.text();
     if (resp.ok() && (html.includes('id="RunnerRaceResults"') || /type="password"|Account\/Login/i.test(html))) return checkItraHtml(html);
     // A race page without results has no table and no <footer>: say so instead of waiting 60 s for the tab below.
     if (resp.ok() && /has no published results/i.test(html)) throw new Error("ITRA_NO_RESULTS");
   } catch (e) {
-    if (e.message === "ITRA_LOGIN_REQUIRED" || e.message === "ITRA_NO_RESULTS") throw e;
+    if (["ITRA_LOGIN_REQUIRED", "ITRA_NO_RESULTS", "ITRA_CAPTCHA"].includes(e.message)) throw e;
   }
   const page = await context.newPage();
   try {

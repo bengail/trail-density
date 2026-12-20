@@ -1,0 +1,30 @@
+name: "Oh Meu Deus by UTMB"
+country: PT
+races:
+  oh-meu-deus-50k:
+    name: "Oh Meu Deus 50K"
+    distance_km: 52
+    elevation_gain: 2900
+    editions:
+      2026:
+        utmb: 14089.ohmeudeusbyutmbohmeudeus50k.2026
+      2025:
+        utmb: 14089.ohmeudeusk50-.2025
+        distance_km: 57.8
+        elevation_gain: 3270
+      2024:
+        utmb: 14089.ohmeudeusk50-.2024
+        distance_km: 57.8
+        elevation_gain: 3270
+      2023:
+        utmb: 14089.ohmeudeusk50-.2023
+        distance_km: 57.8
+        elevation_gain: 3270
+      2022:
+        utmb: 14089.ohmeudeusk50-.2022
+        distance_km: 55.8
+        elevation_gain: 3270
+      2021:
+        utmb: 14089.ohmeudeusbyutmbohmeudeus50k.2021
+        distance_km: 49.2
+        elevation_gain: 2160

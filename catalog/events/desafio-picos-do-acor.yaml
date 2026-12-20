@@ -1,0 +1,25 @@
+name: "Desafio Picos do Açor"
+country: PT
+races:
+  picos-do-acor-32k:
+    name: "Desafio Picos do Açor 32K"
+    distance_km: 32
+    elevation_gain: 2000
+    editions:
+      2025:
+        utmb: 19871.desafiopicosdoacordpa32k.2025
+      2024:
+        utmb: 19871.desafiopicosdoacordpa32k.2024
+      2023:
+        utmb: 19871.desafiopicosdoacordpa32k.2023
+  picos-do-acor-18k:
+    name: "Desafio Picos do Açor 18K"
+    distance_km: 18
+    elevation_gain: 1000
+    editions:
+      2025:
+        utmb: 41194.desafiopicosdoacordpa18k.2025
+      2024:
+        utmb: 41194.desafiopicosdoacordpa18k.2024
+      2023:
+        utmb: 41194.desafiopicosdoacordpa18k.2023

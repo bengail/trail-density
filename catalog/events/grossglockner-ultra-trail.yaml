@@ -1,0 +1,18 @@
+name: "Grossglockner Ultra-Trail"
+country: AT
+races:
+  grossglockner-trail-57k:
+    name: "Großglockner Trail (GGT)"
+    distance_km: 57
+    elevation_gain: 3500
+    editions:
+      2026:
+        utmb: 22245.thenorthfacegrossglocknerultra-trailgrossglocknertrail-ggt.2026
+      2024:
+        utmb: 22245.grossglocknerultra-trail-r-grossglocknertrail.2024
+      2023:
+        utmb: 22245.grossglocknerultra-trail-r-grossglocknertrail.2023
+      2022:
+        utmb: 22245.thenorthfacegrossglocknerultra-trailgrossglocknertrail-ggt.2022
+      2021:
+        utmb: 22245.thenorthfacegrossglocknerultra-trailgrossglocknertrail-ggt.2021

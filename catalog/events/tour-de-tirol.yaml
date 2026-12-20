@@ -1,0 +1,16 @@
+name: "Tour de Tirol"
+country: AT
+races:
+  kaisermarathon:
+    name: "Kaisermarathon"
+    distance_km: 42
+    elevation_gain: 2450
+    editions:
+      2026:
+        utmb: 34784.tourdetirolkaisermarathon.2026
+      2024:
+        utmb: 34784.tourdetirolkaisermarathon.2024
+      2023:
+        utmb: 34784.tourdetirolkaisermarathon.2023
+      2022:
+        utmb: 34784.tourdetirolkaisermarathon.2022

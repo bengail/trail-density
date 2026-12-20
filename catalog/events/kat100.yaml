@@ -1,0 +1,23 @@
+name: "KAT100 by UTMB"
+country: AT
+races:
+  kat100-marathon-trail:
+    name: "KAT100 Marathon Trail"
+    distance_km: 51
+    elevation_gain: 3250
+    editions:
+      2026:
+        utmb: 15759.kat100byutmb-r-marathontrail.2026
+      2025:
+        utmb: 15759.kat100byutmb-r-marathontrail.2025
+      2024:
+        utmb: 15759.kat100byutmb-r-marathontrail.2024
+      2023:
+        utmb: 15759.kat100byutmb-r-marathontrail.2023
+        distance_km: 48.3
+      2022:
+        utmb: 15759.kat100byutmb-r-marathontrail.2022
+        distance_km: 48.2
+      2021:
+        utmb: 15759.kat100byutmb-r-marathontrail.2021
+        distance_km: 61.9

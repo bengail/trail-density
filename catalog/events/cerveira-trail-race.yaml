@@ -1,0 +1,10 @@
+name: "Cerveira Trail Race"
+country: PT
+races:
+  cerveira-trail-sprint:
+    name: "Cerveira Trail Sprint"
+    distance_km: 16
+    elevation_gain: 1003
+    editions:
+      2025:
+        utmb: 51998.cerveiratrailracecerveiratrailsprint.2025

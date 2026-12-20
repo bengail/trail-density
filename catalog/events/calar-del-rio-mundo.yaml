@@ -8,10 +8,12 @@ races:
     editions:
       2026:
         utmb: 4514.xiiidesafiocalardelriomundo202670kcampeonatodeespanaultra.2026
+        itra: https://itra.run/Races/RaceResults/XIII.Desafio.Calar.Del.Rio.Mundo.70.k.CAMPEONATO.DE.ESPAÑA.ULTRA.TRAIL/2026/111138
       2024:
         utmb: 4514.xidesafiocalardelriomundo65kdesafiocalardelriomundo2024.2024
         distance_km: 65
         elevation_gain: 3400
+        itra: https://itra.run/Races/RaceResults/XI.Desafio.Calar.Del.Rio.Mundo.65.k/2024/88836
       2023:
         utmb: 4514.xdesafiocalardelriomundo65k.2023
         distance_km: 65
@@ -20,6 +22,8 @@ races:
         utmb: 4514.xiiidesafiocalardelriomundo202670kcampeonatodeespanaultra.2022
         distance_km: 54
         elevation_gain: 2340
+        itra: https://itra.run/Races/RaceResults/IX.Desafio.Calar.Del.Rio.Mundo.65.k/2022/74027
       2021:
         utmb: 4514.xiiidesafiocalardelriomundo202670kcampeonatodeespanaultra.2021
         distance_km: 71.8
+        itra: https://itra.run/Races/RaceResults/VIII.Desafio.Calar.Del.Rio.Mundo.65K/2021/70579

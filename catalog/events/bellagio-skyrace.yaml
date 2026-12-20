@@ -8,7 +8,9 @@ races:
     editions:
       2025:
         utmb: 47116.bellagioskyracebellagioskyrace.2025
+        itra: https://itra.run/Races/RaceResults/Bellagio.Skyrace.Bellagio.Skyrace/2025/104402
       2024:
         utmb: 47116.bellagioskyracebellagioskyrace.2024
         distance_km: 25.7
         elevation_gain: 1550
+        itra: https://itra.run/Races/RaceResults/Bellagio.Skyrace.Bellagio.Skyrace/2024/95264

@@ -1,0 +1,24 @@
+name: "Vouga Trail"
+country: PT
+races:
+  vouga-trail-curto:
+    name: "Vouga Trail Curto"
+    distance_km: 21.5
+    elevation_gain: 1050
+    editions:
+      2026:
+        utmb: 23241.vougatrail-severdovougavougatrailcurto.2026
+      2025:
+        utmb: 23241.vougatrail-severdovougavougatrailcurto.2025
+        distance_km: 20
+        elevation_gain: 700
+      2024:
+        utmb: 23241.vougatrail-severdovougavougatrailcurto.2024
+        distance_km: 19.6
+        elevation_gain: 730
+      2023:
+        utmb: 23241.vougatrail-severdovougavougatrail.2023
+        distance_km: 25
+      2022:
+        utmb: 23241.vougatrail-severdovougatrailcurto.2022
+        distance_km: 25

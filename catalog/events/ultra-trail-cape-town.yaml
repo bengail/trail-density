@@ -1,0 +1,35 @@
+name: "Ultra-trail Cape Town"
+country: ZA
+races:
+  utct-100k:
+    name: "Ultra-trail Cape Town 100K"
+    distance_km: 99.43
+    elevation_gain: 4998
+    editions:
+      2026:
+        utmb: 2812.ultra-trailcapetownultra-trail100.2026
+      2025:
+        utmb: 2812.ultra-trailcapetownultra-trail100.2025
+      2024:
+        utmb: 2812.ultra-trailcapetownultra-trail100.2024
+      2023:
+        utmb: 2812.ultra-trailcapetownultra-trail100.2023
+      2022:
+        utmb: 2812.ultra-trailcapetownultra-trail100.2022
+      2021:
+        utmb: 2812.ultra-trailcapetownultra-trail100.2021
+  utct-55k:
+    name: "Ultra-trail Cape Town Peninsula Traverse 55K"
+    distance_km: 56.19
+    elevation_gain: 2725
+    editions:
+      2026:
+        utmb: 33818.ultra-trailcapetownpeninsulatraverse55km.2026
+      2025:
+        utmb: 33818.ultra-trailcapetownpeninsulatraverse55km.2025
+      2024:
+        utmb: 33818.ultra-trailcapetownpeninsulatraverse55km.2024
+      2023:
+        utmb: 33818.ultra-trailcapetownpeninsulatraverse55km.2023
+      2022:
+        utmb: 33818.ultra-trailcapetownpeninsulatraverse55km.2022

@@ -1,0 +1,14 @@
+name: "Hasetsune"
+country: JP
+races:
+  hasetsune-30k:
+    name: "Hasetsune 30K"
+    distance_km: 30
+    elevation_gain: 2000
+    editions:
+      2026:
+        utmb: 44024.hasetsune30khasetsune30k.2026
+      2025:
+        utmb: 44024.hasetsune30khasetsune30k.2025
+      2024:
+        utmb: 44024.hasetsune30khasetsune30k.2024

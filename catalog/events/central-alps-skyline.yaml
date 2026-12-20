@@ -1,0 +1,10 @@
+name: "Central Alps Skyline Japan"
+country: JP
+races:
+  central-alps-skyline:
+    name: "Central Alps Skyline Japan"
+    distance_km: 39
+    elevation_gain: 2834
+    editions:
+      2026:
+        utmb: 62290.centralalpsskylinejapancentralalpsskylinejapan-nippontrgpcentralalps38k-.2026
