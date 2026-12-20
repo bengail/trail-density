@@ -1,0 +1,48 @@
+name: "MIUT - Madeira Island Ultra-Trail"
+country: PT
+races:
+  miut-legend:
+    name: "MIUT Legend"
+    distance_km: 110
+    elevation_gain: 7200
+    editions:
+      2026:
+        utmb: 459.miut-r--madeiraislandultra-trail-r-miutlegend.2026
+      2025:
+        utmb: 459.miut-r--madeiraislandultra-trail-r-miut115.2025
+        distance_km: 117.6
+      2024:
+        utmb: 459.miut-r--madeiraislandultra-trail-r-miut115.2024
+        distance_km: 116
+      2023:
+        utmb: 459.miut-r--madeiraislandultra-trail-r-miut115.2023
+        distance_km: 116
+      2022:
+        utmb: 459.miut-r--madeiraislandultra-trail-r-miut115.2022
+        distance_km: 115
+      2021:
+        utmb: 459.miut-r--madeiraislandultra-trail-r-miutlegend.2021
+        distance_km: 116.9
+  miut-discover:
+    name: "MIUT Discover"
+    distance_km: 56
+    elevation_gain: 2810
+    editions:
+      2026:
+        utmb: 21663.miut-r--madeiraislandultra-trail-r-miutdiscover.2026
+      2025:
+        utmb: 21663.miut-r--madeiraislandultra-trail-r-miut60.2025
+        elevation_gain: 3315
+      2024:
+        utmb: 21663.miut-r--madeiraislandultra-trail-r-miut60.2024
+        distance_km: 58.5
+      2023:
+        utmb: 21663.miut-r--madeiraislandultra-trail-r-miut60.2023
+        distance_km: 58.5
+      2022:
+        utmb: 21663.miut-r--madeiraislandultra-trail-r-miut60.2022
+        distance_km: 58.5
+      2021:
+        utmb: 21663.miut-r--madeiraislandultra-trail-r-miutdiscover.2021
+        distance_km: 61.9
+        elevation_gain: 3610

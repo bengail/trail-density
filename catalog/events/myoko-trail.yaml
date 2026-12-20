@@ -1,0 +1,10 @@
+name: "Myoko Trail"
+country: JP
+races:
+  myoko-trail:
+    name: "Myoko Trail"
+    distance_km: 23.5
+    elevation_gain: 1783
+    editions:
+      2026:
+        utmb: 68294.goldentrailworldseriesmyokotrail23-5km.2026

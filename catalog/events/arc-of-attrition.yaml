@@ -1,0 +1,30 @@
+name: "Arc of Attrition by UTMB"
+country: GB
+races:
+  arc-25:
+    name: "Arc of Attrition 25"
+    distance_km: 41.2
+    elevation_gain: 1240
+    editions:
+      2026:
+        utmb: 45528.arcofattritionbyutmbarc25.2026
+      2025:
+        utmb: 45528.arcofattritionbyutmbarc25.2025
+        elevation_gain: 1000
+  arc-50:
+    name: "Arc of Attrition 50"
+    distance_km: 80.5
+    elevation_gain: 2550
+    editions:
+      2026:
+        utmb: 12555.arcofattritionbyutmbarc50.2026
+      2025:
+        utmb: 12555.arcofattritionbyutmbarc50.2025
+      2024:
+        utmb: 12555.arcofattritionbyutmbarc50.2024
+      2023:
+        utmb: 12555.arcofattritionbyutmbarc50.2023
+      2022:
+        utmb: 12555.arcofattritionbyutmbarc50.2022
+        distance_km: 83.3
+        elevation_gain: 3027

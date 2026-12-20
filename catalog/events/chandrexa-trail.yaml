@@ -8,6 +8,7 @@ races:
     editions:
       2025:
         utmb: 37818.chandrexatrailchandrexach35.2025
+        itra: https://itra.run/Races/RaceResults/Chandrexa.Trail.ch35/2025/100922
       2024:
         utmb: 37818.chandrexatrailchandrexach35.2024
       2023:
@@ -19,6 +20,7 @@ races:
     editions:
       2025:
         utmb: 50830.chandrexatrailch23.2025
+        itra: https://itra.run/Races/RaceResults/chandrexa.trail.ch23/2025/100923
   chandrexa-18k:
     name: "Chandrexa Trail 18K"
     distance_km: 19
@@ -26,6 +28,7 @@ races:
     editions:
       2025:
         utmb: 31326.chandrexatrailchandrexach18.2025
+        itra: https://itra.run/Races/RaceResults/chandrexa.trail.ch18/2025/100924
       2023:
         utmb: 31326.chandrexatrailchandrexatrailch18.2023
       2022:

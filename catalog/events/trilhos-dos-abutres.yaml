@@ -1,0 +1,27 @@
+name: "Trilhos dos Abutres"
+country: PT
+races:
+  trilhos-dos-abutres-32k:
+    name: "Trilhos dos Abutres 32K"
+    distance_km: 32
+    elevation_gain: 1500
+    editions:
+      2025:
+        utmb: 3713.trilhosdosabutrestrilhos.2025
+      2024:
+        utmb: 3713.trilhosdosabutrestrilhos.2024
+      2022:
+        utmb: 3713.trilhosdosabutrestrilhos.2022
+        distance_km: 30.2
+        elevation_gain: 1330
+  ultra-trilhos-dos-abutres:
+    name: "Ultra Trilhos dos Abutres"
+    distance_km: 50
+    elevation_gain: 2500
+    editions:
+      2025:
+        utmb: 1309.trilhosdosabutresultratrilhos.2025
+      2024:
+        utmb: 1309.trilhosdosabutresultratrilhos.2024
+      2022:
+        utmb: 1309.trilhosdosabutresultratrilhos.2022

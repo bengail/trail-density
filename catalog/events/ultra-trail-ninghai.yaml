@@ -8,14 +8,18 @@ races:
     editions:
       2026:
         utmb: 5913.kolonsportultra-trailninghaiutnh100.2026
+        itra: https://itra.run/Races/RaceResults/KOLON.SPORT.Ultra.Trail®.Ninghai.UTNH.100/2026/118119
       2025:
         utmb: 5913.ultra-trailninghaibyutmbutnh105.2025
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail®.Ninghai.By.UTMB.UTNH.105/2025/110553
       2024:
         utmb: 5913.ultra-trailninghaibyutmbutnh105.2024
         distance_km: 106
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail®.Ninghai.UTNH/2024/96500
       2023:
         utmb: 5913.ultra-trailninghaibyutmbutnh105.2023
         distance_km: 106.4
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail®.Ninghai.UTNH/2023/77920
   ninghai-cnh60:
     name: "Ninghai CNH60"
     distance_km: 58.3

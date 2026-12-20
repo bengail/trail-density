@@ -1,0 +1,14 @@
+name: "RunThrough Trails Lake District"
+country: GB
+races:
+  lake-district-48k:
+    name: "Lake District 48K"
+    distance_km: 48
+    elevation_gain: 1911
+    editions:
+      2026:
+        utmb: 50790.runthroughtrailslakedistrictlakedistrict48k.2026
+      2025:
+        utmb: 50790.runthroughtrailslakedistrictlakedistrict50k.2025
+        distance_km: 50
+        elevation_gain: 2758

@@ -1,0 +1,24 @@
+name: "Povoação Trail"
+country: PT
+races:
+  povoacao-trail:
+    name: "Povoação Trail"
+    distance_km: 30
+    elevation_gain: 2000
+    editions:
+      2026:
+        utmb: 30649.povoacaotrailpovoacaotrail.2026
+      2025:
+        utmb: 30649.povoacaotrailpovoacaotrail.2025
+      2024:
+        utmb: 30649.povoacaotrailpovoacaotrail.2024
+        distance_km: 25
+        elevation_gain: 1600
+      2023:
+        utmb: 30649.povoacaotrailpovoacaotraillongo.2023
+        distance_km: 24
+        elevation_gain: 1500
+      2022:
+        utmb: 30649.povoacaotrailpovoacaotraillongo.2022
+        distance_km: 24
+        elevation_gain: 1500

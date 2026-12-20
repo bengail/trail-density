@@ -8,21 +8,27 @@ races:
     editions:
       2026:
         utmb: 3753.thecanyonsendurancerunsbyutmb-r-100k.2026
+        itra: https://itra.run/Races/RaceResults/The.Canyons.Endurance.Runs.by.UTMB.100K/2026/121286
       2025:
         utmb: 3753.thecanyonsendurancerunsbyutmb-r-100k.2025
+        itra: https://itra.run/Races/RaceResults/The.Canyons.Endurance.Runs.100.Km/2025/105111
       2024:
         utmb: 3753.hokacanyonsendurancerunsbyutmb-r-100k.2024
+        itra: https://itra.run/Races/RaceResults/The.Canyons.Endurance.Runs.by.UTMB.100.Km/2024/90671
       2023:
         utmb: 3753.thecanyonsendurancerunsbyutmb-r-100km.2023
         elevation_gain: 5095
+        itra: https://itra.run/Races/RaceResults/The.Canyons.Endurance.Runs.100.Km/2023/84254
       2022:
         utmb: 3753.thecanyonsendurancerunsbyutmb-r-100km.2022
         distance_km: 95.9
         elevation_gain: 4610
+        itra: https://itra.run/Races/RaceResults/The.Canyons.Endurance.Runs.100.Km/2022/80819
       2021:
         utmb: 3753.thecanyonsendurancerunsbyutmb-r-100k.2021
         distance_km: 95.9
         elevation_gain: 4610
+        itra: https://itra.run/Races/RaceResults/The.Canyons.100K.100.Km/2021/69939
   canyons-50k:
     name: "Canyons 50K"
     distance_km: 50
@@ -30,15 +36,19 @@ races:
     editions:
       2026:
         utmb: 2983.thecanyonsendurancerunsbyutmb-r-50k.2026
+        itra: https://itra.run/Races/RaceResults/The.Canyons.Endurance.Runs.by.UTMB.50K/2026/121287
       2025:
         utmb: 2983.thecanyonsendurancerunsbyutmb-r-50k.2025
+        itra: https://itra.run/Races/RaceResults/The.Canyons.Endurance.Runs.50.km/2025/105114
       2024:
         utmb: 2983.hokacanyonsendurancerunsbyutmb-r-50k.2024
         elevation_gain: 1508
       2023:
         utmb: 2983.thecanyonsendurancerunsbyutmb-r-50km.2023
         elevation_gain: 1448
+        itra: https://itra.run/Races/RaceResults/The.Canyons.Endurance.Runs.50.km/2023/84255
       2022:
         utmb: 2983.thecanyonsendurancerunsbyutmb-r-50km.2022
         distance_km: 52.8
         elevation_gain: 2800
+        itra: https://itra.run/Races/RaceResults/The.Canyons.Endurance.Runs.50.km/2022/80820

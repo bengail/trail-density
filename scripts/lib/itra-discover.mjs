@@ -5,11 +5,15 @@ import { ITRA_DELAY_MS } from "./session.mjs";
 
 const SEARCH_URL = "https://itra.run/Races/FindRaceResults";
 
+// The site's country filter hardly ever answers (2026-12): search without it and filter the result.
 // → [{ name, country, distances: [{ km, elevation, url }] }] for events with published results.
 export async function searchItra(context, terms, { from = "01-01-2023", to = todayDDMMYYYY(), country = null } = {}) {
   const page = await context.newPage();
   try {
-    await page.goto(SEARCH_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
+    const resp = await page.goto(SEARCH_URL, { waitUntil: "domcontentloaded", timeout: 60000 });
+    if (resp?.status() === 405) throw new Error("ITRA_CAPTCHA");
+    await page.waitForSelector('input[name="__RequestVerificationToken"]', { state: "attached", timeout: 60000 });
+    await page.waitForTimeout(1500);                     // the page may reload itself once (anti-bot check)
     await page.waitForSelector('input[name="__RequestVerificationToken"]', { state: "attached", timeout: 60000 });
     // Submit the search form from inside the page so cookies + CSRF token are the browser's own.
     const html = await page.evaluate(async ({ url, terms, from, to, country }) => {
@@ -20,7 +24,7 @@ export async function searchItra(context, terms, { from = "01-01-2023", to = tod
         "Input.NationalLeagues": "false", "Input.NationalLeague": "false",
       });
       if (country) p.set("Input.Country", country);
-      const r = await fetch(url, { method: "POST", body: p, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+      const r = await fetch(url, { method: "POST", body: p, headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: AbortSignal.timeout(40000) });
       return r.text();
     }, { url: SEARCH_URL, terms, from, to, country });
     return parseRaceCards(html);
@@ -57,7 +61,7 @@ export async function raceHistory(context, resultsUrl) {
       if (!best) { unmatched.push(`${ed.year} (page: ${current?.name ?? "?"})`); continue; }
       years.push({ year: ed.year, url: `https://itra.run/Races/RaceResults/${best.slug}/${ed.year}/${best.itraId}`, name: best.name });
     } catch (e) {
-      if (e.message === "ITRA_LOGIN_REQUIRED") throw e;
+      if (e.message === "ITRA_LOGIN_REQUIRED" || e.message === "ITRA_CAPTCHA") throw e;
       unmatched.push(ed.year);
     }
   }
@@ -67,7 +71,7 @@ export async function raceHistory(context, resultsUrl) {
 
 // ── Parsing ──────────────────────────────────────────────────────────────────
 
-function parseResultsPageInfo(html, url) {
+export function parseResultsPageInfo(html, url) {
   const ids = itraIdFromUrl(url);
   const eventName = decode(html.match(/<h1[^>]*class="[^"]*itra-green[^"]*"[^>]*>\s*([^<]+?)\s*<\/h1>/)?.[1] || "")
     .replace(/\s+\d{4}$/, "");

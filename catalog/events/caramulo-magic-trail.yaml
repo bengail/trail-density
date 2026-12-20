@@ -1,0 +1,10 @@
+name: "Caramulo Magic Trail"
+country: PT
+races:
+  caramulo-24k:
+    name: "Caramulo Magic Trail 24K"
+    distance_km: 24
+    elevation_gain: 1183
+    editions:
+      2025:
+        utmb: 52768.caramulomagictrailcn24k.2025

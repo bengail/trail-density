@@ -1,0 +1,47 @@
+name: "Ultra-Trail Snowdonia by UTMB"
+country: GB
+races:
+  eryri-100k:
+    name: "Eryri 100K"
+    distance_km: 106
+    elevation_gain: 5400
+    editions:
+      2026:
+        utmb: 12785.ultra-trailsnowdoniabyutmb-r-eryri100k.2026
+      2025:
+        utmb: 12785.ultra-trailsnowdoniabyutmb-r-uts100k.2025
+        elevation_gain: 6460
+      2024:
+        utmb: 12785.ultra-trailsnowdoniabyutmb-r-uts100k.2024
+        elevation_gain: 6503
+      2023:
+        utmb: 12785.ultra-trailsnowdoniabyutmb-r-uts100k.2023
+        elevation_gain: 6590
+      2022:
+        utmb: 12785.ultra-trail-r-snowdoniabyutmb-r-uts100.2022
+        distance_km: 101.1
+        elevation_gain: 6820
+      2021:
+        utmb: 12785.ultra-trail-r-snowdoniauts100.2021
+        distance_km: 101.9
+        elevation_gain: 6660
+  eryri-50k:
+    name: "Eryri 50K"
+    distance_km: 56
+    elevation_gain: 3400
+    editions:
+      2026:
+        utmb: 21619.ultra-trailsnowdoniabyutmb-r-eryri50k.2026
+      2025:
+        utmb: 21619.ultra-trailsnowdoniabyutmb-r-uts50k.2025
+        distance_km: 57.7
+      2024:
+        utmb: 21619.ultra-trailsnowdoniabyutmb-r-uts50k.2024
+      2023:
+        utmb: 21619.ultra-trailsnowdoniabyutmb-r-uts50k.2023
+      2022:
+        utmb: 21619.ultra-trail-r-snowdoniabyutmb-r-uts50.2022
+        distance_km: 50
+      2021:
+        utmb: 21619.ultra-trail-r-snowdoniauts50.2021
+        distance_km: 51.4

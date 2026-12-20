@@ -1,0 +1,10 @@
+name: "Kalkkögeltrail"
+country: AT
+races:
+  kalkkogeltrail:
+    name: "Kalkkögeltrail"
+    distance_km: 42
+    elevation_gain: 3030
+    editions:
+      2026:
+        utmb: 66820.kalkkogeltrailkalkkogeltrail.2026

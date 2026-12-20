@@ -1,0 +1,20 @@
+name: "Hochkönigman"
+country: AT
+races:
+  hochkonig-skyrace:
+    name: "Hochkönig Skyrace"
+    distance_km: 34.9
+    elevation_gain: 2920
+    editions:
+      2025:
+        utmb: 13673.hochkonigmanhochkonigskyrace.2025
+      2024:
+        utmb: 13673.hochkonigmanhochkonigskyrace.2024
+      2023:
+        utmb: 13673.hochkonigmanhochkonigskyrace.2023
+      2022:
+        utmb: 13673.hochkonigmanhochkonigskyrace.2022
+        distance_km: 32.2
+      2021:
+        utmb: 13673.hochkonigmanhochkonigskyrace.2021
+        distance_km: 32.6

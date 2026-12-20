@@ -8,16 +8,22 @@ races:
     editions:
       2026:
         utmb: 1334.lavaredoultratrailbyutmb-r-lavaredo50k.2026
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.Lavaredo.50K/2026/121282
       2025:
         utmb: 1334.lavaredoultratrailbyutmb-r-lavaredo50k.2025
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.LAVAREDO.50K/2025/106632
       2024:
         utmb: 1334.lavaredoultratrailbyutmb-r-lavaredo50k.2024
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.LAVAREDO.50K/2024/95205
       2023:
         utmb: 1334.lavaredoultratrailbyutmb-r-lavaredo50k.2023
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.Cortina.Trail/2023/85656
       2022:
         utmb: 1334.lavaredoultratrail-r-byutmb-r-cortinatrail.2022
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.Cortina.Trail/2022/77603
       2021:
         utmb: 1334.lavaredoultratrailbyutmb-r-lavaredo50k.2021
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.Cortina.Trail/2021/70984
   lavaredo-120k:
     name: "Lavaredo 120K"
     distance_km: 120
@@ -25,16 +31,22 @@ races:
     editions:
       2026:
         utmb: 178.lavaredoultratrailbyutmb-r-lavaredo120k.2026
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.Lavaredo.120K/2026/121281
       2025:
         utmb: 178.lavaredoultratrailbyutmb-r-lavaredo120k.2025
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.120km/2025/106633
       2024:
         utmb: 178.lavaredoultratrailbyutmb-r-lavaredo120k.2024
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.Lavaredo.Ultra.Trail/2024/95207
       2023:
         utmb: 178.lavaredoultratrailbyutmb-r-lavaredo120k.2023
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.Lavaredo.Ultra.Trail/2023/85655
       2022:
         utmb: 178.lavaredoultratrail-r-byutmb-r-lavaredoultratrail.2022
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.Lavaredo.Ultra.Trail/2022/77602
       2021:
         utmb: 178.lavaredoultratrailbyutmb-r-lavaredo120k.2021
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.Lavaredo.Ultra.Trail/2021/70983
   lavaredo-80k:
     name: "Lavaredo 80K"
     distance_km: 80
@@ -42,18 +54,24 @@ races:
     editions:
       2026:
         utmb: 15547.lavaredoultratrailbyutmb-r-lavaredo80k.2026
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.Lavaredo.80K/2026/121284
       2025:
         utmb: 15547.lavaredoultratrailbyutmb-r-lavaredo80k.2025
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.UltraDolomites/2025/106634
       2024:
         utmb: 15547.lavaredoultratrailbyutmb-r-lavaredo80k.2024
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.UltraDolomites/2024/95208
       2023:
         utmb: 15547.lavaredoultratrailbyutmb-r-lavaredo80k.2023
         elevation_gain: 5064
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.UltraDolomites/2023/85658
       2022:
         utmb: 15547.lavaredoultratrail-r-byutmb-r-ultradolomites.2022
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.UltraDolomites/2022/77605
       2021:
         utmb: 15547.lavaredoultratrailbyutmb-r-lavaredo80k.2021
         elevation_gain: 4013
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.UltraDolomites/2021/70986
   lavaredo-20k:
     name: "Lavaredo 20K"
     distance_km: 20
@@ -61,17 +79,23 @@ races:
     editions:
       2026:
         utmb: 3905.lavaredoultratrailbyutmb-r-lavaredo20k.2026
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.Lavaredo.20K/2026/121283
       2025:
         utmb: 3905.lavaredoultratrailbyutmb-r-lavaredo20k.2025
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.LAVAREDO.20K/2025/106631
       2024:
         utmb: 3905.lavaredoultratrailbyutmb-r-lavaredo20k.2024
         distance_km: 19.3
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.LAVAREDO.20K/2024/95204
       2023:
         utmb: 3905.lavaredoultratrailbyutmb-r-lavaredo20k.2023
         distance_km: 20.7
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.by.UTMB.Cortina.Skyrace/2023/85657
       2022:
         utmb: 3905.lavaredoultratrail-r-byutmb-r-cortinaskyrace.2022
         distance_km: 20.7
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.Cortina.Skyrace/2022/77604
       2021:
         utmb: 3905.lasportivalavaredoultratrailcortinaskyrace.2021
         distance_km: 20.7
+        itra: https://itra.run/Races/RaceResults/La.Sportiva.Lavaredo.Ultra.Trail.Cortina.Skyrace/2021/70985

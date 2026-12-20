@@ -52,7 +52,7 @@ try {
       if (cmd === "refresh") changed += await refreshUtmb(job);
       if (cmd !== "refresh" || changed) added.push(job.race);
     } catch (e) {
-      if (e.message === "ITRA_LOGIN_REQUIRED") throw e;
+      if (e.message === "ITRA_LOGIN_REQUIRED" || e.message === "ITRA_CAPTCHA") throw e;
       console.log(`  ✗ ${e.message.split("\n")[0]}`);
     }
   }

@@ -1,0 +1,22 @@
+name: "Grande Trail Serra d'Arga"
+country: PT
+races:
+  serra-d-arga-17k:
+    name: "Grande Trail Serra d'Arga 17K"
+    distance_km: 17
+    elevation_gain: 550
+    editions:
+      2026:
+        utmb: 19959.grandetrailserrad-argagtsa17km.2026
+      2025:
+        utmb: 19959.grandetrailserrad-argagtsa17km.2025
+      2024:
+        utmb: 19959.grandetrailserrad-argagtsa17km.2024
+      2023:
+        utmb: 19959.grandetrailserrad-argagtsa17km.2023
+      2022:
+        utmb: 19959.grandetrailserrad-argagtsa17km.2022
+      2021:
+        utmb: 19959.grandetrailserrad-argagtsa15km.2021
+        distance_km: 15
+        elevation_gain: 680

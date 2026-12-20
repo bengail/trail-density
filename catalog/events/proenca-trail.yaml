@@ -1,0 +1,10 @@
+name: "Proença Trail"
+country: PT
+races:
+  proenca-trail-100k:
+    name: "Proença Trail Ultra Endurance"
+    distance_km: 99.6
+    elevation_gain: 4302
+    editions:
+      2025:
+        utmb: 57538.proencatrailtrailultraendurance.2025
