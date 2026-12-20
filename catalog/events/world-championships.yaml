@@ -1,0 +1,88 @@
+# World championships of trail (IAU/ITRA until 2019) and of mountain and trail running (WMTRC since 2022).
+# No country: the venue changes every edition (see the comments).
+# Not on ITRA nor UTMB (searched by name, country and date, 2026-12-19): Chiang Mai 2022 (all races), Serre Chevalier 2009, Huntsville 2007.
+# Before 2022 there was a single trail race per edition: filed by distance, 44–49 km as short, 77 km and more as long.
+name: "Championnats du monde de trail"
+races:
+  world-championships-long-trail:
+    name: "Championnats du monde – Trail long"
+    distance_km: 81
+    elevation_gain: 5413
+    series: [world-championships]
+    editions:
+      2025:   # Canfranc, ES
+        itra: https://itra.run/Races/RaceResults/WMTRC..World.Mountain.and.Trail.Running.Championships.Canfranc.Pirineos.LONG.TRAIL.82K/2025/109332
+        utmb: 56410.wmtrc2025-worldmountainandtrailrunningchampionshipslongtrail82km.2025
+      2023:   # Innsbruck-Stubai, AT
+        itra: https://itra.run/Races/RaceResults/WMTRC.Innsbruck.Stubai.Trail.Long/2023/84038
+        distance_km: 87
+        elevation_gain: 6030
+      2018:   # Penyagolosa, ES
+        itra: https://itra.run/Races/RaceResults/Penyagolosa.Trails.HG.IAUTWC/2018/26391
+        utmb: 11003.penyagolosatrailshgiautwc.2018
+        distance_km: 85
+        elevation_gain: 4900
+      2016:   # Peneda-Gerês, PT
+        itra: https://itra.run/Races/RaceResults/Trans.Peneda.Gerês.Trail.World.Championships/2016/13793
+        utmb: 5483.transpenedagerestrailworldchampionships.2016
+        distance_km: 85
+        elevation_gain: 4680
+      2015:   # Annecy, FR
+        itra: https://itra.run/Races/RaceResults/MaXi.Race.Du.Lac.D.Annecy.IAUTWC.Trail.World.Championships/2015/10240
+        utmb: 3830.maxi-racedulacd-annecyiautwc-trailworldchampionships.2015
+        distance_km: 82
+        elevation_gain: 5155
+      2013:   # Llanrwst, GB
+        utmb: 2085.llanrwstconwyiautrailworldchampionships.2013
+        distance_km: 77
+      2011:   # Connemara, IE (88 km on UTMB, 71.5 km for the IAU)
+        utmb: 1196.runconnemaraiautrailworldchampionships.2011
+        distance_km: 71.5
+  world-championships-short-trail:
+    name: "Championnats du monde – Trail court"
+    distance_km: 45
+    elevation_gain: 3657
+    series: [world-championships]
+    editions:
+      2025:   # Canfranc, ES
+        itra: https://itra.run/Races/RaceResults/WMTRC..World.Mountain.and.Trail.Running.Championships.Canfranc.Pirineos.SHORT.TRAIL.45K/2025/109331
+        utmb: 56412.wmtrc2025-worldmountainandtrailrunningchampionshipsshorttrail45k.2025
+      2023:   # Innsbruck-Stubai, AT
+        itra: https://itra.run/Races/RaceResults/WMTRC.Innsbruck.Stubai.Trail.Short/2023/84039
+        distance_km: 44
+        elevation_gain: 3250
+      2019:   # Miranda do Corvo, PT
+        itra: https://itra.run/Races/RaceResults/Abutres.Trail.World.Championships..TWC.2019/2019/35545
+        utmb: 15085.abutrestrailworldchampionshipstwc2019.2019
+        distance_km: 44
+        elevation_gain: 2120
+      2017:   # Badia Prataglia, IT
+        itra: https://itra.run/Races/RaceResults/Trail.Sacred.Forests.IAUTWC.Trail.World.Championships/2017/16877
+        utmb: 4841.trailsacredforestsiautwc-trailworldchampionships.2017
+        distance_km: 49
+        elevation_gain: 2990
+  world-championships-classic:
+    name: "Championnats du monde – Montagne classique"
+    distance_km: 14
+    elevation_gain: 775
+    series: [world-championships]
+    editions:
+      2025:   # Canfranc, ES
+        itra: https://itra.run/Races/RaceResults/WMTRC..World.Mountain.and.Trail.Running.Championships.Canfranc.Pirineos.CLASSIC.14KM/2025/109330
+        utmb: 56414.wmtrc2025-worldmountainandtrailrunningchampionshipsclassic14k.2025
+      2023:   # Innsbruck-Stubai, AT
+        itra: https://itra.run/Races/RaceResults/WMTRC.Innsbruck.Stubai.Mountain.Classic/2023/84041
+        elevation_gain: 750
+  world-championships-uphill:
+    name: "Championnats du monde – Vertical"
+    discipline: uphill
+    distance_km: 6
+    elevation_gain: 992
+    series: [world-championships]
+    editions:
+      2025:   # Canfranc, ES
+        itra: https://itra.run/Races/RaceResults/WMTRC..World.Mountain.and.Trail.Running.Championships.Canfranc.Pirineos.VERTICAL.UPHILL/2025/109329
+      2023:   # Innsbruck-Stubai, AT
+        itra: https://itra.run/Races/RaceResults/WMTRC.Innsbruck.Stubai.Vertical/2023/84040
+        distance_km: 7
+        elevation_gain: 1030

@@ -16,7 +16,7 @@ const sorts = ["index", "mean3", "best"] as const;
   <section class="national" id="coureurs" data-national data-lang={lang}>
     <div class="head">
       <h2>{x.title}</h2>
-      <p class="muted sub">{x.sub(data.runners.filter(r => r.sex === "F").length, day!)}</p>
+      <p class="muted sub">{x.sub(data.runners.filter(r => r.sex === "F" && r.index != null).length, data.runners.filter(r => r.index == null).length, day!)}</p>
     </div>
     <div class="tools">
       <div class="seg" role="group" aria-label={x.by}>
