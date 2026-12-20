@@ -1,0 +1,10 @@
+name: "Port del Comte Skyrace"
+country: ES
+races:
+  port-del-comte-skyrace:
+    name: "Port del Comte Skyrace"
+    distance_km: 21.36
+    elevation_gain: 1503
+    editions:
+      2026:
+        utmb: 61358.portdelcomteskyraceportdelcomteskyrace.2026

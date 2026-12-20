@@ -1,0 +1,26 @@
+name: "Trail del Patriarca"
+country: IT
+races:
+  trail-del-patriarca:
+    name: "Trail del Patriarca"
+    distance_km: 26
+    elevation_gain: 1650
+    editions:
+      2026:
+        utmb: 33210.traildelpatriarcatraildelpatriarca.2026
+      2025:
+        utmb: 33210.traildelpatriarcatraildelpatriarca.2025
+      2024:
+        utmb: 33210.traildelpatriarcatraildelpatriarca.2024
+        distance_km: 25
+        elevation_gain: 1400
+      2023:
+        utmb: 33210.traildelpatriarcatraildelpatriarca.2023
+        distance_km: 25
+        elevation_gain: 1400
+      2022:
+        utmb: 33210.traildelpatriarcatraildelpatriarca.2022
+        distance_km: 25
+        elevation_gain: 1400
+      2021:
+        utmb: 33210.traildelpatriarcatraildelpatriarca.2021

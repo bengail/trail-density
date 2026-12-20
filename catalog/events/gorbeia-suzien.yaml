@@ -1,0 +1,17 @@
+name: "Gorbeia Suzien"
+country: ES
+races:
+  gorbeia-suzien-skyrace:
+    name: "Gorbeia Suzien Skyrace"
+    distance_km: 32
+    elevation_gain: 2400
+    editions:
+      2026:
+        utmb: 65352.gorbeiasuziengorbeiasuzienskyrace.2026
+  gorbeia-suzien-21k:
+    name: "Gorbeia Suzien 21K"
+    distance_km: 21
+    elevation_gain: 1200
+    editions:
+      2026:
+        utmb: 65354.gorbeiasuziengorbeiasuzien21k.2026

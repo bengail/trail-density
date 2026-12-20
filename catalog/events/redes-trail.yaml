@@ -1,0 +1,40 @@
+name: "Sobrescobio Redes Trail"
+country: ES
+races:
+  redes-trail-sot-skyrace:
+    name: "SOT Skyrace (Redes Trail)"
+    distance_km: 32
+    elevation_gain: 2100
+    editions:
+      2026:
+        utmb: 34382.edpsobrescobioredestrailsotskyrace.2026
+      2025:
+        utmb: 34382.sobresobioredestrailskyraceredestrail.2025
+      2024:
+        utmb: 34382.sobresobioredestrailskyraceredestrail.2024
+      2023:
+        utmb: 34382.sobresobioredestrailsotoriginaltrail.2023
+      2022:
+        utmb: 34382.serondaredestrailsotoriginaltrail.2022
+        distance_km: 28.3
+  redes-trail-sst-speedtrail:
+    name: "SST Speedtrail (Redes Trail)"
+    distance_km: 17.5
+    elevation_gain: 1100
+    editions:
+      2026:
+        utmb: 34380.edpsobrescobioredestrailsstspeedtrail.2026
+      2025:
+        utmb: 34380.sobresobioredestrailsstspeedtrail.2025
+      2024:
+        utmb: 34380.sobresobioredestrailsstspeedtrail.2024
+        distance_km: 14.6
+        elevation_gain: 875
+      2023:
+        utmb: 34380.sobresobioredestrailsstspeedtrail.2023
+        distance_km: 14.6
+        elevation_gain: 875
+      2022:
+        utmb: 34380.serondaredestrailsstspeedtrail.2022
+        distance_km: 14.6
+        elevation_gain: 875

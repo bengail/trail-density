@@ -1,0 +1,18 @@
+name: "VK2"
+country: IT
+races:
+  vk2:
+    name: "VK2"
+    distance_km: 11
+    elevation_gain: 2100
+    editions:
+      2026:
+        utmb: 43570.vk2vk2.2026
+      2024:
+        utmb: 43570.vtmbvk2000.2024
+      2023:
+        utmb: 43570.vtmbvk2000.2023
+        elevation_gain: 2330
+      2022:
+        utmb: 43570.vtmbvertical-vk2.2022
+        distance_km: 11.7

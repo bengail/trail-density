@@ -1,0 +1,35 @@
+name: "Primiero Dolomiti Marathon"
+country: IT
+races:
+  primiero-dolomiti-marathon:
+    name: "Primiero Dolomiti Marathon"
+    distance_km: 42
+    elevation_gain: 1243
+    editions:
+      2026:
+        utmb: 52480.primierodolomitimarathonprimierodolomitimarathon.2026
+      2025:
+        utmb: 52480.primierodolomitimarathonprimierodolomitimarathon.2025
+      2024:
+        utmb: 52480.primierodolomitimarathonprimierodolomitimarathon.2024
+      2023:
+        utmb: 52480.primierodolomitimarathonprimierodolomitimarathon.2023
+      2022:
+        utmb: 52480.primierodolomitimarathonprimierodolomitimarathon.2022
+      2021:
+        utmb: 52480.primierodolomitimarathonprimierodolomitimarathon.2021
+  san-martino-di-castrozza-trail:
+    name: "San Martino di Castrozza Trail"
+    distance_km: 26
+    elevation_gain: 448
+    editions:
+      2026:
+        utmb: 52482.primierodolomitimarathonsanmartinodicastrozzatrail.2026
+      2025:
+        utmb: 52482.primierodolomitimarathonsanmartinodicastrozzatrail.2025
+      2024:
+        utmb: 52482.primierodolomitimarathonsanmartinodicastrozzatrail.2024
+      2023:
+        utmb: 52482.primierodolomitimarathonsanmartinodicastrozzatrail.2023
+      2022:
+        utmb: 52482.primierodolomitimarathonsanmartinodicastrozzatrail.2022

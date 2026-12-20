@@ -1,0 +1,16 @@
+name: "Desafío Galayos"
+country: ES
+races:
+  desafio-galayos-60k:
+    name: "Desafío Galayos 60K"
+    distance_km: 60
+    elevation_gain: 4300
+    editions:
+      2026:
+        utmb: 44012.viiidesafiogalayos2026ultra60kdesafiogalayosgredos2026.2026
+      2025:
+        utmb: 44012.viidesafiogalayos55kdesafiogalayosgredos2024.2025
+        distance_km: 55
+      2024:
+        utmb: 44012.videsafiogalayos55kdesafiogalayosgredos2024.2024
+        distance_km: 55

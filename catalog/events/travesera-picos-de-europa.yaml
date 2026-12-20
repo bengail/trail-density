@@ -1,0 +1,21 @@
+name: "Travesera Integral Picos de Europa"
+country: ES
+races:
+  travesera-74k:
+    name: "Travesera Picos de Europa 74K"
+    distance_km: 74
+    elevation_gain: 6560
+    editions:
+      2026:
+        utmb: 54.traveseraintegralpicosdeeuropatravesera74k.2026
+      2025:
+        utmb: 54.traveseraintegralpicosdeeuropatravesera74k.2025
+      2024:
+        utmb: 54.traveseraintegralpicosdeeuropatravesera74k.2024
+      2023:
+        utmb: 54.traveseraintegralpicosdeeuropatravesera74k.2023
+      2022:
+        utmb: 54.picosdeeuropatraveseraintegraltravesera74k.2022
+      2021:
+        utmb: 54.picosdeeuropatraveseraintegraltravesera74k.2021
+        distance_km: 78.6

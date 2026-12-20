@@ -1,0 +1,10 @@
+name: "Trail Port Sant Miquel"
+country: ES
+races:
+  trail-port-sant-miquel-27k:
+    name: "Trail Port Sant Miquel 27K"
+    distance_km: 27
+    elevation_gain: 1620
+    editions:
+      2025:
+        utmb: 51624.viiitrailportsantmiquelrecorrido27km.2025

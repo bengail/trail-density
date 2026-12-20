@@ -1,0 +1,20 @@
+name: "Tour des Alpages"
+country: CH
+races:
+  tour-des-alpages:
+    name: "Tour des Alpages"
+    distance_km: 16.7
+    elevation_gain: 600
+    editions:
+      2026:
+        utmb: 33834.tourdesalpagestourdesalpages.2026
+      2025:
+        utmb: 33834.tourdesalpagestourdesalpages.2025
+      2024:
+        utmb: 33834.tourdesalpagestourdesalpages.2024
+        elevation_gain: 860
+      2023:
+        utmb: 33834.tourdesalpagestourdesalpages.2023
+        elevation_gain: 860
+      2022:
+        utmb: 33834.tourdesalpagestourdesalpages.2022

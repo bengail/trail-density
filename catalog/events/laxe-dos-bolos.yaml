@@ -1,0 +1,10 @@
+name: "Trail Laxe dos Bolos"
+country: ES
+races:
+  laxe-dos-bolos-maraton:
+    name: "Laxe dos Bolos Maratón"
+    distance_km: 43.2
+    elevation_gain: 2365
+    editions:
+      2026:
+        utmb: 55598.traillaxedosbolosmaraton.2026

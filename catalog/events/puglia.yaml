@@ -1,0 +1,12 @@
+name: "Puglia by UTMB"
+country: IT
+races:
+  castellaneta-underground-trail:
+    name: "Castellaneta Underground Trail"
+    distance_km: 50
+    elevation_gain: 1000
+    editions:
+      2026:
+        utmb: 52852.pugliabyutmb-r-castellanetaundergroundtrail.2026
+      2025:
+        utmb: 52852.pugliabyutmb-r-castellanetaundergroundtrail.2025

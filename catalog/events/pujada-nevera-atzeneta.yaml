@@ -1,0 +1,16 @@
+name: "Pujada a la Nevera d'Atzeneta"
+country: ES
+races:
+  pujada-nevera-atzeneta:
+    name: "Pujada a la Nevera d'Atzeneta"
+    distance_km: 27.3
+    elevation_gain: 1090
+    editions:
+      2026:
+        utmb: 37680.pujadaalaneverad-atzenetapujadaalaneverad-atzeneta.2026
+      2025:
+        utmb: 37680.pujadaalaneverad-atzenetapujadaalaneverad-atzeneta.2025
+      2024:
+        utmb: 37680.pujadaalaneverad-atzenetapujadaalaneverad-atzeneta.2024
+      2023:
+        utmb: 37680.pujadaalaneverad-atzenetapujadaalaneverad-atzeneta.2023

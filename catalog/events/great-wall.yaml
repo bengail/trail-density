@@ -1,0 +1,24 @@
+name: "Ultra-Trail Great Wall by UTMB"
+country: CN
+races:
+  great-wall-50k:
+    name: "Ultra-Trail Great Wall 50K"
+    distance_km: 52
+    elevation_gain: 2100
+    editions:
+      2026:
+        utmb: 48220.ultra-trailgreatwallbyutmbmgw50.2026
+      2025:
+        utmb: 48220.ultra-trailgreatwallbyutmb50k.2025
+        distance_km: 50
+        elevation_gain: 2794
+  great-wall-30k:
+    name: "Ultra-Trail Great Wall 30K"
+    distance_km: 31
+    elevation_gain: 1460
+    editions:
+      2026:
+        utmb: 48222.ultra-trailgreatwallbyutmbngw30.2026
+      2025:
+        utmb: 48222.ultra-trailgreatwallbyutmb20k.2025
+        distance_km: 33

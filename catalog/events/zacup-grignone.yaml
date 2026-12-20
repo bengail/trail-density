@@ -1,0 +1,10 @@
+name: "ZacUP Skyrace del Grignone"
+country: IT
+races:
+  zacup-grignone:
+    name: "ZacUP Skyrace del Grignone"
+    distance_km: 27.2
+    elevation_gain: 2537
+    editions:
+      2026:
+        utmb: 67268.zacupskyracedelgrignonezacupskyracedelgrignone.2026

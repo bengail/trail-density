@@ -1,0 +1,14 @@
+name: "Bellagio Skyrace"
+country: IT
+races:
+  bellagio-skyrace:
+    name: "Bellagio Skyrace"
+    distance_km: 29
+    elevation_gain: 1900
+    editions:
+      2025:
+        utmb: 47116.bellagioskyracebellagioskyrace.2025
+      2024:
+        utmb: 47116.bellagioskyracebellagioskyrace.2024
+        distance_km: 25.7
+        elevation_gain: 1550

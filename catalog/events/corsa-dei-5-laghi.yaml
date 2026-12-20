@@ -1,0 +1,14 @@
+name: "La Corsa dei 5 Laghi"
+country: IT
+races:
+  corsa-dei-5-laghi:
+    name: "La Corsa dei 5 Laghi"
+    distance_km: 24.5
+    elevation_gain: 450
+    editions:
+      2026:
+        utmb: 43388.lacorsadei5laghilacorsadei5laghi.2026
+      2025:
+        utmb: 43388.lacorsadei5laghilacorsadei5laghi.2025
+      2024:
+        utmb: 43388.lacorsadei5laghilacorsadei5laghi.2024

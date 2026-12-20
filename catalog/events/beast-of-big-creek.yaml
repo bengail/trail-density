@@ -1,0 +1,19 @@
+name: "Beast of Big Creek"
+country: US
+races:
+  beast-of-big-creek-skyrace:
+    name: "Beast of Big Creek Skyrace"
+    distance_km: 24
+    elevation_gain: 1580
+    editions:
+      2026:
+        utmb: 33958.beastofbigcreekskyrace.2026
+      2024:
+        utmb: 33958.beastofbigcreeksummitrace.2024
+        distance_km: 23
+      2023:
+        utmb: 33958.beastofbigcreeksummitrace.2023
+        distance_km: 23
+      2022:
+        utmb: 33958.beastofbigcreeksummitrace.2022
+        distance_km: 23

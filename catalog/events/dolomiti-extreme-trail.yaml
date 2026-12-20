@@ -1,0 +1,22 @@
+name: "Dolomiti Extreme Trail"
+country: IT
+races:
+  dolomiti-extreme-trail-103k:
+    name: "Dolomiti Extreme Trail 103K"
+    distance_km: 96.9
+    elevation_gain: 6460
+    editions:
+      2026:
+        utmb: 4166.dolomitiextremetrail103k.2026
+      2025:
+        utmb: 4166.dolomitiextremetrail103k.2025
+      2024:
+        utmb: 4166.dolomitiextremetrail103k.2024
+      2023:
+        utmb: 4166.dolomitiextremetrail103k.2023
+      2022:
+        utmb: 4166.dolomitiextremetrail103k.2022
+      2021:
+        utmb: 4166.dolomitiextremetrail103k.2021
+        distance_km: 103
+        elevation_gain: 7150

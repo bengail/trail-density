@@ -1,0 +1,19 @@
+name: "Trail Verbier St Bernard by UTMB"
+country: CH
+races:
+  verbier-x-traversee:
+    name: "X-Traversée (Verbier)"
+    distance_km: 77
+    elevation_gain: 5100
+    editions:
+      2026:
+        utmb: 10439.trailverbierstbernardbyutmbx-traversee.2026
+      2025:
+        utmb: 10439.trailverbierstbernardbyutmbx-traversee.2025
+      2023:
+        utmb: 10439.trailverbierstbernardbyutmbx-traversee.2023
+      2022:
+        utmb: 10439.trailverbierstbernardbyutmbx-traversee.2022
+      2021:
+        utmb: 10439.trailverbierstbernardbyutmbx-traversee.2021
+        distance_km: 74.5

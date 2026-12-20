@@ -1,0 +1,16 @@
+name: "Cursa per muntanya nocturna de Catí"
+country: ES
+races:
+  cursa-nocturna-cati:
+    name: "Cursa nocturna de Catí"
+    distance_km: 20.8
+    elevation_gain: 1090
+    editions:
+      2026:
+        utmb: 37694.cursapermuntanyanocturnadecaticursapermuntanyanocturnadecati.2026
+      2025:
+        utmb: 37694.cursapermuntanyanocturnadecaticursapermuntanyanocturnadecati.2025
+      2024:
+        utmb: 37694.cursapermuntanyanocturnadecaticursapermuntanyanocturnadecati.2024
+      2023:
+        utmb: 37694.cursapermuntanyanocturnadecaticursapermuntanyanocturnadecati.2023

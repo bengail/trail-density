@@ -1,0 +1,43 @@
+name: "Mallorca by UTMB"
+country: ES
+races:
+  mallorca-cps:
+    name: "Mallorca Camins de pedra en sec (CPS)"
+    distance_km: 104
+    elevation_gain: 3740
+    editions:
+      2026:
+        utmb: 44438.mallorcabyutmbcaminsdepedraensec-cps-.2026
+      2025:
+        utmb: 44438.mallorcabyutmbcaminsdepedraseca-cps-.2025
+  mallorca-etm:
+    name: "Mallorca Els Tres Mils (ETM)"
+    distance_km: 56
+    elevation_gain: 2450
+    editions:
+      2026:
+        utmb: 44440.mallorcabyutmbelstresmils-etm-.2026
+      2025:
+        utmb: 44440.mallorcabyutmbelstresmils-etm-.2025
+      2024:
+        utmb: 44440.mallorcabyutmbelstresmils-etm-.2024
+  mallorca-sdt:
+    name: "Mallorca Serra de Tramuntana (SDT)"
+    distance_km: 138
+    elevation_gain: 5350
+    editions:
+      2026:
+        utmb: 44436.mallorcabyutmbserradetramuntana-sdt-.2026
+      2025:
+        utmb: 44436.mallorcabyutmbserradetramuntana-sdt-.2025
+  mallorca-cda:
+    name: "Mallorca Camins de s'Arxiduc (CDA)"
+    distance_km: 26
+    elevation_gain: 1000
+    editions:
+      2026:
+        utmb: 44442.mallorcabyutmbcaminsdes-arxiduc-cda-.2026
+      2025:
+        utmb: 44442.mallorcabyutmbcaminsdes-arxiduc-cda-.2025
+      2024:
+        utmb: 44442.mallorcabyutmbcaminsdes-arxiduc-cda-.2024

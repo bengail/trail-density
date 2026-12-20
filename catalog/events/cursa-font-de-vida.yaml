@@ -1,0 +1,16 @@
+name: "Cursa Font de Vida de Benassal"
+country: ES
+races:
+  cursa-font-de-vida:
+    name: "Cursa Font de Vida de Benassal"
+    distance_km: 21.1
+    elevation_gain: 880
+    editions:
+      2026:
+        utmb: 37816.cursafontdevidadebenassalcursafontdevidadebenassal.2026
+      2025:
+        utmb: 37816.cursafontdevidadebenassalcursafontdevidadebenassal.2025
+      2024:
+        utmb: 37816.cursafontdevidadebenassalcursafontdevidadebenassal.2024
+      2023:
+        utmb: 37816.cursafontdevidadebenassalcursafontdevidadebenassal.2023

@@ -1,0 +1,10 @@
+name: "Ultra Trail Bosques del Sur"
+country: ES
+races:
+  bosques-del-sur:
+    name: "Ultra Trail Bosques del Sur"
+    distance_km: 70.18
+    elevation_gain: 3702
+    editions:
+      2025:
+        utmb: 2656.ultratrailbosquesdelsurultratrailbosquesdelsur.2025

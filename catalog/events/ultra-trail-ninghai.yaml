@@ -1,0 +1,31 @@
+name: "Ultra-Trail Ninghai"
+country: CN
+races:
+  ninghai-utnh100:
+    name: "Ninghai UTNH100"
+    distance_km: 100.5
+    elevation_gain: 4986
+    editions:
+      2026:
+        utmb: 5913.kolonsportultra-trailninghaiutnh100.2026
+      2025:
+        utmb: 5913.ultra-trailninghaibyutmbutnh105.2025
+      2024:
+        utmb: 5913.ultra-trailninghaibyutmbutnh105.2024
+        distance_km: 106
+      2023:
+        utmb: 5913.ultra-trailninghaibyutmbutnh105.2023
+        distance_km: 106.4
+  ninghai-cnh60:
+    name: "Ninghai CNH60"
+    distance_km: 58.3
+    elevation_gain: 2400
+    editions:
+      2026:
+        utmb: 9225.kolonsportultra-trailninghaicnh60.2026
+      2025:
+        utmb: 9225.ultra-trailninghaibyutmbcnh60.2025
+      2024:
+        utmb: 9225.ultra-trailninghaibyutmbcnh60.2024
+      2023:
+        utmb: 9225.ultra-trailninghaibyutmbcnh60.2023

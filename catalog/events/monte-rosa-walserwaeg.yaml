@@ -1,0 +1,68 @@
+name: "Monte Rosa Walserwaeg by UTMB"
+country: IT
+races:
+  walserwaeg-trail:
+    name: "Walserwaeg Trail"
+    distance_km: 43
+    elevation_gain: 3100
+    editions:
+      2026:
+        utmb: 31229.monterosawalserwaegbyutmbwalserwaegtrail.2026
+      2025:
+        utmb: 31229.monterosawalserwaegbyutmbwalserwaegtrail.2025
+      2024:
+        utmb: 31229.monterosawalserwaegtrail.2024
+      2023:
+        utmb: 31229.monterosawalserwaegtrail.2023
+        distance_km: 48.8
+        elevation_gain: 3460
+      2022:
+        utmb: 31229.monterosawalserwaegtrail.2022
+        distance_km: 45
+        elevation_gain: 3500
+  regina-margherita-trail:
+    name: "Regina Margherita Trail"
+    distance_km: 15
+    elevation_gain: 650
+    editions:
+      2026:
+        utmb: 31230.monterosawalserwaegbyutmbreginamargheritatrail.2026
+      2025:
+        utmb: 31230.monterosawalserwaegbyutmbreginamargheritatrail.2025
+        elevation_gain: 720
+      2024:
+        utmb: 31230.monterosawalserwaegrun.2024
+      2023:
+        utmb: 31230.monterosawalserwaegrun.2023
+      2022:
+        utmb: 31230.monterosawalserwaegrun.2022
+  monte-rosa-trail:
+    name: "Monte Rosa Trail"
+    distance_km: 82
+    elevation_gain: 6300
+    editions:
+      2026:
+        utmb: 31228.monterosawalserwaegbyutmbmonterosatrail.2026
+      2025:
+        utmb: 31228.monterosawalserwaegbyutmbmonterosatrail.2025
+      2024:
+        utmb: 31228.monterosawalserwaegultra.2024
+        distance_km: 69
+        elevation_gain: 5260
+      2023:
+        utmb: 31228.monterosawalserwaegultra.2023
+        distance_km: 92.4
+        elevation_gain: 6970
+      2022:
+        utmb: 31228.monterosawalserwaegultra.2022
+        distance_km: 90
+        elevation_gain: 7200
+  sentiers-des-valdotains:
+    name: "Les sentiers des Valdôtains"
+    distance_km: 120
+    elevation_gain: 8200
+    editions:
+      2026:
+        utmb: 47114.monterosawalserwaegbyutmblessentiersdesvaldotains.2026
+      2025:
+        utmb: 47114.monterosawalserwaegbyutmblessentiersdesvaldotains.2025

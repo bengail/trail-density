@@ -1,0 +1,29 @@
+name: "Domusa Teknik 40 MLK"
+country: ES
+races:
+  domusa-teknik-40-mlk:
+    name: "Domusa Teknik 40 MLK"
+    distance_km: 65
+    elevation_gain: 3700
+    editions:
+      2026:
+        utmb: 35468.domusateknik40mlkdomusateknik40mlk.2026
+      2025:
+        utmb: 35468.domusateknik40mlkdomusateknik40mlk.2025
+      2024:
+        utmb: 35468.domusateknik40mlkdomusateknik40mlk.2024
+      2023:
+        utmb: 35468.domusateknik40mlkdomusateknik40mlk.2023
+      2022:
+        utmb: 35468.domusateknik40mlkdomusateknik40mlk.2022
+  domusa-teknik-15-mlk:
+    name: "Domusa Teknik 15 MLK"
+    distance_km: 26
+    elevation_gain: 1400
+    editions:
+      2026:
+        utmb: 46650.domusateknik40mlkdomusateknik15mlk.2026
+      2025:
+        utmb: 46650.domusateknik40mlkdomusateknik15mlk.2025
+      2024:
+        utmb: 46650.domusateknik40mlkdomusateknik15mlk.2024

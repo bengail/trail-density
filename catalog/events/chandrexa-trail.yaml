@@ -1,0 +1,32 @@
+name: "Chandrexa Trail"
+country: ES
+races:
+  chandrexa-35k:
+    name: "Chandrexa Trail 35K"
+    distance_km: 35
+    elevation_gain: 2180
+    editions:
+      2025:
+        utmb: 37818.chandrexatrailchandrexach35.2025
+      2024:
+        utmb: 37818.chandrexatrailchandrexach35.2024
+      2023:
+        utmb: 37818.chandrexatrailchnadrexach34.2023
+  chandrexa-23k:
+    name: "Chandrexa Trail 23K"
+    distance_km: 23
+    elevation_gain: 1280
+    editions:
+      2025:
+        utmb: 50830.chandrexatrailch23.2025
+  chandrexa-18k:
+    name: "Chandrexa Trail 18K"
+    distance_km: 19
+    elevation_gain: 960
+    editions:
+      2025:
+        utmb: 31326.chandrexatrailchandrexach18.2025
+      2023:
+        utmb: 31326.chandrexatrailchandrexatrailch18.2023
+      2022:
+        utmb: 31326.chandrexatrailchandrexatrailch18.2022

@@ -1,0 +1,44 @@
+name: "Kangas Mountain"
+country: ES
+races:
+  kangas-original-trail:
+    name: "Kangas Mountain Original Trail"
+    distance_km: 33
+    elevation_gain: 2000
+    editions:
+      2026:
+        utmb: 37710.kangasmountainoriginaltrail.2026
+      2025:
+        utmb: 37710.kangasmountainoriginaltrail.2025
+      2024:
+        utmb: 37710.kangasmountainoriginaltrail.2024
+      2023:
+        utmb: 37710.kangasmountainoriginaltrail.2023
+  kangas-half-trail:
+    name: "Kangas Mountain Half Trail"
+    distance_km: 21
+    elevation_gain: 1400
+    editions:
+      2026:
+        utmb: 42334.kangasmountainhalftrail.2026
+      2025:
+        utmb: 42334.kangasmountainhalftrail.2025
+      2024:
+        utmb: 42334.kangasmountainhalftrail.2024
+  kangas-maxi-trail:
+    name: "Kangas Mountain Maxi Trail"
+    distance_km: 60
+    elevation_gain: 4000
+    editions:
+      2026:
+        utmb: 37712.kangasmountainmaxitrail.2026
+      2025:
+        utmb: 37712.kangasmountainmaxitrail.2025
+        distance_km: 58
+      2024:
+        utmb: 37712.kangasmountainmaxitrail.2024
+        distance_km: 58
+      2023:
+        utmb: 37712.kangasmountainmaxitrail.2023
+        distance_km: 58
+        elevation_gain: 3500

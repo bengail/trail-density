@@ -1,0 +1,19 @@
+name: "Muntanyes de Prades Epic Trail"
+country: ES
+races:
+  cingleres-de-la-febro:
+    name: "Cingleres de la Febró (Muntanyes de Prades)"
+    distance_km: 49
+    elevation_gain: 2700
+    editions:
+      2026:
+        utmb: 38118.muntanyesdepradesepictrailcostadaurada50k-cdf-cingleresdelafebro.2026
+      2025:
+        utmb: 38118.muntanyesdepradesepictrailcostadaurada50k-cdf-cingleresdelafebro.2025
+        distance_km: 51
+      2024:
+        utmb: 38118.muntanyesdepradesepictrailcostadaurada50k-cdf-cingleresdelafebro.2024
+      2023:
+        utmb: 38118.muntanyesdepradesepictrailcostadaurada50kpuigdegallicant.2023
+        distance_km: 60
+        elevation_gain: 3000

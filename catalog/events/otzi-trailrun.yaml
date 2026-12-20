@@ -1,0 +1,31 @@
+name: "Ötzi Trailrun Naturns"
+country: IT
+races:
+  naturns-skyrace:
+    name: "Naturns Skyrace"
+    distance_km: 15
+    elevation_gain: 1150
+    editions:
+      2026:
+        utmb: 31762.alpenplusotzitrailrunnaturnsnaturnsskyrace.2026
+      2025:
+        utmb: 31762.alpenplusotzitrailrunnaturnsnaturnsskyrace.2025
+      2024:
+        utmb: 31762.alpenplusotzitrailrunnaturnsnaturnsskyrace.2024
+      2023:
+        utmb: 31762.alpenplusotzitrailrunnaturnsnaturnsskyrace.2023
+      2022:
+        utmb: 31762.otzi-trailrunnaturnsnaturnsskyrace.2022
+  sunny-mountain-trail:
+    name: "Sunny Mountain Trail"
+    distance_km: 30
+    elevation_gain: 2100
+    editions:
+      2026:
+        utmb: 31760.alpenplusotzitrailrunnaturnssunnymountaintrail.2026
+      2025:
+        utmb: 31760.alpenplusotzitrailrunnaturnssunnymountaintrail.2025
+      2024:
+        utmb: 31760.alpenplusotzitrailrunnaturnssunnymountaintrail.2024
+      2023:
+        utmb: 31760.alpenplusotzitrailrunnaturnssunnymountaintrail.2023

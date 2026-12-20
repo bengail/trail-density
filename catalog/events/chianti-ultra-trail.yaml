@@ -1,0 +1,62 @@
+name: "Chianti Ultra Trail by UTMB"
+country: IT
+races:
+  chianti-75k:
+    name: "Chianti Ultra Trail 75K"
+    distance_km: 75
+    elevation_gain: 3100
+    editions:
+      2026:
+        utmb: 29670.chiantiultratrailbyutmb-r-chiantiultratrail.2026
+      2025:
+        utmb: 29670.chiantiultratrailbyutmb-r-chiantiultratrail.2025
+      2024:
+        utmb: 29670.chiantiultratrailbyutmb-r-chiantiultratrail.2024
+      2023:
+        utmb: 29670.chiantiultratrailcut73k.2023
+      2022:
+        utmb: 29670.chiantiultratrailcut73k.2022
+  chianti-half-trail:
+    name: "Chianti Half Trail"
+    distance_km: 21
+    elevation_gain: 920
+    editions:
+      2026:
+        utmb: 29672.chiantiultratrailbyutmb-r-chiantihalftrail.2026
+      2025:
+        utmb: 29672.chiantiultratrailbyutmb-r-chiantihalftrail.2025
+        distance_km: 20
+        elevation_gain: 800
+      2024:
+        utmb: 29672.chiantiultratrailbyutmb-r-chiantihalftrail.2024
+        distance_km: 20
+      2023:
+        utmb: 29672.chiantiultratrailchiantitrail20k.2023
+        distance_km: 20
+        elevation_gain: 800
+      2022:
+        utmb: 29672.chiantiultratrailchiantitrail20k.2022
+        distance_km: 20
+        elevation_gain: 800
+  chianti-castles:
+    name: "Ultra Trail Chianti Castles"
+    distance_km: 118.9
+    elevation_gain: 5121
+    editions:
+      2026:
+        utmb: 29669.chiantiultratrailbyutmb-r-ultratrailchianticastles.2026
+      2025:
+        utmb: 29669.chiantiultratrailbyutmb-r-ultratrailchianticastles.2025
+        distance_km: 122.9
+      2024:
+        utmb: 29669.chiantiultratrailbyutmb-r-ultratrailchianticastles.2024
+        distance_km: 102.5
+        elevation_gain: 4220
+      2023:
+        utmb: 29669.chiantiultratrailultratrailchianticastles100k.2023
+        distance_km: 103
+        elevation_gain: 4200
+      2022:
+        utmb: 29669.chiantiultratrailultratrailchianticastles100k.2022
+        distance_km: 103
+        elevation_gain: 4200

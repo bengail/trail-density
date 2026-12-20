@@ -1,0 +1,77 @@
+name: "Lavaredo Ultra Trail by UTMB"
+country: IT
+races:
+  lavaredo-50k:
+    name: "Lavaredo 50K"
+    distance_km: 50
+    elevation_gain: 2600
+    editions:
+      2026:
+        utmb: 1334.lavaredoultratrailbyutmb-r-lavaredo50k.2026
+      2025:
+        utmb: 1334.lavaredoultratrailbyutmb-r-lavaredo50k.2025
+      2024:
+        utmb: 1334.lavaredoultratrailbyutmb-r-lavaredo50k.2024
+      2023:
+        utmb: 1334.lavaredoultratrailbyutmb-r-lavaredo50k.2023
+      2022:
+        utmb: 1334.lavaredoultratrail-r-byutmb-r-cortinatrail.2022
+      2021:
+        utmb: 1334.lavaredoultratrailbyutmb-r-lavaredo50k.2021
+  lavaredo-120k:
+    name: "Lavaredo 120K"
+    distance_km: 120
+    elevation_gain: 5800
+    editions:
+      2026:
+        utmb: 178.lavaredoultratrailbyutmb-r-lavaredo120k.2026
+      2025:
+        utmb: 178.lavaredoultratrailbyutmb-r-lavaredo120k.2025
+      2024:
+        utmb: 178.lavaredoultratrailbyutmb-r-lavaredo120k.2024
+      2023:
+        utmb: 178.lavaredoultratrailbyutmb-r-lavaredo120k.2023
+      2022:
+        utmb: 178.lavaredoultratrail-r-byutmb-r-lavaredoultratrail.2022
+      2021:
+        utmb: 178.lavaredoultratrailbyutmb-r-lavaredo120k.2021
+  lavaredo-80k:
+    name: "Lavaredo 80K"
+    distance_km: 80
+    elevation_gain: 4600
+    editions:
+      2026:
+        utmb: 15547.lavaredoultratrailbyutmb-r-lavaredo80k.2026
+      2025:
+        utmb: 15547.lavaredoultratrailbyutmb-r-lavaredo80k.2025
+      2024:
+        utmb: 15547.lavaredoultratrailbyutmb-r-lavaredo80k.2024
+      2023:
+        utmb: 15547.lavaredoultratrailbyutmb-r-lavaredo80k.2023
+        elevation_gain: 5064
+      2022:
+        utmb: 15547.lavaredoultratrail-r-byutmb-r-ultradolomites.2022
+      2021:
+        utmb: 15547.lavaredoultratrailbyutmb-r-lavaredo80k.2021
+        elevation_gain: 4013
+  lavaredo-20k:
+    name: "Lavaredo 20K"
+    distance_km: 20
+    elevation_gain: 1000
+    editions:
+      2026:
+        utmb: 3905.lavaredoultratrailbyutmb-r-lavaredo20k.2026
+      2025:
+        utmb: 3905.lavaredoultratrailbyutmb-r-lavaredo20k.2025
+      2024:
+        utmb: 3905.lavaredoultratrailbyutmb-r-lavaredo20k.2024
+        distance_km: 19.3
+      2023:
+        utmb: 3905.lavaredoultratrailbyutmb-r-lavaredo20k.2023
+        distance_km: 20.7
+      2022:
+        utmb: 3905.lavaredoultratrail-r-byutmb-r-cortinaskyrace.2022
+        distance_km: 20.7
+      2021:
+        utmb: 3905.lasportivalavaredoultratrailcortinaskyrace.2021
+        distance_km: 20.7

@@ -1,0 +1,20 @@
+name: "Les Courses du Mont-Terrible"
+country: CH
+races:
+  trail-d-outremont-50k:
+    name: "Trail d'Outremont 50K (Mont-Terrible)"
+    distance_km: 50.8
+    elevation_gain: 2490
+    editions:
+      2026:
+        utmb: 27342.lescoursesdumont-terrible50k-traild-outremont-.2026
+      2025:
+        utmb: 27342.lescoursesdumont-terrible50k-traild-outremont-.2025
+      2024:
+        utmb: 27342.lescoursesdumont-terrible50k-traild-outremont-.2024
+      2023:
+        utmb: 27342.lescoursesdumont-terrible50k-traild-outremont-.2023
+      2022:
+        utmb: 27342.lescoursesdumont-terrible50k-traild-outremont-.2022
+      2021:
+        utmb: 27342.lescoursesdumont-terribletraild-outremont.2021

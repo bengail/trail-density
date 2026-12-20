@@ -1,0 +1,10 @@
+name: "Transpelmo"
+country: IT
+races:
+  transpelmo:
+    name: "Transpelmo"
+    distance_km: 19.5
+    elevation_gain: 1450
+    editions:
+      2025:
+        utmb: 53018.transpelmotranspelmo.2025

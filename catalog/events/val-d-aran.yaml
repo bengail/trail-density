@@ -1,0 +1,99 @@
+name: "Val d'Aran by UTMB"
+country: ES
+races:
+  val-d-aran-pda:
+    name: "Val d'Aran PDA"
+    distance_km: 55
+    elevation_gain: 3300
+    editions:
+      2026:
+        utmb: 21261.hokavald-aranbyutmb-r-peadesd-aigua-pda.2026
+      2025:
+        utmb: 21261.hokavald-aranbyutmb-r-peadesd-aigua-pda.2025
+        distance_km: 51.2
+        elevation_gain: 2720
+      2024:
+        utmb: 21261.hokavald-aranbyutmb-r-peadesd-aigua-pda-alternativo.2024
+        distance_km: 51.2
+        elevation_gain: 2864
+      2023:
+        utmb: 21261.vald-aranbyutmb-r-pda.2023
+      2022:
+        utmb: 21261.vald-aranbyutmb-r-pda.2022
+      2021:
+        utmb: 21261.hokavald-aranbyutmb-r-peadesd-aigua-pda.2021
+  val-d-aran-cdh:
+    name: "Val d'Aran CDH"
+    distance_km: 110
+    elevation_gain: 6400
+    editions:
+      2026:
+        utmb: 21259.hokavald-aranbyutmb-r-caminsd-her-cdh.2026
+      2025:
+        utmb: 21259.hokavald-aranbyutmb-r-caminsd-her-cdh.2025
+        distance_km: 102.7
+        elevation_gain: 5210
+      2024:
+        utmb: 21259.hokavald-aranbyutmb-r-caminsd-her-cdh.2024
+      2023:
+        utmb: 21259.vald-aranbyutmb-r-cdh.2023
+      2022:
+        utmb: 21259.vald-aranbyutmb-r-cdh.2022
+        distance_km: 105
+      2021:
+        utmb: 21259.hokavald-aranbyutmb-r-caminsd-her-cdh.2021
+        distance_km: 104
+  val-d-aran-sky:
+    name: "Val d'Aran SKY"
+    distance_km: 18
+    elevation_gain: 900
+    editions:
+      2026:
+        utmb: 25437.hokavald-aranbyutmb-r-sky-baqueiraberet.2026
+      2025:
+        utmb: 25437.hokavald-aranbyutmb-r-sky-baqueiraberet.2025
+        distance_km: 15.5
+        elevation_gain: 790
+      2024:
+        utmb: 25437.hokavald-aranbyutmb-r-skyalternativo.2024
+        elevation_gain: 465
+      2023:
+        utmb: 25437.vald-aranbyutmb-r-skymaster.2023
+        distance_km: 15.7
+      2022:
+        utmb: 25437.vald-aranbyutmb-r-skymaster.2022
+        distance_km: 15
+        elevation_gain: 800
+      2021:
+        utmb: 25437.hokavald-aranbyutmb-r-sky-baqueiraberet.2021
+        distance_km: 14.8
+        elevation_gain: 750
+  val-d-aran-exp:
+    name: "Val d'Aran EXP"
+    distance_km: 32
+    elevation_gain: 2100
+    editions:
+      2026:
+        utmb: 35528.hokavald-aranbyutmb-r-experienciad-aran-exp.2026
+      2025:
+        utmb: 35528.hokavald-aranbyutmb-r-experienciad-aran-exp.2025
+        elevation_gain: 1800
+      2024:
+        utmb: 35528.hokavald-aranbyutmb-r-experienciad-aran-exp.2024
+      2023:
+        utmb: 35528.hokavald-aranbyutmb-r-experienciad-aran-exp.2023
+  val-d-aran-vda:
+    name: "Val d'Aran VDA"
+    distance_km: 163
+    elevation_gain: 10000
+    editions:
+      2026:
+        utmb: 21263.hokavald-aranbyutmb-r-tornderavald-aran-vda.2026
+      2025:
+        utmb: 21263.hokavald-aranbyutmb-r-tornderavald-aran-vda.2025
+        distance_km: 144.8
+        elevation_gain: 7440
+      2022:
+        utmb: 21263.vald-aranbyutmb-r-vda.2022
+      2021:
+        utmb: 21263.vald-aranbyutmb-r-vda.2021

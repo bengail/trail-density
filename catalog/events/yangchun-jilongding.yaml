@@ -1,0 +1,10 @@
+name: "Yangchun Jilongding Azalea Trail"
+country: CN
+races:
+  yangchun-jilongding-30k:
+    name: "Yangchun Jilongding Azalea Trail 30K"
+    distance_km: 30.2
+    elevation_gain: 1558
+    editions:
+      2026:
+        utmb: 61494.2026yangchunjilongdingazaleatrail30kgoldentrailnationalseries.2026

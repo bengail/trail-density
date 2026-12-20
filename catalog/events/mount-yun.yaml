@@ -1,0 +1,16 @@
+name: "Mount Yun by UTMB"
+country: CN
+races:
+  mount-yun-50k:
+    name: "Mount Yun 50K"
+    distance_km: 48
+    elevation_gain: 2400
+    editions:
+      2026:
+        utmb: 41386.mountyunbyutmbmmy50k.2026
+      2025:
+        utmb: 41386.mountyunbyutmbmmy50k.2025
+      2024:
+        utmb: 41386.mountyunbyutmbmmy50k.2024
+      2023:
+        utmb: 41386.mountyunbyutmbmmy50k.2023

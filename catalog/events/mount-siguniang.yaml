@@ -1,0 +1,10 @@
+name: "Mount Siguniang Trail"
+country: CN
+races:
+  mount-siguniang-22k:
+    name: "Mount Siguniang Trail 22K"
+    distance_km: 21.8
+    elevation_gain: 1407
+    editions:
+      2026:
+        utmb: 62896.2026diqijiesiguniangshanyunjianhuajingyueyepaojiyueyehuangjinliansaizhongguoxiliesaizongjuesaimountsiguniangtrail-huangjinliansai22kmzu.2026

@@ -171,3 +171,56 @@ races:
         itra: https://itra.run/Races/RaceResults/The.North.Face.Ultra.Trail.Du.Mont.Blanc®.UTMB®/2007/220
       2006:
         itra: https://itra.run/Races/RaceResults/The.North.Face.Ultra.Trail.Du.Mont.Blanc®.UTMB®/2006/1310
+  etc:
+    name: "ETC"
+    distance_km: 15
+    elevation_gain: 1165
+    editions:
+      2026:
+        utmb: 35016.hokautmbmont-blancetc.2026
+      2025:
+        utmb: 35016.hokautmbmont-blancetc.2025
+      2024:
+        utmb: 35016.hokautmbmont-blancetc.2024
+      2023:
+        utmb: 35016.daciautmb-r-montblancetc.2023
+      2022:
+        utmb: 35016.utmb-r-montblancetc-r-.2022
+        elevation_gain: 1290
+  tds:
+    name: "TDS"
+    distance_km: 150.4
+    elevation_gain: 9300
+    editions:
+      2026:
+        utmb: 646.hokautmbmont-blanctds.2026
+      2025:
+        utmb: 646.hokautmbmont-blanctds.2025
+      2024:
+        utmb: 646.hokautmbmont-blanctds.2024
+      2023:
+        utmb: 646.daciautmb-r-montblanctds.2023
+        distance_km: 145
+      2022:
+        utmb: 646.hokautmbmont-blanctds.2022
+      2021:
+        utmb: 646.hokautmbmont-blanctds.2021
+  ycc:
+    name: "YCC"
+    distance_km: 15
+    elevation_gain: 1165
+    editions:
+      2026:
+        utmb: 4365.hokautmbmont-blancycc.2026
+      2025:
+        utmb: 4365.hokautmbmont-blancycc.2025
+      2024:
+        utmb: 4365.hokautmbmont-blancycc.2024
+      2023:
+        utmb: 4365.daciautmb-r-montblancycc.2023
+        distance_km: 14
+      2022:
+        utmb: 4365.utmb-r-montblancyccjunior-espoir.2022
+        elevation_gain: 1286
+      2021:
+        utmb: 4365.hokautmbmont-blancycc.2021

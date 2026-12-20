@@ -1,0 +1,10 @@
+name: "Superpippo Sorapache"
+country: IT
+races:
+  superpippo-sorapache:
+    name: "Superpippo Sorapache"
+    distance_km: 10
+    elevation_gain: 1500
+    editions:
+      2025:
+        utmb: 66992.superpipposorapachesuperpipposorapache.2025
