@@ -23,6 +23,7 @@ races:
     editions:
       2026:
         utmb: 32450.wildstrubelbyutmbwild55adelboden.2026
+        itra: https://itra.run/Races/RaceResults/Wildstrubel.by.UTMB.Wild.55.Adelboden/2026/124312
       2025:
         utmb: 32450.wildstrubelbyutmbwild50.2025
         distance_km: 53
@@ -40,6 +41,7 @@ races:
     editions:
       2026:
         utmb: 32452.wildstrubelbyutmbwild25leukerbad.2026
+        itra: https://itra.run/Races/RaceResults/Wildstrubel.by.UTMB.Wild.25.Leukerbad/2026/124314
       2025:
         utmb: 32452.wildstrubelbyutmbwild25.2025
       2024:
@@ -58,6 +60,7 @@ races:
     editions:
       2026:
         utmb: 31123.wildstrubelbyutmbwild110crans-montana.2026
+        itra: https://itra.run/Races/RaceResults/Wildstrubel.by.UTMB.Wild.110.Crans.Montana/2026/124313
       2025:
         utmb: 31123.wildstrubelbyutmbwild110.2025
       2023:

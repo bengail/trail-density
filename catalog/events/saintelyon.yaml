@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 113.laasicssaintelyonsaintelyon.2026
+        itra: https://itra.run/Races/RaceResults/La.ASICS.Saintélyon..La.SaintéLyon/2026/127645
       2025:
         utmb: 113.laasicssaintelyonsaintelyon.2025
         elevation_gain: 2105
@@ -29,6 +30,7 @@ races:
     editions:
       2026:
         utmb: 2521.laasicssaintelyonsaintexpress.2026
+        itra: https://itra.run/Races/RaceResults/La.ASICS.Saintélyon..La.SaintExpress/2026/127646
       2025:
         utmb: 2521.laasicssaintelyonsaintexpress.2025
         elevation_gain: 948
@@ -52,6 +54,7 @@ races:
     editions:
       2026:
         utmb: 2522.laasicssaintelyonsaintesprint.2026
+        itra: https://itra.run/Races/RaceResults/La.ASICS.Saintélyon..La.SaintéSprint/2026/127647
       2025:
         utmb: 2522.laasicssaintelyonsaintesprint.2025
         elevation_gain: 347

@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 59996.traildeguerledanl-interceltique.2026
+        itra: https://itra.run/Races/RaceResults/TRAIL.DE.GUERLEDAN.L.interceltique/2026/115349
   guerledan-ardoisieres:
     name: "Trail des Ardoisières"
     distance_km: 22.5

@@ -52,6 +52,7 @@ races:
     editions:
       2026:
         utmb: 25437.hokavald-aranbyutmb-r-sky-baqueiraberet.2026
+        itra: https://itra.run/Races/RaceResults/Hoka.Val.d’Aran.by.UTMB®.Sky...Baqueira.Beret/2026/121402
       2025:
         utmb: 25437.hokavald-aranbyutmb-r-sky-baqueiraberet.2025
         distance_km: 15.5
@@ -77,6 +78,7 @@ races:
     editions:
       2026:
         utmb: 35528.hokavald-aranbyutmb-r-experienciad-aran-exp.2026
+        itra: https://itra.run/Races/RaceResults/Hoka.Val.d’Aran.by.UTMB®.Experiència.d.Aran...EXP/2026/121401
       2025:
         utmb: 35528.hokavald-aranbyutmb-r-experienciad-aran-exp.2025
         elevation_gain: 1800

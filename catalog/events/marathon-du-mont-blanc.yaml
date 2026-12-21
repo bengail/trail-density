@@ -103,6 +103,7 @@ races:
     editions:
       2026:
         utmb: 7545.marathondumont-blancyoungracemarathonu20.2026
+        itra: https://itra.run/Races/RaceResults/Marathon.du.Mont.Blanc.The.Young.Race.U20/2026/120010
       2025:
         utmb: 7545.marathondumont-blancyoungracemarathonu20.2025
         distance_km: 14
