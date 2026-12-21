@@ -8,17 +8,22 @@ races:
     editions:
       2025:
         utmb: 1422.trailcapdecreusmarathoncapdecreus.2025
+        itra: https://itra.run/Races/RaceResults/Trail.Cap.de.Creus.Marathon/2025/98760
       2024:
         utmb: 1422.trailcapdecreusmarathoncapdecreus.2024
         distance_km: 37
+        itra: https://itra.run/Races/RaceResults/Trail.Cap.de.Creus.Marathon/2024/89581
       2023:
         utmb: 1422.trailcapdecreusmarathoncapdecreus.2023
         distance_km: 37
+        itra: https://itra.run/Races/RaceResults/Trail.Cap.de.Creus.Marathon.Cap.de.Creus/2023/84468
       2022:
         utmb: 1422.trailcapdecreusmarathoncapdecreus.2022
         distance_km: 44.3
         elevation_gain: 2140
+        itra: https://itra.run/Races/RaceResults/Trail.Cap.de.Creus.Marathon.Cap.de.Creus/2022/74353
       2021:
         utmb: 1422.trailcapdecreusmarathon.2021
         distance_km: 44.3
         elevation_gain: 2140
+        itra: https://itra.run/Races/RaceResults/Trail.Cap.de.Creus.Marathon/2021/70036

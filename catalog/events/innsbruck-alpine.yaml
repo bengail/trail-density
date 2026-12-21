@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 50116.adidasinnsbruckalpinetrailrunfestivalvtc-vertical.2026
+        itra: https://itra.run/Races/RaceResults/adidas.Innsbruck.Alpine.Trailrun.Festival.VTC...Vertical/2026/110728
       2025:
         utmb: 50116.innsbruckalpinetrailrunfestivalvtc-vertical.2025
   innsbruck-trail-hunt:
@@ -17,6 +18,7 @@ races:
     editions:
       2026:
         utmb: 61944.adidasinnsbruckalpinetrailrunfestivaltrailhunt.2026
+        itra: https://itra.run/Races/RaceResults/adidas.Innsbruck.Alpine.Trailrun.Festival.Trail.Hunt...Trail.Race/2026/115552
   innsbruck-k25:
     name: "Innsbruck Alpine K25"
     distance_km: 27.05

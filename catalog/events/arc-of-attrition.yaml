@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 45528.arcofattritionbyutmbarc25.2026
+        itra: https://itra.run/Races/RaceResults/Arc.Of.Attrition.by.UTMB.Arc.25/2026/119374
       2025:
         utmb: 45528.arcofattritionbyutmbarc25.2025
         elevation_gain: 1000
@@ -18,6 +19,7 @@ races:
     editions:
       2026:
         utmb: 12555.arcofattritionbyutmbarc50.2026
+        itra: https://itra.run/Races/RaceResults/Arc.Of.Attrition.by.UTMB.Arc.50/2026/119375
       2025:
         utmb: 12555.arcofattritionbyutmbarc50.2025
       2024:
