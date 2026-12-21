@@ -8,12 +8,15 @@ races:
     editions:
       2026:
         utmb: 35298.dementsmaratodelsdements.2026
+        itra: https://itra.run/Races/RaceResults/Marató.dels.Dements.Marató.dels.Dements/2026/127502
       2025:
         utmb: 35298.dementsmaratodelsdements.2025
         distance_km: 38.5
         elevation_gain: 3000
+        itra: https://itra.run/Races/RaceResults/Marató.dels.Dements.Marató.dels.Dements/2025/112030
       2024:
         utmb: 35298.dementsmaratodelsdements.2024
+        itra: https://itra.run/Races/RaceResults/Marató.dels.Dements.Marató.dels.Dements/2024/99416
       2023:
         utmb: 35298.dementsmaratodelsdements.2023
       2022:

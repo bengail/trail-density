@@ -10,16 +10,20 @@ races:
         utmb: 41370.k42canariasanagamarathonk42.2026
       2025:
         utmb: 41370.k42canariasanagamarathonk42.2025
+        itra: https://itra.run/Races/RaceResults/K42.CANARIAS.ANAGA.MARATHON.K42/2025/114975
       2024:
         utmb: 41370.k42canariasanagamarathonk42.2024
+        itra: https://itra.run/Races/RaceResults/K42.CANARIAS.ANAGA.MARATHON.K42/2024/101173
       2023:
         utmb: 41370.k42canariasanagamarathonk42.2023
+        itra: https://itra.run/Races/RaceResults/K42.CANARIAS.ANAGA.MARATHON.K42/2023/90346
       2022:
         utmb: 41370.k42canariasanagamarathonk42.2022
       2021:
         utmb: 41370.k42canariasanagamarathonk42.2021
         distance_km: 44.6
         elevation_gain: 2040
+        itra: https://itra.run/Races/RaceResults/K42.CANARIAS.ANAGA.MARATHON.K42/2021/86853
   anaga-k30:
     name: "Anaga K30"
     distance_km: 29.5

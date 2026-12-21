@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 21261.hokavald-aranbyutmb-r-peadesd-aigua-pda.2026
+        itra: https://itra.run/Races/RaceResults/Hoka.Val.d’Aran.by.UTMB®.Peades.d.Aigua...PDA/2026/121398
       2025:
         utmb: 21261.hokavald-aranbyutmb-r-peadesd-aigua-pda.2025
         distance_km: 51.2
@@ -29,6 +30,7 @@ races:
     editions:
       2026:
         utmb: 21259.hokavald-aranbyutmb-r-caminsd-her-cdh.2026
+        itra: https://itra.run/Races/RaceResults/Hoka.Val.d’Aran.by.UTMB®.Camins.d.Hèr...CDH/2026/121397
       2025:
         utmb: 21259.hokavald-aranbyutmb-r-caminsd-her-cdh.2025
         distance_km: 102.7

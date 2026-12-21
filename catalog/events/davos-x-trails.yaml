@@ -8,18 +8,23 @@ races:
     editions:
       2026:
         utmb: 32140.davosx-trailsgoldrun43km.2026
+        itra: https://itra.run/Races/RaceResults/Davos.X.Trails.Gold.Run.43km/2026/110440
       2025:
         utmb: 32140.davosx-trailsgoldrace43km.2025
         elevation_gain: 1424
+        itra: https://itra.run/Races/RaceResults/Davos.X.Trails.Gold.Run.43km/2025/99447
       2024:
         utmb: 32140.davosx-trailsgoldrace43km.2024
         elevation_gain: 1424
+        itra: https://itra.run/Races/RaceResults/Davos.X.Trails.Gold.Run.43km/2024/89001
       2023:
         utmb: 32140.davosx-trailsgoldrace43km.2023
         elevation_gain: 1424
+        itra: https://itra.run/Races/RaceResults/Davos.X.Trails.Gold.Run.43km/2023/82624
       2022:
         utmb: 32140.davosx-trailsgoldrace43km.2022
         elevation_gain: 1424
+        itra: https://itra.run/Races/RaceResults/Davos.X.Trails.Gold.Run.43km/2022/74542
   davos-silver-run:
     name: "Davos X-Trails Silver Run"
     distance_km: 23.76
@@ -27,9 +32,11 @@ races:
     editions:
       2026:
         utmb: 32142.davosx-trailssilverrun23km.2026
+        itra: https://itra.run/Races/RaceResults/Davos.X.Trails.Silver.Run.23km/2026/110441
       2025:
         utmb: 32142.davosx-trailssilverrun23km.2025
         elevation_gain: 631
+        itra: https://itra.run/Races/RaceResults/Davos.X.Trails.Silver.Run.23km/2025/101732
       2024:
         utmb: 32142.davosx-trailssilverrun23km.2024
         elevation_gain: 631

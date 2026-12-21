@@ -178,6 +178,7 @@ races:
     editions:
       2026:
         utmb: 35016.hokautmbmont-blancetc.2026
+        itra: https://itra.run/Races/RaceResults/HOKA.UTMB®.MONT.BLANC.ETC®/2026/123103
       2025:
         utmb: 35016.hokautmbmont-blancetc.2025
       2024:
@@ -194,6 +195,7 @@ races:
     editions:
       2026:
         utmb: 646.hokautmbmont-blanctds.2026
+        itra: https://itra.run/Races/RaceResults/HOKA.UTMB®.MONT.BLANC.TDS®/2026/123107
       2025:
         utmb: 646.hokautmbmont-blanctds.2025
       2024:

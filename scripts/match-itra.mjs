@@ -1,7 +1,8 @@
 // Finds the ITRA pages of catalog races that only have UTMB results, and writes them in the catalog.
 // Event and race names differ between the two sites, so a page is accepted only when its first finishers
 // are the same people (or have the same times) as in the UTMB results of the same edition.
-//   node scripts/match-itra.mjs [race-or-event …] [--country IT,ES] [--from 2021] [--dry-run]
+//   node scripts/match-itra.mjs [race-or-event …] [--country IT,ES] [--from 2021] [--latest] [--dry-run]
+// --latest: only the newest edition of each race (few pages, when ITRA is close to asking for a human check).
 // Pages and searches are cached: a second run resumes. Then: pnpm run import <races> --source itra
 import { parseArgs } from "node:util";
 import fs from "node:fs/promises";
@@ -15,7 +16,7 @@ import { cached } from "./lib/cache.mjs";
 import { CATALOG_DIR, loadCatalog } from "./lib/catalog.mjs";
 
 const { values: o, positionals: only } = parseArgs({ allowPositionals: true, options: {
-  country: { type: "string" }, from: { type: "string", default: "2021" }, "dry-run": { type: "boolean" } } });
+  country: { type: "string" }, from: { type: "string", default: "2021" }, "dry-run": { type: "boolean" }, latest: { type: "boolean" } } });
 const countries = o.country?.split(","), firstYear = Number(o.from), MIN_SAME = 0.6;
 const { events } = await loadCatalog();
 const used = new Set(events.flatMap(e => e.races.flatMap(r => r.editions.map(x => idOf(x.itra_url)).filter(Boolean))));
@@ -93,8 +94,11 @@ try {
       for (const race of [...open]) {
         const near = cards.flatMap(c => c.distances).filter(d => d.km && Math.abs(d.km - race.distance_km) <= Math.max(3, .2 * race.distance_km))
           .sort((a, b) => Math.abs(a.km - race.distance_km) - Math.abs(b.km - race.distance_km)).slice(0, 5);
+        // The search shows only some distances of an event: then enter by any of its pages, the other
+        // races of that year are tried from there (a page already in the catalog is fine as a way in).
+        if (!near.length) near.push(...cards.slice(0, 2).map(c => c.distances[0]));
         for (const d of near) {
-          if (tried.has(race.id + d.url) || used.has(idOf(d.url))) continue;
+          if (tried.has(race.id + d.url)) continue;          // a page already used is refused in follow(), not as a way in
           tried.add(race.id + d.url);
           const years = await follow(race, d.url);
           if (!years.size) continue;
@@ -129,6 +133,10 @@ async function follow(race, url) {
   const slug = url.match(/\/RaceResults\/([^/]+)\//)[1];
   const targets = [{ year: info.year, url, got: first, siblings: info.siblings }];
   for (const e of info.editions) if (e.year !== info.year) targets.push({ year: e.year, url: `https://itra.run/Races/RaceResults/${slug}/${e.year}/${e.eventItraId}` });
+  if (o.latest) {
+    const newest = Math.max(...race.editions.filter(x => x.utmb_uri).map(x => x.year));
+    targets.splice(0, targets.length, ...targets.filter(t => t.year === newest));
+  }
   let misses = 0;
   for (const t of targets) {
     const edition = race.editions.find(x => x.year === t.year && x.utmb_uri);
