@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 53518.trailglazig28k.2026
+        itra: https://itra.run/Races/RaceResults/TRAIL.GLAZIG.TRAIL.28.KM/2026/110081
       2025:
         utmb: 53518.trailglazigtrailglazig25k.2025
         distance_km: 25.5
