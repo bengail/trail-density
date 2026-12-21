@@ -1,0 +1,18 @@
+name: "Bondi to Manly Ultra"
+country: AU
+races:
+  bondi-to-manly-80k:
+    name: "Bondi to Manly Ultra 80 km"
+    distance_km: 79.12
+    elevation_gain: 1604
+    editions:
+      2026:
+        utmb: 32682.bonditomanlyultrabonditomanlyultra-80km.2026
+      2025:
+        utmb: 32682.bonditomanlyultrabonditomanlyultra-80km.2025
+      2024:
+        utmb: 32682.bonditomanlyultrabonditomanlyultra-80km.2024
+      2023:
+        utmb: 32682.bonditomanlyultrabonditomanlyultra-80km.2023
+      2022:
+        utmb: 32682.bonditomanlyultrabonditomanlyultra-80km.2022

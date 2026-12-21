@@ -1,0 +1,10 @@
+name: "Chiang Mai Thailand by UTMB"
+country: TH
+races:
+  chiang-mai-pagoda-50:
+    name: "Pagoda 50 (jour)"
+    distance_km: 57
+    elevation_gain: 3600
+    editions:
+      2026:
+        utmb: 63228.chiangmaithailandbyutmb-r-pagoda50-day.2026

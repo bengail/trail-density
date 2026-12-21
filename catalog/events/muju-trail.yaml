@@ -1,0 +1,19 @@
+name: "Muju Trail (Golden Trail World Series)"
+country: KR
+races:
+  muju-gtws-28k-men:
+    name: "Muju Trail GTWS 28K (hommes)"
+    distance_km: 28.17
+    elevation_gain: 2321
+    editions:
+      2026:
+        utmb: 61332.mujutrailgtwsgtws28k-men.2026
+        series: [gtws]
+  muju-gtws-28k-women:
+    name: "Muju Trail GTWS 28K (femmes)"
+    distance_km: 28.17
+    elevation_gain: 2321
+    editions:
+      2026:
+        utmb: 61330.mujutrailgtwsgtws28k-women.2026
+        series: [gtws]

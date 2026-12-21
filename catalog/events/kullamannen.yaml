@@ -1,0 +1,51 @@
+name: "Kullamannen by UTMB"
+country: SE
+races:
+  kullamannen-north-shore:
+    name: "North Shore 22 km"
+    distance_km: 22
+    elevation_gain: 96
+    editions:
+      2026:
+        utmb: 32646.kullamannenbyutmbnorthshore.2026
+      2025:
+        utmb: 32646.kullamannenbyutmbnorthshore.2025
+      2024:
+        utmb: 32646.kullamannenbyutmbnorthshore.2024
+        elevation_gain: 83
+      2023:
+        utmb: 32646.kullamannenbyutmbdodenszon.2023
+        distance_km: 20
+        elevation_gain: 625
+      2022:
+        utmb: 32646.kullamannenbyutmbdodenszon.2022
+        distance_km: 20
+        elevation_gain: 620
+      2021:
+        utmb: 32646.kullamannenbyutmbnorthshore.2021
+        distance_km: 23.8
+        elevation_gain: 767
+  kullamannen-100m:
+    name: "Kullamannen 100 Miles"
+    distance_km: 168
+    elevation_gain: 2020
+    editions:
+      2026:
+        utmb: 10675.kullamannenbyutmbultra100miles.2026
+      2025:
+        utmb: 10675.kullamannenbyutmbultra100miles.2025
+        elevation_gain: 2300
+      2024:
+        utmb: 10675.kullamannenbyutmbultra100miles.2024
+        distance_km: 159.9
+        elevation_gain: 2547
+      2023:
+        utmb: 10675.kullamannenbyutmbultra100miles.2023
+        distance_km: 158.8
+        elevation_gain: 2586
+      2022:
+        utmb: 10675.kullamannenbyutmbultra100miles.2022
+        distance_km: 161
+      2021:
+        utmb: 10675.kullamannenkullamannen100miles.2021
+        elevation_gain: 2755

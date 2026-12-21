@@ -1,0 +1,14 @@
+name: "Nono Trail Run"
+country: AR
+races:
+  nono-23k-superacion:
+    name: "23K Superación"
+    distance_km: 23.2
+    elevation_gain: 540
+    editions:
+      2026:
+        utmb: 42854.nonotrailrun2026ansiltapetzl23ksuperacion.2026
+      2025:
+        utmb: 42854.nonotrailrun2025ansiltapetzlmerrell23ksuperacion.2025
+      2024:
+        utmb: 42854.nonotrailrun202423ksuperacion.2024

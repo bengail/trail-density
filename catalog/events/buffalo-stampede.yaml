@@ -1,0 +1,56 @@
+name: "Buffalo Stampede"
+country: AU
+races:
+  buffalo-stampede-skyrun-20k:
+    name: "SkyRun 20 km"
+    distance_km: 20.2
+    elevation_gain: 1411
+    editions:
+      2026:
+        utmb: 31824.buffalostampedefestival20kmskyrun.2026
+      2025:
+        utmb: 31824.buffalostampedefestivalbright20kmskyrun.2025
+      2024:
+        utmb: 31824.buffalostampedefestivalbright20kmskyrun.2024
+        elevation_gain: 1260
+      2023:
+        utmb: 31824.buffalostampedefestivalbright20kmskyrun.2023
+      2022:
+        utmb: 31824.buffalostampedefestivalbright20kmskyrun.2022
+      2021:
+        utmb: 31824.buffalostampedefestival20kmskyrun.2021
+        distance_km: 19.1
+  buffalo-stampede-skymarathon:
+    name: "SkyMarathon 42 km"
+    distance_km: 42.4
+    elevation_gain: 1598
+    editions:
+      2026:
+        utmb: 2710.buffalostampedefestival42kmskymarathon.2026
+      2025:
+        utmb: 2710.buffalostampedefestivalbuffalostampede42kmskymarathon.2025
+      2024:
+        utmb: 2710.buffalostampedefestivalbuffalostampede42kmskymarathon.2024
+      2023:
+        utmb: 2710.buffalostampedefestivalbuffalostampede42kmskymarathon.2023
+      2022:
+        utmb: 2710.buffalostampedefestival42kmskymarathon.2022
+        elevation_gain: 1836
+      2021:
+        utmb: 2710.buffalostampedefestival42kmskymarathon.2021
+        elevation_gain: 1977
+  buffalo-stampede-100k:
+    name: "Buffalo Stampede 100 km"
+    distance_km: 100.1
+    elevation_gain: 4815
+    editions:
+      2026:
+        utmb: 31820.buffalostampedefestivalbuffalostampede100km.2026
+      2025:
+        utmb: 31820.buffalostampedefestivalbrightultra100km.2025
+      2024:
+        utmb: 31820.buffalostampedefestivalbrightultra100km.2024
+      2023:
+        utmb: 31820.buffalostampedefestivalbrightultra100km.2023
+      2022:
+        utmb: 31820.buffalostampedefestivalbrightultra100km.2022

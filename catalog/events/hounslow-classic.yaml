@@ -1,0 +1,17 @@
+name: "Hounslow Classic"
+country: AU
+races:
+  hounslow-classic:
+    name: "Hounslow Classic 17 km"
+    distance_km: 17
+    elevation_gain: 900
+    editions:
+      2026:
+        utmb: 41616.hounslowclassichounslow17km.2026
+      2025:
+        utmb: 41616.hounslowclassichounslow17km.2025
+      2024:
+        utmb: 41616.hounslowclassichounslow17km.2024
+      2023:
+        utmb: 41616.hounslowclassichounslow16km.2023
+        distance_km: 16.3

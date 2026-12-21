@@ -1,0 +1,20 @@
+name: "Uka Pain"
+country: SE
+races:
+  uka-pain-28:
+    name: "Uka Pain 28"
+    distance_km: 28
+    elevation_gain: 650
+    editions:
+      2026:
+        utmb: 29929.ukapainukapain28.2026
+      2025:
+        utmb: 29929.ukapainukapain28.2025
+      2024:
+        utmb: 29929.ukapainukapain28.2024
+      2023:
+        utmb: 29929.ukapainukapain28.2023
+      2022:
+        utmb: 29929.ukapainukapain28.2022
+      2021:
+        utmb: 29929.ukapainukapain28.2021

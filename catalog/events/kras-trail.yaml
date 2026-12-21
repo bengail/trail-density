@@ -1,0 +1,10 @@
+name: "Kras Trail"
+country: SI
+races:
+  kras-trail-32k:
+    name: "Kras Trail 32 km"
+    distance_km: 32
+    elevation_gain: 1200
+    editions:
+      2026:
+        utmb: 54604.krastrailkrastrail32km.2026

@@ -1,0 +1,22 @@
+name: "Torekov-Båstad"
+country: SE
+races:
+  torekov-bastad-21k:
+    name: "Torekov-Båstad 21 km"
+    distance_km: 21
+    elevation_gain: 250
+    editions:
+      2026:
+        utmb: 35056.hokatorekov-bastadlordag21km.2026
+      2025:
+        utmb: 35056.hokatorekov-bastadhokatorekov-bastad.2025
+      2024:
+        utmb: 35056.hokatorekov-bastadhokatorekov-bastad.2024
+      2023:
+        utmb: 35056.hokatorekov-bastadhokatorekov-bastad.2023
+      2022:
+        utmb: 35056.hokatorekov-bastadhokatorekov-bastad.2022
+      2021:
+        utmb: 35056.hokatorekov-bastadhokatorekov-bastad.2021
+        distance_km: 22
+        elevation_gain: 350

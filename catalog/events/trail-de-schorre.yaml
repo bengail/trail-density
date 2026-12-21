@@ -1,0 +1,12 @@
+name: "Trail de Schorre"
+country: BE
+races:
+  trail-de-schorre-19k:
+    name: "Trail de Schorre 19 km"
+    distance_km: 19
+    elevation_gain: 190
+    editions:
+      2026:
+        utmb: 40962.traildeschorretraildeschorre19km.2026
+      2025:
+        utmb: 40962.traildeschorrewienerbergertraildeschorre19km.2025

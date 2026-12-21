@@ -1,0 +1,12 @@
+name: "Tatra Fest"
+country: PL
+races:
+  tatra-fest-bieg:
+    name: "Tatra Fest Bieg"
+    distance_km: 68
+    elevation_gain: 5000
+    editions:
+      2026:
+        utmb: 55144.tatrafesttatrafestbieg.2026
+      2025:
+        utmb: 55144.tatrafesttatrafestbieg.2025

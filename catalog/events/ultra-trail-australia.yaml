@@ -1,0 +1,65 @@
+name: "Ultra-Trail Australia by UTMB"
+country: AU
+races:
+  uta-50:
+    name: "UTA50"
+    distance_km: 51
+    elevation_gain: 2400
+    editions:
+      2026:
+        utmb: 1723.hokaultra-trailaustraliabyutmbuta50.2026
+      2025:
+        utmb: 1723.hokaultra-trailaustraliabyutmbuta50.2025
+        elevation_gain: 2880
+      2024:
+        utmb: 1723.ultra-trailaustralia-tm-byutmb-r-uta50.2024
+        distance_km: 48.88
+      2023:
+        utmb: 1723.ultra-trailaustralia-tm-byutmb-r-uta50.2023
+        elevation_gain: 3200
+      2022:
+        utmb: 1723.ultra-trailaustralia-tm-byutmb-r-uta50.2022
+      2021:
+        utmb: 1723.ultra-trail-r-australiauta50.2021
+  uta-100:
+    name: "UTA100"
+    distance_km: 101
+    elevation_gain: 4400
+    editions:
+      2026:
+        utmb: 1030.hokaultra-trailaustraliabyutmbuta100.2026
+      2025:
+        utmb: 1030.hokaultra-trailaustraliabyutmbuta100.2025
+        distance_km: 104.4
+      2024:
+        utmb: 1030.ultra-trailaustralia-tm-byutmb-r-uta100.2024
+      2023:
+        utmb: 1030.ultra-trailaustralia-tm-byutmb-r-uta100.2023
+      2022:
+        utmb: 1030.ultra-trailaustralia-tm-byutmb-r-uta100.2022
+        distance_km: 97
+        elevation_gain: 2775
+      2021:
+        utmb: 1030.ultra-trail-r-australiauta100.2021
+  uta-22:
+    name: "UTA22"
+    distance_km: 22
+    elevation_gain: 1200
+    editions:
+      2026:
+        utmb: 6289.hokaultra-trailaustraliabyutmbuta22.2026
+      2025:
+        utmb: 6289.hokaultra-trailaustraliabyutmbuta22.2025
+      2024:
+        utmb: 6289.ultra-trailaustralia-tm-byutmb-r-uta22.2024
+      2023:
+        utmb: 6289.ultra-trailaustralia-tm-byutmb-r-uta22.2023
+        distance_km: 18.2
+        elevation_gain: 660
+      2022:
+        utmb: 6289.ultra-trailaustralia-tm-byutmb-r-uta22.2022
+        distance_km: 18.2
+        elevation_gain: 660
+      2021:
+        utmb: 6289.ultra-trail-r-australiauta22.2021
+        elevation_gain: 800

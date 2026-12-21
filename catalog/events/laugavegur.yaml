@@ -1,0 +1,20 @@
+name: "Laugavegur Ultra Marathon"
+country: IS
+races:
+  laugavegur-ultra:
+    name: "Laugavegur Ultra Marathon"
+    distance_km: 53.6
+    elevation_gain: 1750
+    editions:
+      2026:
+        utmb: 175.laugavegurultramarathonlaugavegurultramarathon.2026
+      2025:
+        utmb: 175.laugavegurultramarathonlaugavegurultramarathon.2025
+      2024:
+        utmb: 175.laugavegurultramarathonlaugavegurultramarathon.2024
+      2023:
+        utmb: 175.laugavegurultramarathonlaugavegurultramarathon.2023
+      2022:
+        utmb: 175.laugavegurultramarathonlaugavegurultramarathon.2022
+      2021:
+        utmb: 175.laugavegurultramarathonlaugavegurultramarathon.2021
