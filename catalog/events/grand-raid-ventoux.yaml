@@ -23,6 +23,7 @@ races:
     editions:
       2026:
         utmb: 42918.grandraidventouxbyutmbgrandeepopeeventoux-gev.2026
+        itra: https://itra.run/Races/RaceResults/Grand.Raid.Ventoux.By.UTMB.Grande.Epopée.Ventoux/2026/119496
       2025:
         utmb: 42918.grandraidventouxbyutmbgrv-100k.2025
         elevation_gain: 3750

@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 61426.trailduventouxchampionnatdefrancecourt.2026
+        itra: https://itra.run/Races/RaceResults/Trail.du.ventoux.championnat.de.france.court/2026/116346
   ventoux-championnat-france-long:
     name: "Championnat de France de trail long 2026 (Ventoux)"
     distance_km: 51.46
@@ -15,3 +16,4 @@ races:
     editions:
       2026:
         utmb: 61424.trailduventouxchampionnatdefrancelong.2026
+        itra: https://itra.run/Races/RaceResults/Trail.du.ventoux.championnat.de.france.long/2026/116347

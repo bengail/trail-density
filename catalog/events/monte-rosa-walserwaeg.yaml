@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 31229.monterosawalserwaegbyutmbwalserwaegtrail.2026
+        itra: https://itra.run/Races/RaceResults/MONTE.ROSA.WALSERWAEG.by.UTMB.Walserwaeg.Trail...43KM/2026/121588
       2025:
         utmb: 31229.monterosawalserwaegbyutmbwalserwaegtrail.2025
       2024:
@@ -27,6 +28,7 @@ races:
     editions:
       2026:
         utmb: 31230.monterosawalserwaegbyutmbreginamargheritatrail.2026
+        itra: https://itra.run/Races/RaceResults/MONTE.ROSA.WALSERWAEG.by.UTMB.Regina.Margherita.Trail...15KM/2026/121589
       2025:
         utmb: 31230.monterosawalserwaegbyutmbreginamargheritatrail.2025
         elevation_gain: 720
@@ -43,6 +45,7 @@ races:
     editions:
       2026:
         utmb: 31228.monterosawalserwaegbyutmbmonterosatrail.2026
+        itra: https://itra.run/Races/RaceResults/MONTE.ROSA.WALSERWAEG.by.UTMB.Monte.Rosa.Trail...82K/2026/121587
       2025:
         utmb: 31228.monterosawalserwaegbyutmbmonterosatrail.2025
       2024:
