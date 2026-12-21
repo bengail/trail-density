@@ -64,6 +64,7 @@ races:
     editions:
       2026:
         utmb: 1513.marathondumont-blanc23kmdumont-blanc.2026
+        itra: https://itra.run/Races/RaceResults/Marathon.du.Mont.Blanc.23km.du.Mont.blanc/2026/120005
       2025:
         utmb: 1513.marathondumont-blanc23kmdumont-blanc.2025
       2024:
@@ -83,6 +84,7 @@ races:
     editions:
       2026:
         utmb: 1646.marathondumont-blanc90kmdumont-blanc.2026
+        itra: https://itra.run/Races/RaceResults/Marathon.du.Mont.Blanc.90km.du.Mont.Blanc/2026/120004
       2025:
         utmb: 1646.marathondumont-blanc90kmdumont-blanc.2025
         elevation_gain: 7000
