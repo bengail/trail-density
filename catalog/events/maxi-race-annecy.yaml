@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 952.adidasterrexmaxi-racetourdulacd-annecyen1jour-maxi-race.2026
+        itra: https://itra.run/Races/RaceResults/adidas.TERREX.MaXi.Race.tOur.du.Lac.d.Annecy.100km..1.jour/2026/113088
       2025:
         utmb: 952.adidasterrexmaxi-racetourdulacd-annecyen1jour-maxi-race.2025
       2024:
@@ -29,6 +30,7 @@ races:
     editions:
       2026:
         utmb: 1523.adidasterrexmaxi-raceshokz-demi-tour.2026
+        itra: https://itra.run/Races/RaceResults/adidas.TERREX.MaXi.Race.Shokz.Demi.tOur.du.Lac.55k/2026/113095
       2025:
         utmb: 1523.adidasterrexmaxi-raceshokz-race60k.2025
         distance_km: 59.8
