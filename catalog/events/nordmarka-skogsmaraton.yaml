@@ -1,0 +1,20 @@
+name: "Nordmarka Skogsmaraton"
+country: NO
+races:
+  nordmarka-half:
+    name: "Nordmarka Skogsmaraton semi-marathon"
+    distance_km: 21.1
+    elevation_gain: 425
+    editions:
+      2026:
+        utmb: 29945.nordmarkaskogsmaraton-nordmarkaforestmarathon-nordmarkaskogsmaraton-halfmarathon.2026
+      2025:
+        utmb: 29945.nordmarkaskogsmaraton-nordmarkaforestmarathon-nordmarkaskogsmaraton-halfmarathon.2025
+      2024:
+        utmb: 29945.nordmarkaskogsmaraton-nordmarkaforestmarathon-nordmarkaskogsmaraton-halfmarathon.2024
+      2023:
+        utmb: 29945.nordmarkaskogsmaraton-nordmarkaforestmarathon-nordmarkaskogsmaraton-halfmarathon.2023
+      2022:
+        utmb: 29945.nordmarkaskogsmaraton-nordmarkaforestmarathon-halfmarathon.2022
+      2021:
+        utmb: 29945.nordmarkaskogsmaraton-nordmarkaforestmarathon-halfmarathon.2021

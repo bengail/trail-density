@@ -1,0 +1,14 @@
+name: "Bohusläns Bästa"
+country: SE
+races:
+  bohuslans-basta-22k:
+    name: "Bohusläns Bästa 22 km"
+    distance_km: 22
+    elevation_gain: 300
+    editions:
+      2026:
+        utmb: 44462.bohuslansbasta22k.2026
+      2025:
+        utmb: 44462.bohuslansbasta22k.2025
+      2024:
+        utmb: 44462.bohuslansbasta22k.2024

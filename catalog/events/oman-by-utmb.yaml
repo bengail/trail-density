@@ -1,0 +1,20 @@
+name: "Oman by UTMB"
+country: OM
+races:
+  oman-skyward-canyon:
+    name: "Skyward Canyon 50K"
+    distance_km: 50
+    elevation_gain: 2400
+    editions:
+      2026:
+        utmb: 42146.omanbyutmbskywardcanyon.2026
+      2025:
+        utmb: 42146.himamtrailrunskywardcanyon.2025
+        distance_km: 60
+        elevation_gain: 2750
+      2024:
+        utmb: 42146.himamtrailrunraceskywardcanyon.2024
+        distance_km: 54
+      2023:
+        utmb: 42146.himamtrailrunraceskywardcanyon.2023
+        distance_km: 54

@@ -1,0 +1,42 @@
+name: "Istria 100 by UTMB"
+country: HR
+races:
+  istria-110k:
+    name: "Istria 110K"
+    distance_km: 111.4
+    elevation_gain: 4074
+    editions:
+      2026:
+        utmb: 1573.istria100byutmb-r-110k.2026
+      2025:
+        utmb: 1573.istria100byutmb-r-110k.2025
+      2024:
+        utmb: 1573.istria100byutmb-r-110k.2024
+      2023:
+        utmb: 1573.istria100byutmb-r-110k-blue.2023
+      2022:
+        utmb: 1573.istria100byutmb-r-blue.2022
+        distance_km: 128
+        elevation_gain: 5075
+      2021:
+        utmb: 1573.100milesofistriablue.2021
+        distance_km: 127.7
+        elevation_gain: 4940
+  istria-69k:
+    name: "Istria 69K"
+    distance_km: 69.6
+    elevation_gain: 2331
+    editions:
+      2026:
+        utmb: 2318.istria100byutmb-r-69k.2026
+      2025:
+        utmb: 2318.istria100byutmb-r-69k.2025
+      2024:
+        utmb: 2318.istria100byutmb-r-69k.2024
+      2023:
+        utmb: 2318.istria100byutmb-r-69k-green.2023
+      2022:
+        utmb: 2318.istria100byutmb-r-green.2022
+      2021:
+        utmb: 2318.100milesofistriagreen.2021
+        distance_km: 66.6

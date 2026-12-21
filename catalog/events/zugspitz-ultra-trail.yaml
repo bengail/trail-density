@@ -1,0 +1,45 @@
+name: "Zugspitz Ultra Trail by UTMB"
+country: DE
+races:
+  zugspitz-ultratrail:
+    name: "Zugspitz Ultratrail"
+    distance_km: 108
+    elevation_gain: 5280
+    editions:
+      2026:
+        utmb: 56628.zugspitzultratrailbyutmbultratrail.2026
+      2025:
+        utmb: 56628.salomonzugspitzultratrailpoweredbyledlenserultratrail.2025
+      2024:
+        utmb: 56628.salomonzugspitzultratrailpoweredbyledlenserultratrail.2024
+      2023:
+        utmb: 56628.salomonzugspitzultratrailpoweredbyledlenserultratrail.2023
+        distance_km: 116
+  zugspitz-mittenwald-trail:
+    name: "Mittenwald Trail"
+    distance_km: 44
+    elevation_gain: 2110
+    editions:
+      2026:
+        utmb: 56634.zugspitzultratrailbyutmbmittenwaldtrail.2026
+      2025:
+        utmb: 56634.salomonzugspitzultratrailpoweredbyledlensermittenwaldtrail.2025
+      2024:
+        utmb: 56634.salomonzugspitzultratrailpoweredbyledlensermittenwaldtrail.2024
+        elevation_gain: 1860
+      2023:
+        utmb: 56634.salomonzugspitzultratrailpoweredbyledlensermittenwaldtrail.2023
+  zugspitz-garmisch-trail:
+    name: "Garmisch-Partenkirchen Trail"
+    distance_km: 29
+    elevation_gain: 1565
+    editions:
+      2026:
+        utmb: 56636.zugspitzultratrailbyutmbgarmisch-partenkirchentrail.2026
+      2025:
+        utmb: 56636.salomonzugspitzultratrailpoweredbyledlensergarmisch-partenkirchentrail.2025
+      2024:
+        utmb: 56636.salomonzugspitzultratrailpoweredbyledlensergarmisch-partenkirchentrail.2024
+      2023:
+        utmb: 56636.salomonzugspitzultratrailpoweredbyledlensergarmisch-partenkirchentrail.2023
+        distance_km: 30

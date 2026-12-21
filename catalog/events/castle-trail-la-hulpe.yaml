@@ -1,0 +1,21 @@
+name: "Castle Trail La Hulpe"
+country: BE
+races:
+  castle-trail-la-hulpe-20k:
+    name: "Castle Trail La Hulpe 20 km"
+    distance_km: 20
+    elevation_gain: 352
+    editions:
+      2026:
+        utmb: 40792.castletraillahulpecastletraillahulpe-20km.2026
+      2025:
+        utmb: 40792.dolcelahulpetraildomainesolvaylahulpe20km.2025
+        elevation_gain: 424
+      2024:
+        utmb: 40792.dolcelahulpetrail17km.2024
+        distance_km: 17
+        elevation_gain: 300
+      2023:
+        utmb: 40792.dolcelahulpetrail24km.2023
+        distance_km: 24
+        elevation_gain: 315

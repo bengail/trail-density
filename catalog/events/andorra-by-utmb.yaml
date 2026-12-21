@@ -1,0 +1,38 @@
+name: "Trail 100 Andorra by UTMB"
+country: AD
+races:
+  andorra-trail-80k:
+    name: "Trail 80K"
+    distance_km: 79
+    elevation_gain: 3900
+    editions:
+      2026:
+        utmb: 41432.trail100andorrabyutmb-r-trail80k.2026
+      2025:
+        utmb: 41432.trail100andorrabyutmb-r-trail80k.2025
+        distance_km: 75.4
+        elevation_gain: 4300
+      2024:
+        utmb: 41432.trail100andorrabyutmb-r-trail80k.2024
+  andorra-ultra-105k:
+    name: "Ultra 105K"
+    distance_km: 105
+    elevation_gain: 6800
+    editions:
+      2026:
+        utmb: 27471.trail100andorrabyutmb-r-ultra105k.2026
+      2025:
+        utmb: 27471.trail100andorrabyutmb-r-ultra105k.2025
+        distance_km: 108.6
+      2024:
+        utmb: 27471.trail100andorrabyutmb-r-ultra105k.2024
+        distance_km: 109
+      2023:
+        utmb: 27471.trail100andorrabyutmb-r-ultra105k.2023
+      2022:
+        utmb: 27471.trail100andorrabyutmb-r-ultra105k.2022
+        distance_km: 109.5
+      2021:
+        utmb: 27471.trail100andorra-pyreneesultra125k.2021
+        distance_km: 124.6
+        elevation_gain: 8660

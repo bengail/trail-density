@@ -1,0 +1,10 @@
+name: "Jotunheimen Trail Run"
+country: NO
+races:
+  jotunheimen-half:
+    name: "Jotunheimen Trail Run semi-marathon"
+    distance_km: 21
+    elevation_gain: 800
+    editions:
+      2026:
+        utmb: 57060.jotunheimentrailrunjtrhalfmarathon-norwaytrailseries.2026

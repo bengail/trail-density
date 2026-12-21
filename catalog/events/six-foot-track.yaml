@@ -1,0 +1,18 @@
+name: "Six Foot Track Marathon"
+country: AU
+races:
+  six-foot-track-marathon:
+    name: "Six Foot Track Marathon"
+    distance_km: 45
+    elevation_gain: 1420
+    editions:
+      2026:
+        utmb: 1990.sixfoottrackmarathonsixfoottrackmarathon.2026
+      2025:
+        utmb: 1990.sixfoottrackmarathonsixfoottrackmarathon.2025
+      2024:
+        utmb: 1990.sixfoottrackmarathonsixfoottrackmarathon.2024
+      2023:
+        utmb: 1990.sixfoottrackmarathonsixfoottrackmarathon.2023
+      2021:
+        utmb: 1990.sixfoottrackmarathonsixfoottrackmarathon.2021

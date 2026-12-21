@@ -1,0 +1,15 @@
+name: "Bieg Granią Tatr"
+country: PL
+races:
+  grania-tatr:
+    name: "Bieg Granią Tatr"
+    distance_km: 71
+    elevation_gain: 4870
+    editions:
+      2025:
+        utmb: 3867.bieggraniatatrgraniatatr.2025
+      2023:
+        utmb: 3867.bieggraniatatrgraniatatr.2023
+        distance_km: 73.3
+      2021:
+        utmb: 3867.bieggraniatatrgraniatatr.2021

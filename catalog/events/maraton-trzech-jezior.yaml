@@ -1,0 +1,24 @@
+name: "Festiwal Maraton Trzech Jezior"
+country: PL
+races:
+  rollercoaster-21:
+    name: "Rollercoaster 21"
+    distance_km: 21.6
+    elevation_gain: 1511
+    editions:
+      2026:
+        utmb: 29817.festiwalmaratontrzechjeziorrollercoaster21.2026
+      2025:
+        utmb: 29817.festiwalmaratontrzechjeziorrollercoaster21.2025
+      2024:
+        utmb: 29817.festiwalmaratontrzechjeziorrollercoaster25.2024
+        distance_km: 25
+      2023:
+        utmb: 29817.festiwalmaratontrzechjeziorrollercoaster25.2023
+        distance_km: 25
+      2022:
+        utmb: 29817.festiwalmaratontrzechjeziorrollercoaster25.2022
+        distance_km: 25
+      2021:
+        utmb: 29817.festiwalmaratontrzechjeziorrollercoaster25.2021
+        distance_km: 25

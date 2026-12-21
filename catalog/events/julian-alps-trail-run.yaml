@@ -1,0 +1,94 @@
+name: "Julian Alps Trail Run by UTMB"
+country: SI
+races:
+  julian-alps-sky-trail-50k:
+    name: "Sky Trail 50K"
+    distance_km: 55
+    elevation_gain: 2828
+    editions:
+      2026:
+        utmb: 24705.julianalpstrailrunbyutmbskytrail50k.2026
+      2025:
+        utmb: 24705.julianalpstrailrunbyutmbskytrail50k.2025
+        distance_km: 50
+      2024:
+        utmb: 24705.julianalpstrailrunbyutmbskytrail50k.2024
+        elevation_gain: 2456
+      2023:
+        utmb: 24705.julianalpstrailrunbyutmbskytrail60k.2023
+        distance_km: 58.1
+        elevation_gain: 3590
+      2022:
+        utmb: 24705.julianalpstrailrunbyutmbskytrail60kbyutmb.2022
+        elevation_gain: 2384
+      2021:
+        utmb: 24705.julianalpstrailrunskytrail60k.2021
+        distance_km: 58.2
+        elevation_gain: 3130
+  julian-alps-120k:
+    name: "I Feel Slovenia 120K"
+    distance_km: 122
+    elevation_gain: 5855
+    editions:
+      2026:
+        utmb: 18649.julianalpstrailrunbyutmbifeelslovenia120k.2026
+      2025:
+        utmb: 18649.julianalpstrailrunbyutmbifeelslovenia120k.2025
+      2024:
+        utmb: 18649.julianalpstrailrunbyutmbifeelslovenia120k.2024
+        elevation_gain: 5200
+  julian-alps-lake-bled-80k:
+    name: "Lake Bled 80K"
+    distance_km: 80
+    elevation_gain: 3866
+    editions:
+      2026:
+        utmb: 18647.julianalpstrailrunbyutmblakebled80k.2026
+      2025:
+        utmb: 18647.julianalpstrailrunbyutmblakebled80k.2025
+      2024:
+        utmb: 18647.julianalpstrailrunbyutmblakebled80k.2024
+        elevation_gain: 3458
+      2023:
+        utmb: 18647.julianalpstrailrunbyutmbultraskytrail100k.2023
+        distance_km: 98.8
+        elevation_gain: 5310
+  julian-alps-kranjska-gora-25k:
+    name: "Kranjska Gora 25K"
+    distance_km: 25
+    elevation_gain: 1090
+    editions:
+      2026:
+        utmb: 24707.julianalpstrailrunbyutmbkranjskagora25k.2026
+      2025:
+        utmb: 24707.julianalpstrailrunbyutmbkranjskagora25k.2025
+      2024:
+        utmb: 24707.julianalpstrailrunbyutmbskyrace25k.2024
+        distance_km: 26
+        elevation_gain: 950
+      2023:
+        utmb: 24707.julianalpstrailrunbyutmbskyrace25k.2023
+        distance_km: 25.9
+        elevation_gain: 1345
+  julian-alps-speed-15k:
+    name: "Speed 15K"
+    distance_km: 17
+    elevation_gain: 583
+    editions:
+      2026:
+        utmb: 24709.julianalpstrailrunbyutmbintersportspeed15k.2026
+      2025:
+        utmb: 24709.julianalpstrailrunbyutmbintersportspeed15k.2025
+        distance_km: 15
+      2024:
+        utmb: 24709.julianalpstrailrunbyutmbintersportspeed15k.2024
+      2023:
+        utmb: 24709.julianalpstrailrunbyutmbspeedtrail15k.2023
+      2022:
+        utmb: 24709.julianalpstrailrunbyutmbspeedtrail15kbyutmb.2022
+        distance_km: 16.4
+        elevation_gain: 520
+      2021:
+        utmb: 24709.julianalpstrailrunadidasterrexspeedtrail15k.2021
+        distance_km: 16.4
+        elevation_gain: 520

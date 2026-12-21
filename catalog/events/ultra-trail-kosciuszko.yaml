@@ -1,0 +1,41 @@
+name: "Ultra-Trail Kosciuszko by UTMB"
+country: AU
+races:
+  kosci-30:
+    name: "Kosci30"
+    distance_km: 33
+    elevation_gain: 596
+    editions:
+      2026:
+        utmb: 33954.ultra-trailkosciuszkobyutmbkosci30.2026
+      2025:
+        utmb: 33954.ultra-trailkosciuszkobyutmbkosci30.2025
+        distance_km: 32
+      2024:
+        utmb: 33954.ultra-trailkosciuszkobyutmbkosci30.2024
+        distance_km: 32
+      2023:
+        utmb: 33954.ultra-trailkosciuszkobyutmbkosci27.2023
+        distance_km: 27.2
+        elevation_gain: 1004
+      2022:
+        utmb: 33954.ultra-trailkosciuszkobyutmbkosci27.2022
+        distance_km: 27
+        elevation_gain: 870
+  kosci-50:
+    name: "Kosci50"
+    distance_km: 50.3
+    elevation_gain: 1355
+    editions:
+      2026:
+        utmb: 33952.ultra-trailkosciuszkobyutmbkosci50.2026
+      2025:
+        utmb: 33952.ultra-trailkosciuszkobyutmbkosci50.2025
+      2024:
+        utmb: 33952.ultra-trailkosciuszkobyutmbkosci50.2024
+      2023:
+        utmb: 33952.ultra-trailkosciuszkobyutmbkosci50.2023
+        elevation_gain: 1802
+      2022:
+        utmb: 33952.ultra-trailkosciuszkobyutmbkosci50.2022
+        elevation_gain: 1894

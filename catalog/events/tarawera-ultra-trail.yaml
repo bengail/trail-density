@@ -1,0 +1,53 @@
+name: "Tarawera Ultra-Trail by UTMB"
+country: NZ
+races:
+  tarawera-t50:
+    name: "Tarawera T50"
+    distance_km: 52
+    elevation_gain: 1150
+    editions:
+      2026:
+        utmb: 3638.taraweraultra-trailbyutmb-r-t50.2026
+      2025:
+        utmb: 3638.taraweraultra-trailbyutmb-r-t50.2025
+      2024:
+        utmb: 3638.taraweraultra-trailbyutmb-r-t50.2024
+      2023:
+        utmb: 3638.taraweraultramarathonbyutmb-r-bachcaretum50.2023
+        elevation_gain: 1572
+      2021:
+        utmb: 3638.taraweraultramarathon50km.2021
+        elevation_gain: 1680
+  tarawera-t102:
+    name: "Tarawera T102"
+    distance_km: 102
+    elevation_gain: 2300
+    editions:
+      2026:
+        utmb: 895.taraweraultra-trailbyutmb-r-t102.2026
+      2025:
+        utmb: 895.taraweraultra-trailbyutmb-r-t102.2025
+      2024:
+        utmb: 895.taraweraultra-trailbyutmb-r-t102.2024
+        elevation_gain: 2680
+      2023:
+        utmb: 895.taraweraultramarathonbyutmb-r-tum102.2023
+        elevation_gain: 3089
+      2021:
+        utmb: 895.taraweraultramarathon102km.2021
+        elevation_gain: 3860
+  tarawera-t21:
+    name: "Tarawera T21"
+    distance_km: 23
+    elevation_gain: 400
+    editions:
+      2026:
+        utmb: 34752.taraweraultra-trailbyutmb-r-t21.2026
+      2025:
+        utmb: 34752.taraweraultra-trailbyutmb-r-t21.2025
+      2024:
+        utmb: 34752.taraweraultra-trailbyutmb-r-t21.2024
+      2023:
+        utmb: 34752.taraweraultramarathonbyutmb-r-tum21.2023
+        distance_km: 21.8
+        elevation_gain: 734

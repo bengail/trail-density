@@ -1,0 +1,23 @@
+name: "Grand Trail des Lacs et Châteaux"
+country: BE
+races:
+  gtlc-gt35:
+    name: "GTLC Winter GT35"
+    distance_km: 38
+    elevation_gain: 1350
+    editions:
+      2026:
+        utmb: 30326.grandtraildeslacs-chateauxwinteredition-gtlc-gt35.2026
+      2025:
+        utmb: 30326.grandtraildeslacs-chateauxwinteredition-gtlc-gt35.2025
+        distance_km: 36
+      2024:
+        utmb: 30326.grandtraildeslacs-chateauxwinteredition-gtlc-gt35.2024
+        distance_km: 36
+      2023:
+        utmb: 30326.grandtraildeslacs-chateauxwinteredition-gtlc-gt35.2023
+      2022:
+        utmb: 30326.grandtraildeslacs-chateauxwinteredition-gtlc-gt35.2022
+      2021:
+        utmb: 30326.grandtraildeslacs-chateauxwinteredition-gtlc-gt35.2021
+        elevation_gain: 1540

@@ -1,0 +1,10 @@
+name: "Warburton Trail Fest"
+country: AU
+races:
+  warburton-donna-double:
+    name: "GTNS Donna Double"
+    distance_km: 22
+    elevation_gain: 1333
+    editions:
+      2026:
+        utmb: 62188.warburtontrailfestgtnsdonnadouble.2026

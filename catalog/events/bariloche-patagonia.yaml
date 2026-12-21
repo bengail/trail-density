@@ -1,0 +1,12 @@
+name: "Bariloche Patagonia by UTMB"
+country: AR
+races:
+  bariloche-bella-vista-55k:
+    name: "Bella Vista 55K"
+    distance_km: 57.5
+    elevation_gain: 3000
+    editions:
+      2026:
+        utmb: 52674.barilochepatagoniabyutmbbellavista55k.2026
+      2025:
+        utmb: 52674.barilochepatagoniabyutmbbellavista55k.2025

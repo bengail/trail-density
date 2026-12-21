@@ -1,0 +1,12 @@
+name: "Mountainman"
+country: DE
+races:
+  mountainman-nesselwang-xxl:
+    name: "Mountainman Nesselwang XXL-Trail"
+    distance_km: 71
+    elevation_gain: 3952
+    editions:
+      2026:
+        utmb: 50452.mountainmannesselwangxxl-trail.2026
+      2025:
+        utmb: 50452.mountainmannesselwangxxl-trail.2025

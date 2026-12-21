@@ -1,0 +1,35 @@
+name: "Ultravasan"
+country: SE
+races:
+  ultravasan-90:
+    name: "Ultravasan 90"
+    distance_km: 92
+    elevation_gain: 867
+    editions:
+      2026:
+        utmb: 1904.vasaloppetultravasanultravasan90.2026
+      2025:
+        utmb: 1904.vasaloppetultravasanultravasan90.2025
+      2024:
+        utmb: 1904.vasaloppetultravasanultravasan90.2024
+      2023:
+        utmb: 1904.vasaloppetultravasanultravasan90.2023
+      2022:
+        utmb: 1904.vasaloppetultravasanultravasan90.2022
+      2021:
+        utmb: 1904.vasaloppetultravasanultravasan90.2021
+  trailvasan-30:
+    name: "Trailvasan 30"
+    distance_km: 30
+    elevation_gain: 375
+    editions:
+      2026:
+        utmb: 30314.vasaloppetultravasantrailvasan30.2026
+      2025:
+        utmb: 30314.vasaloppetultravasantrailvasan30.2025
+      2024:
+        utmb: 30314.vasaloppetultravasantrailvasan30.2024
+      2023:
+        utmb: 30314.vasaloppetultravasantrailvasan30.2023
+      2022:
+        utmb: 30314.vasaloppetultravasantrailvasan30.2022

@@ -1,0 +1,10 @@
+name: "Meerdaalwoud Trail"
+country: BE
+races:
+  meerdaalwoud-trail-27k:
+    name: "Meerdaalwoud Trail 27 km"
+    distance_km: 27
+    elevation_gain: 320
+    editions:
+      2025:
+        utmb: 55624.meerdaalwoudtrailmeerdaalwoudtrail27km.2025

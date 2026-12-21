@@ -1,0 +1,16 @@
+name: "Nøsen Hundreds"
+country: NO
+races:
+  nosen-21k:
+    name: "Nøsen Hundreds 21 km"
+    distance_km: 21.8
+    elevation_gain: 832
+    editions:
+      2026:
+        utmb: 35982.nosenhundreds100kmnosenhundreds21km2025.2026
+      2025:
+        utmb: 35982.nosenhundreds100kmnosenhundreds21km2025.2025
+      2024:
+        utmb: 35982.nosenhundreds100kmnosenhundreds21km2024.2024
+      2023:
+        utmb: 35982.nosenhundreds100kmnosenhundreds20km.2023

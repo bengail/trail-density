@@ -1,0 +1,20 @@
+name: "XTERRA O-SEE Trail"
+country: DE
+races:
+  o-see-25k:
+    name: "O-SEE 25K"
+    distance_km: 25.4
+    elevation_gain: 1150
+    editions:
+      2026:
+        utmb: 28937.xterrao-seetrailo-see25k.2026
+      2025:
+        utmb: 28937.xterrao-seetrailo-see25k.2025
+      2024:
+        utmb: 28937.xterrao-seetrailo-see25k.2024
+      2023:
+        utmb: 28937.xterrao-seetrailo-see25k.2023
+      2022:
+        utmb: 28937.xterrao-seeultramarathono-see25k.2022
+      2021:
+        utmb: 28937.xterrao-seeultramarathono-see25k.2021

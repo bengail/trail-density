@@ -1,0 +1,18 @@
+name: "Jesenický maraton"
+country: CZ
+races:
+  jesenicky-pulmaraton:
+    name: "Jesenický půlmaraton"
+    distance_km: 22.6
+    elevation_gain: 710
+    editions:
+      2026:
+        utmb: 25077.jesenickymaratonsalomon-jesenickypulmaraton.2026
+      2025:
+        utmb: 25077.jesenickymaratonsalomon-jesenickypulmaraton.2025
+      2024:
+        utmb: 25077.jesenickymaratonsalomon-jesenickypulmaraton.2024
+      2023:
+        utmb: 25077.jesenickymaratonsalomon-jesenickypulmaraton.2023
+      2022:
+        utmb: 25077.jesenickymaratonsalomon-jesenickypulmaraton.2022

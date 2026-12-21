@@ -1,0 +1,18 @@
+name: "Paraty Brazil by UTMB"
+country: BR
+races:
+  paraty-ptr-25:
+    name: "PTR 25"
+    distance_km: 25
+    elevation_gain: 750
+    editions:
+      2026:
+        utmb: 35712.paratybrazilbyutmbptr25.2026
+      2025:
+        utmb: 35712.paratybrazilbyutmbptr20.2025
+      2024:
+        utmb: 35712.paratybyutmbptr20.2024
+      2023:
+        utmb: 35712.paratybyutmbparatytrailrun20.2023
+        distance_km: 24
+        elevation_gain: 850

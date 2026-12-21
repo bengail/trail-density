@@ -1,0 +1,35 @@
+name: "EcoTrail Oslo"
+country: NO
+races:
+  ecotrail-oslo-21k:
+    name: "EcoTrail Oslo 21 km"
+    distance_km: 21
+    elevation_gain: 186
+    editions:
+      2026:
+        utmb: 39298.ecotrailosloecotrailoslo21km.2026
+      2025:
+        utmb: 39298.ecotrailosloecotrailoslo21km.2025
+      2024:
+        utmb: 39298.ecotrailosloecotrailoslo21km.2024
+      2023:
+        utmb: 39298.ecotrailosloecotrailoslo21km.2023
+  ecotrail-oslo-80k:
+    name: "EcoTrail Oslo 80 km"
+    distance_km: 81
+    elevation_gain: 1999
+    editions:
+      2026:
+        utmb: 3410.ecotrailosloecotrailoslo80km.2026
+      2025:
+        utmb: 3410.ecotrailosloecotrailoslo80km.2025
+      2024:
+        utmb: 3410.ecotrailosloecotrailoslo80km.2024
+      2023:
+        utmb: 3410.ecotrailosloecotrailoslo80km.2023
+      2022:
+        utmb: 3410.ecotrailoslo80km.2022
+        elevation_gain: 1700
+      2021:
+        utmb: 3410.ecotrailosloecotrailoslo80km.2021
+        elevation_gain: 1650

@@ -1,0 +1,18 @@
+name: "Noosa Ultra-Trail"
+country: AU
+races:
+  noosa-cross-country:
+    name: "Noosa Ultra-Trail Cross Country"
+    distance_km: 25
+    elevation_gain: 288
+    editions:
+      2026:
+        utmb: 29840.noosaultra-trailnoosaultra-trail-crosscountry.2026
+      2025:
+        utmb: 29840.noosaultra-trailnoosaultra-trail-crosscountry.2025
+      2024:
+        utmb: 29840.noosaultra-trailnoosaultra-trail-crosscountry.2024
+      2023:
+        utmb: 29840.noosaultra-trailnoosaultra-trail-crosscountry.2023
+      2022:
+        utmb: 29840.noosaultra-trailnoosaultra-trail-crosscountry.2022

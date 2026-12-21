@@ -1,0 +1,24 @@
+name: "Championnats d'Europe de course hors route"
+# No country: the venue changes every edition (2026: Kamnik, SI).
+races:
+  european-championships-trail:
+    name: "Championnats d'Europe – Trail 52 km"
+    distance_km: 52
+    elevation_gain: 2450
+    editions:
+      2026:
+        utmb: 63570.europeanathleticsoff-roadrunningchampionshipstrailrace-eliteseniormen-women-52k.2026
+  european-championships-up-down-men:
+    name: "Championnats d'Europe – Up & Down (hommes)"
+    distance_km: 13.1
+    elevation_gain: 825
+    editions:
+      2026:
+        utmb: 63574.europeanathleticsoff-roadrunningchampionshipsmen-sup-downrace13km.2026
+  european-championships-up-down-women:
+    name: "Championnats d'Europe – Up & Down (femmes)"
+    distance_km: 13.1
+    elevation_gain: 825
+    editions:
+      2026:
+        utmb: 63576.europeanathleticsoff-roadrunningchampionshipswomen-sup-downrace13km.2026
