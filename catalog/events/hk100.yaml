@@ -1,0 +1,14 @@
+name: Hong Kong 100
+country: HK
+races:
+  hk100:
+    name: Hong Kong 100
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/Anta.Guanjun.Hong.Kong.100.FULL.PHYSICAL/2026/108640
+      2025:
+        itra: https://itra.run/Races/RaceResults/Anta.Guanjun.Hong.Kong.100.FULL.PHYSICAL/2025/95294
+      2024:
+        itra: https://itra.run/Races/RaceResults/Anta.Hong.Kong.100.FULL.PHYSICAL/2024/86091
+      2023:
+        itra: https://itra.run/Races/RaceResults/Vibram.Hong.Kong.100.FULL.PHYSICAL/2023/82606
