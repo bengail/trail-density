@@ -18,6 +18,7 @@ races:
     editions:
       2026:
         utmb: 44440.mallorcabyutmbelstresmils-etm-.2026
+        itra: https://itra.run/Races/RaceResults/Mallorca.by.UTMB.Els.Tres.Mils...ETM/2026/126470
       2025:
         utmb: 44440.mallorcabyutmbelstresmils-etm-.2025
       2024:
@@ -29,6 +30,7 @@ races:
     editions:
       2026:
         utmb: 44436.mallorcabyutmbserradetramuntana-sdt-.2026
+        itra: https://itra.run/Races/RaceResults/Mallorca.by.UTMB.Serra.de.Tramuntana...SDT/2026/126473
       2025:
         utmb: 44436.mallorcabyutmbserradetramuntana-sdt-.2025
   mallorca-cda:
@@ -38,6 +40,7 @@ races:
     editions:
       2026:
         utmb: 44442.mallorcabyutmbcaminsdes-arxiduc-cda-.2026
+        itra: https://itra.run/Races/RaceResults/Mallorca.by.UTMB.Camins.de.s.Arxiduc...CDA/2026/126471
       2025:
         utmb: 44442.mallorcabyutmbcaminsdes-arxiduc-cda-.2025
       2024:

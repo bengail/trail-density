@@ -35,6 +35,7 @@ races:
     editions:
       2026:
         utmb: 1231.traildusaint-jacquesbyutmb-r-grandtraildusaintjacques-100k.2026
+        itra: https://itra.run/Races/RaceResults/Trail.du.Saint.Jacques.by.UTMB®.Grand.Trail.du.Saint.Jacques/2026/120888
       2025:
         utmb: 1231.traildusaint-jacquesbyutmb-r-grandtraildusaintjacques-100k.2025
         distance_km: 81.9

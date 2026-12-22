@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 770.traildelasaintebaumelagrandebaume.2026
+        itra: https://itra.run/Races/RaceResults/Trail.De.La.Sainte.Baume.LA.GRANDE.BAUME/2026/109500
       2025:
         utmb: 770.traildelasaintebaumelagrandebaume.2025
         distance_km: 45
