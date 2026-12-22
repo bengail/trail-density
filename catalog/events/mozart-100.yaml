@@ -31,6 +31,7 @@ races:
     editions:
       2026:
         utmb: 1682.mozart100byutmbmozartultra.2026
+        itra: https://itra.run/Races/RaceResults/mozart.100.by.UTMB®.Mozart.Ultra/2026/120803
       2025:
         utmb: 1682.mozart100byutmbmozartultra.2025
         distance_km: 92
@@ -58,6 +59,7 @@ races:
     editions:
       2026:
         utmb: 8817.mozart100byutmbmozartmarathon.2026
+        itra: https://itra.run/Races/RaceResults/mozart.100.by.UTMB®.Mozart.Marathon/2026/120805
       2025:
         utmb: 8817.mozart100byutmbmozartmarathon.2025
         elevation_gain: 1900

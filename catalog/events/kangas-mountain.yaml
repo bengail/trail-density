@@ -22,6 +22,7 @@ races:
     editions:
       2026:
         utmb: 42334.kangasmountainhalftrail.2026
+        itra: https://itra.run/Races/RaceResults/Kangas.Mountain.Half.Trail/2026/107129
       2025:
         utmb: 42334.kangasmountainhalftrail.2025
       2024:
@@ -33,6 +34,7 @@ races:
     editions:
       2026:
         utmb: 37712.kangasmountainmaxitrail.2026
+        itra: https://itra.run/Races/RaceResults/Kangas.Mountain.Maxi.Trail/2026/107127
       2025:
         utmb: 37712.kangasmountainmaxitrail.2025
         distance_km: 58

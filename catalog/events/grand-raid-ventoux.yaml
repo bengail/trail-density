@@ -59,6 +59,7 @@ races:
     editions:
       2026:
         utmb: 42922.grandraidventouxbyutmbtraildescoteaux-tdc.2026
+        itra: https://itra.run/Races/RaceResults/Grand.Raid.Ventoux.By.UTMB.Trail.des.Coteaux/2026/119199
       2025:
         utmb: 42922.grandraidventouxbyutmbgrv-20k.2025
         distance_km: 28
