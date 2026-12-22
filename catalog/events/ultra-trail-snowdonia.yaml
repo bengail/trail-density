@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 12785.ultra-trailsnowdoniabyutmb-r-eryri100k.2026
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Snowdonia.by.UTMB®.UTS.100K/2026/120943
       2025:
         utmb: 12785.ultra-trailsnowdoniabyutmb-r-uts100k.2025
         elevation_gain: 6460
@@ -32,6 +33,7 @@ races:
     editions:
       2026:
         utmb: 21619.ultra-trailsnowdoniabyutmb-r-eryri50k.2026
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Snowdonia.by.UTMB®.UTS.50K/2026/120944
       2025:
         utmb: 21619.ultra-trailsnowdoniabyutmb-r-uts50k.2025
         distance_km: 57.7

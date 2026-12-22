@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 53970.salomonecotrailparis-printempstrail120km.2026
+        itra: https://itra.run/Races/RaceResults/Salomon.EcoTrail.Paris...Printemps.Trail.120km/2026/105825
   ecotrail-paris-30k:
     name: "EcoTrail Paris 30 km"
     distance_km: 29.54
