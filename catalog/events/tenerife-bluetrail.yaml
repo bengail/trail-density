@@ -44,6 +44,7 @@ races:
     editions:
       2025:
         utmb: 1953.tenerifebluetrailbyutmbtenerifebluetrail24k.2025
+        itra: https://itra.run/Races/RaceResults/TENERIFE.BLUETRAIL.by.UTMB.Mediatrail/2025/105302
       2024:
         utmb: 1953.tenerifebluetrailbyutmbtenerifebluetrail24k.2024
       2023:
@@ -63,6 +64,7 @@ races:
     editions:
       2025:
         utmb: 946.tenerifebluetrailbyutmbtenerifebluetrail110k.2025
+        itra: https://itra.run/Races/RaceResults/TENERIFE.BLUETRAIL.by.UTMB.Ultra/2025/105300
       2024:
         utmb: 946.tenerifebluetrailbyutmbtenerifebluetrail110k.2024
       2023:
