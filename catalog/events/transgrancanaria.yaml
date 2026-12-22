@@ -1,0 +1,47 @@
+name: Transgrancanaria
+country: ES
+races:
+  transgrancanaria-classic:
+    name: Transgrancanaria Classic
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/The.North.Face.Transgrancanaria.Classic/2026/115982
+      2025:
+        itra: https://itra.run/Races/RaceResults/The.North.Face.Transgrancanaria.Classic/2025/94199
+      2024:
+        itra: https://itra.run/Races/RaceResults/The.North.Face.Transgrancanaria.Classic/2024/89655
+      2023:
+        itra: https://itra.run/Races/RaceResults/Transgrancanaria.Classic/2023/80997
+      2022:
+        itra: https://itra.run/Races/RaceResults/Transgrancanaria.CLASSIC/2022/71320
+      2021:
+        itra: https://itra.run/Races/RaceResults/Transgrancanaria.HG.CLASSIC/2021/65935
+  transgrancanaria-advanced:
+    name: Transgrancanaria Advanced
+    editions:
+      2026:
+        itra: https://itra.run/Races/RaceResults/The.North.Face.Transgrancanaria.Advanced/2026/115983
+      2025:
+        itra: https://itra.run/Races/RaceResults/The.North.Face.Transgrancanaria.Advanced/2025/94200
+      2024:
+        itra: https://itra.run/Races/RaceResults/The.North.Face.Transgrancanaria.Advanced/2024/89656
+      2023:
+        itra: https://itra.run/Races/RaceResults/Transgrancanaria.Advanced/2023/80998
+      2022:
+        itra: https://itra.run/Races/RaceResults/Transgrancanaria.Advanced/2022/71321
+      2021:
+        itra: https://itra.run/Races/RaceResults/Transgrancanaria.HG.Advanced/2021/65937
+      2019:
+        itra: https://itra.run/Races/RaceResults/Transgrancanaria.HG.Advanced/2019/34317
+      2018:
+        itra: https://itra.run/Races/RaceResults/Transgrancanaria.HG.Advanced/2018/22743
+      2017:
+        itra: https://itra.run/Races/RaceResults/Transgrancanaria.HG.Advanced/2017/13551
+      2016:
+        itra: https://itra.run/Races/RaceResults/Transgrancanaria.HG.Advanced/2016/11401
+      2015:
+        itra: https://itra.run/Races/RaceResults/The.North.Face.Transgrancanaria.Advanced/2015/9688
+      2014:
+        itra: https://itra.run/Races/RaceResults/The.North.Face.Transgrancanaria.Advanced/2014/6924
+      2013:
+        itra: https://itra.run/Races/RaceResults/The.North.Face.Transgrancanaria.Advanced/2013/4152

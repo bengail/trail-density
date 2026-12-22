@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 4701.ultratraillagod-ortautlo34km.2026
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Lago.d.Orta.UTLO.34km/2026/117615
       2024:
         utmb: 4701.vibramultratraillagod-ortavibram-utlo34km.2024
         elevation_gain: 2000

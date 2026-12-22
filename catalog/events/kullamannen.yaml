@@ -33,6 +33,7 @@ races:
     editions:
       2026:
         utmb: 10675.kullamannenbyutmbultra100miles.2026
+        itra: https://itra.run/Races/RaceResults/Kullamannen.by.UTMB.Ultra.100.Miles/2026/126464
       2025:
         utmb: 10675.kullamannenbyutmbultra100miles.2025
         elevation_gain: 2300

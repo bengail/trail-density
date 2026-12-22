@@ -20,6 +20,7 @@ races:
     editions:
       2026:
         utmb: 48222.ultra-trailgreatwallbyutmbngw30.2026
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Great.Wall.by.UTMB.NGW.30K/2026/116320
       2025:
         utmb: 48222.ultra-trailgreatwallbyutmb20k.2025
         distance_km: 33

@@ -24,6 +24,7 @@ races:
     editions:
       2026:
         utmb: 1553.l-ultramarin-r-arvor56km.2026
+        itra: https://itra.run/Races/RaceResults/L.Ultra.Marin.Arvor.56km/2026/112305
       2025:
         utmb: 1553.l-ultramarinraidgolfedumorbihanarvor56km.2025
       2024:
@@ -44,6 +45,7 @@ races:
     editions:
       2026:
         utmb: 2926.l-ultramarin-r-rondedesdouaniers34km.2026
+        itra: https://itra.run/Races/RaceResults/L.Ultra.Marin.Ronde.des.Douaniers.34km/2026/112306
       2025:
         utmb: 2926.l-ultramarinraidgolfedumorbihanrondedesdouaniers34km.2025
       2024:

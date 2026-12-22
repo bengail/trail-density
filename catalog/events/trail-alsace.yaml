@@ -26,6 +26,7 @@ races:
     editions:
       2026:
         utmb: 35486.trailalsacebyutmbultra-traildeschevaliers.2026
+        itra: https://itra.run/Races/RaceResults/Trail.Alsace.Grand.Est.by.UTMB.Ultra.Trail.des.Chevaliers.100M/2026/119383
       2025:
         utmb: 35486.trailalsacegrandestbyutmbultra-traildeschevaliersenregiongrandest.2025
         elevation_gain: 6610
