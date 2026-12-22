@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 8061.ultrabericustrailurban.2026
+        itra: https://itra.run/Races/RaceResults/Ultrabericus.Trail.Urban/2026/116052
       2025:
         utmb: 8061.ultrabericustrailurban.2025
         distance_km: 23.92

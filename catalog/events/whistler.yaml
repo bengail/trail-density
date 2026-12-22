@@ -41,6 +41,7 @@ races:
       2024:
         legacy: [data/courses/WHISTLER_2024_70.json]
         utmb: 42472.ultratrailwhistlerbyutmb70k.2024
+        itra: https://itra.run/Races/RaceResults/Ultra.Trail.Whistler.by.UTMB.70K/2024/97350
   whistler-100k:
     name: "Whistler 100K"
     distance_km: 100

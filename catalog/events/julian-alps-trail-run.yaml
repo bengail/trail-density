@@ -81,6 +81,7 @@ races:
     editions:
       2026:
         utmb: 24709.julianalpstrailrunbyutmbintersportspeed15k.2026
+        itra: https://itra.run/Races/RaceResults/Julian.Alps.Trail.Run.by.UTMB.Speed.Trail.15k/2026/125260
       2025:
         utmb: 24709.julianalpstrailrunbyutmbintersportspeed15k.2025
         distance_km: 15

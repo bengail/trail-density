@@ -9,6 +9,7 @@ races:
     editions:
       2022:
         utmb: 31934.whistleralpinemeadows100mile.2022
+        itra: https://itra.run/Races/RaceResults/Whistler.Alpine.Meadows.100M/2022/81948
   whistler-alpine-meadows-100k:
     name: "WAM 100K"
     distance_km: 100

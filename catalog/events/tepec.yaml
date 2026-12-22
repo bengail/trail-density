@@ -7,6 +7,7 @@ races:
     editions:
       2026:
         utmb: 30516.tepectrailzapotitlansalinaschacateca36k.2026
+        itra: https://itra.run/Races/RaceResults/Tepec.Trail.Zapotitlan.Salinas.Chacateca.36K/2026/123158
       2025:
         series: [gtws]
         legacy: [data/courses/TEPEC2025.json]
