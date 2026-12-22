@@ -16,6 +16,7 @@ races:
     editions:
       2026:
         utmb: 1905.salomonecotrailparis-printempstrail30km.2026
+        itra: https://itra.run/Races/RaceResults/Salomon.EcoTrail.Paris...Printemps.Trail.30km/2026/105809
       2025:
         utmb: 1905.ecotrailparis-r-trail30km.2025
         distance_km: 31.6
@@ -42,6 +43,7 @@ races:
     editions:
       2026:
         utmb: 407.salomonecotrailparis-printempstrail80km.2026
+        itra: https://itra.run/Races/RaceResults/Salomon.EcoTrail.Paris...Printemps.Trail.80km/2026/105808
       2025:
         utmb: 407.ecotrailparis-r-trail80km.2025
         elevation_gain: 1200

@@ -8,6 +8,7 @@ races:
     editions:
       2026:
         utmb: 39028.grandwuyitrailrace100km.2026
+        itra: https://itra.run/Races/RaceResults/Grand.Wuyi.trail.race.GWY.100KM/2026/126363
       2024:
         utmb: 39028.grandwuyitrailrace110km.2024
         distance_km: 108
