@@ -95,7 +95,7 @@ p { text-wrap: pretty; }
 @media (min-width: 720px) { .card { padding: 22px 24px; } }
 
 .eyebrow {
-  font: 600 11px/1 var(--mono);
+  font: 600 12px/1 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-2);
@@ -179,8 +179,8 @@ p { text-wrap: pretty; }
 .ranking .name { display: flex; align-items: baseline; gap: 7px; min-width: 0; text-decoration: none; font-weight: 600; line-height: 1.25; }
 .ranking .name:hover .label { text-decoration: underline; }
 .ranking .label { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ranking .meta { display: block; font: 500 11.5px var(--mono); color: var(--text-2); text-decoration: none; }
-.tag { font: 500 10.5px var(--mono); color: var(--text-2); border: 1px solid var(--border); border-radius: var(--radius-s); padding: 0 4px; }
+.ranking .meta { display: block; font: 500 12px var(--mono); color: var(--text-2); text-decoration: none; }
+.tag { font: 500 11.5px var(--mono); color: var(--text-2); border: 1px solid var(--border); border-radius: var(--radius-s); padding: 0 4px; }
 .ranking .value { text-align: right; font-weight: 600; font-size: 15px; }
 .ranking.f .value { color: var(--women); }
 .ranking.m .value { color: var(--men); }
@@ -194,6 +194,8 @@ p { text-wrap: pretty; }
 @media (max-width: 560px) {
   .ranking li { grid-template-columns: 1.6em minmax(0, 1fr) 4.2em 3.4em; }
   .ranking li .spark { display: none; }
+  /* A race name gets two lines rather than being cut after a dozen letters. */
+  .ranking .label { white-space: normal; }
 }
 .empty { padding: 16px 0; }
 .ranking.record li { grid-template-columns: 1.8em minmax(0, 1fr) 4.2em; }
@@ -206,7 +208,11 @@ p { text-wrap: pretty; }
 .seg button:focus-visible { outline-offset: -2px; }
 .seg button + button { border-left: 1px solid var(--border); }
 .seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
-@media (max-width: 560px) { .seg button { padding: 7px 9px; } }
+/* Phones: filters stay on one line and scroll sideways, instead of leaving one button alone on a second row. */
+@media (max-width: 560px) {
+  .seg { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .seg button { flex: none; min-height: 40px; padding: 0 12px; }
+}
 
 .g-title { font-size: 13px; font-weight: 700; margin: 0 0 6px; }
 .g-title.f { color: var(--women); }
@@ -249,3 +255,19 @@ table.sortable th > button.sort::after { content: "↕"; margin-left: 3px; opaci
 table.sortable th[aria-sort] > button.sort { color: var(--text); }
 table.sortable th[aria-sort="ascending"] > button.sort::after { content: "↑"; opacity: 1; }
 table.sortable th[aria-sort="descending"] > button.sort::after { content: "↓"; opacity: 1; }
+
+/* The format filter (6 buttons): a 3 × 2 grid on phones, so no button sits alone on a second row. */
+@media (max-width: 560px) {
+  div.toggle.formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  div.toggle.formats button { min-height: 44px; padding: 0 6px; border-left: 0 !important; }
+  div.toggle.formats button:not(:nth-child(3n)) { border-right: 1px solid var(--border); }
+  div.toggle.formats button:nth-child(n + 4) { border-top: 1px solid var(--border); }
+}
+
+/* Page changes cross-fade briefly, like screens in an app; the header and tab bar stay still. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  .site-header { view-transition-name: site-header; }
+  .tabbar { view-transition-name: tabbar; }
+}

@@ -77,7 +77,7 @@ function topTable(lang: Lang, g: Gender, b: GenderBlock | undefined) {
     <div class="top ${g.toLowerCase()}">
       <h4>${g === "F" ? s.women : s.men}</h4>
       <table class="sortable">
-        <thead><tr><th data-sort-first="asc">${s.rank}</th><th>${s.runner}</th><th data-sort-first="asc">${s.time}</th>${showMapped ? `<th>${s.published}</th><th>${s.mapped}</th>` : `<th>${s.index}</th>`}</tr></thead>
+        <thead><tr><th data-sort-first="asc">${s.rank}</th><th>${s.runner}</th><th data-sort-first="asc">${s.time}</th>${showMapped ? `<th class="raw">${s.published}</th><th>${s.mapped}</th>` : `<th>${s.index}</th>`}</tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>`;

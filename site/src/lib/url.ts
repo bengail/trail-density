@@ -15,5 +15,5 @@ export function setUrl(lang: Lang, path: (l: Lang) => string, push = false) {
   document.querySelector('meta[property="og:url"]')?.setAttribute("content", abs(path(lang)));
   for (const l of ["fr", "en"] as Lang[]) document.querySelector(`link[rel="alternate"][hreflang="${l}"]`)?.setAttribute("href", abs(path(l)));
   document.querySelector('link[rel="alternate"][hreflang="x-default"]')?.setAttribute("href", abs(path("en")));
-  document.querySelector(`a.lang[hreflang="${other}"]`)?.setAttribute("href", path(other));
+  document.querySelectorAll(`a.lang[hreflang="${other}"]`).forEach(a => a.setAttribute("href", path(other)));
 }

@@ -10,7 +10,7 @@
 .runners h2 { font-size: 20px; font-weight: 800; }
 .runners .sub { margin: 2px 0 12px; font-size: 13px; }
 .runners .note { font-size: 13px; max-width: 760px; margin: 0; }
-.runners .warn { margin: 10px 0 0; padding-left: 10px; border-left: 3px solid var(--text-3); font-size: 14px; max-width: 680px; }
+.runners .warn { margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-s); font-size: 14px; max-width: 680px; }
 .runners .who-head .eyebrow { margin: 0 0 6px; }
 
 /* Key figures */
@@ -96,4 +96,4 @@
   .runners .results th:nth-child(7), .runners .results td:nth-child(7) { display: none; }
 }
 .runners .who-head .duel-with { margin: 10px 0 0; }
-.runners .who-head .need-b { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--men); background: var(--men-tint); border-radius: var(--radius-s); font-weight: 600; }
+.runners .who-head .need-b { margin: 10px 0 0; padding: 8px 12px; border: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius-s); font-weight: 600; }
