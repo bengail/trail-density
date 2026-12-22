@@ -180,13 +180,15 @@ Le contenu tient dans une colonne de 1120 px au maximum, avec des gouttières de
 
 Le rythme vient de l'empilement : carte ou liste, un titre de section, puis un écart d'environ 28 px. Les listes classées sont denses et séparées par de fins filets. À partir de 860 px, femmes et hommes passent de l'empilement à deux colonnes égales.
 
-L'en-tête fait 56 px, reste collant sur grand écran, puis redevient statique sous 700 px pour ne pas manger l'écran. Ses liens passent alors sur leur propre rangée et restent tous visibles.
+L'en-tête fait 56 px et reste collant. Sous 860 px, le site se comporte comme une app : l'en-tête se réduit à 52 px (marque, sélecteur ITRA/UTMB, partage en icône) et la navigation passe dans une barre d'onglets en bas, sous le pouce. Les marges respectent les zones sûres (`env(safe-area-inset-*)`), car le site s'installe en PWA.
+
+Sur téléphone, l'accueil met les podiums femmes et hommes côte à côte (top 5), et la recherche est ancrée au-dessus de la barre d'onglets. La fiche course montre d'abord les deux RCI10 et la courbe de densité. Un panneau à onglets (Résumé, Édition, Historique) remonte ensuite par-dessus la courbe, comme une feuille qu'on tire.
 
 ## Elevation & Depth
 
 Le site est plat, comme du papier. La profondeur vient des bordures fines et de la légère différence entre Warm Paper et Page White, jamais d'une ombre portée.
 
-La seule exception actuelle est le menu de suggestions de Comparer, qui flotte réellement au-dessus de la page (`box-shadow: 0 6px 20px oklch(0 0 0 / 0.08)`).
+Exceptions, tous des éléments qui flottent réellement : les menus de suggestions (Comparer, recherche), la feuille « Plus » et le panneau de la fiche course sur téléphone (`box-shadow: 0 -6px 20px oklch(0 0 0 / 0.07)`).
 
 ### Named Rules
 
@@ -232,7 +234,15 @@ Des outils de carnet : plats, précis et sans effet.
 - **Style :** bandeau papier légèrement translucide (88 %, flou de 8 px) et filet bas.
 - **Marque :** « Trail Density » en 800 et 17 px, suivi de l'étiquette mono en terre cuite.
 - **Liens :** 14 px et 600, de Soft Ink vers Bark Ink au survol.
-- **Langue :** petit bouton mono à bordure fine.
+- **Langue :** petit bouton mono à bordure fine (dans la feuille « Plus » sur téléphone).
+- **Page en cours :** filet de 2 px sous le lien (`aria-current="page"`), jamais de fond coloré.
+- **Barre d'onglets (téléphone) :** 56 px plus la zone sûre, cinq cases : Accueil, Classement, Comparer, Et moi ?, Plus. Icône au trait de 24 px au-dessus d'un libellé de 12 px. L'onglet actif passe en Bark Ink, avec une icône plus épaisse.
+- **Feuille « Plus » :** `<dialog>` modale collée en bas, avec poignée, liens de 52 px de haut, langue et bouton Fermer. Un clic sur le fond la ferme.
+- **Onglets de contenu :** `role="tablist"`, cases égales de 48 px, filet de 2 px sous l'onglet actif. Les flèches du clavier passent d'un onglet à l'autre.
+
+### Mouvement
+
+Les changements de page font un fondu de 160 ms (view transitions entre documents), pendant que l'en-tête et la barre d'onglets restent fixes. Il n'y a aucun mouvement si l'utilisateur demande `prefers-reduced-motion`. Pas d'animation décorative.
 
 ### Courbe de densité
 
