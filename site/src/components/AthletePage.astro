@@ -78,7 +78,7 @@ const entries = loadAthletes();
       view.innerHTML = `<p class="card muted">${esc(s.athlete_missing)}</p>`;
     } else {
       // The head-to-head starts from this runner, as A: from the button under the name and from the top link.
-      view.innerHTML = athleteView(lang, a, `<p class="duel-with"><a class="more" href="${duelPath(lang, a.id)}">${esc(s.duel_with)} →</a></p>`);
+      view.innerHTML = athleteView(lang, a, `<p class="duel-with"><a class="more" href="${duelPath(lang, a.id)}" rel="nofollow">${esc(s.duel_with)} →</a></p>`);
       root.querySelector("[data-duel]")!.setAttribute("href", duelPath(lang, a.id));
       document.title = `${a.name} — Trail Density`;
     }

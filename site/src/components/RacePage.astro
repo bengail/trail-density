@@ -164,7 +164,7 @@ const latestRci = (r: typeof summary, g: Gender, sc: Scale) => r.editions.map(e 
                 </li>
               ))}
             </ul>
-            <p class="actions"><a class="btn" href={comparePath(lang, [id, ...similar.slice(0, 2).map(r => r.id)])}>{s.similar_compare}</a></p>
+            <p class="actions"><a class="btn" href={comparePath(lang, [id, ...similar.slice(0, 2).map(r => r.id)])} rel="nofollow">{s.similar_compare}</a></p>
           </section>
         )}
       </div>

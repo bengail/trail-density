@@ -30,7 +30,7 @@ const first = famous[0];
       ))}
     </section>
     <p class="suggest"><span class="eyebrow">{s.duel_suggest}</span>
-      {famous.map(d => <a class="chip" href={duelPath(lang, d.a.id, d.b.id)}>{flag(d.a.nat)} {d.a.name.split(" ").slice(-1)[0]} – {flag(d.b.nat)} {d.b.name.split(" ").slice(-1)[0]}</a>)}
+      {famous.map(d => <a class="chip" href={duelPath(lang, d.a.id, d.b.id)} rel="nofollow">{flag(d.a.nat)} {d.a.name.split(" ").slice(-1)[0]} – {flag(d.b.nat)} {d.b.name.split(" ").slice(-1)[0]}</a>)}
     </p>
 
     <div data-view>

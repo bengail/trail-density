@@ -83,7 +83,7 @@ function rivalsList(lang: Lang, a: Athlete) {
     <h2>${s.rivals}</h2>
     <p class="muted sub">${s.rivals_sub}</p>
     <ul class="rivals">${a.rivals.map(r => `
-      <li><a href="${duelPath(lang, a.id, r.id)}"><span class="who">${flag(r.nat)} ${esc(r.name)}</span>
+      <li><a href="${duelPath(lang, a.id, r.id)}" rel="nofollow"><span class="who">${flag(r.nat)} ${esc(r.name)}</span>
         <span class="meta">${s.rival_line(r.n, r.ahead)}</span><span class="go" aria-hidden="true">→</span></a></li>`).join("")}
     </ul>
   </section>`;
