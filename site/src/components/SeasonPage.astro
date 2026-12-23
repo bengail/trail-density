@@ -177,7 +177,7 @@ const desc = TEXT.lede(main.races, year, main.scale);
             <ul class="duels">
               {S.duels.map(d => (
                 <li class={d.a.gender.toLowerCase()}>
-                  <a href={duelPath(lang, d.a.id, d.b.id)}>
+                  <a href={duelPath(lang, d.a.id, d.b.id)} rel="nofollow">
                     <span class="side">{flag(d.a.nat)} {d.a.name}</span>
                     <span class="score num">{d.wa} – {d.wb}</span>
                     <span class="side right">{d.b.name} {flag(d.b.nat)}</span>
